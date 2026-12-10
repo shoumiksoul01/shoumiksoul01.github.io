@@ -254,7 +254,7 @@ nav{
   letter-spacing:-0.5px;margin-bottom:48px;
   line-height:1.2;
 }
-.section-title span{color:var(--blue)}
+.section-title span{color:inherit}
 
 /* ── ABOUT TABS ── */
 #about{background:#fff;padding:96px 0}
@@ -336,7 +336,7 @@ nav{
 #research .section{max-width:1100px}
 #research .section-eyebrow{color:var(--blue3)}
 #research .section-title{color:#fff}
-#research .section-title span{color:var(--blue2)}
+#research .section-title span{color:inherit}
 .research-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .research-card{display:flex;flex-direction:column}
 .research-card .research-sup{margin-top:auto}
@@ -393,34 +393,24 @@ nav{
 .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
 .proj-card{
   background:#fff;border:1px solid var(--line);
-  border-radius:var(--r);overflow:hidden;
-  transition:box-shadow 0.3s,transform 0.3s;
+  border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
+  transition:border-color .3s,box-shadow .3s,transform .3s;
 }
-.proj-card:hover{box-shadow:0 12px 40px rgba(37,99,235,0.12);transform:translateY(-4px)}
-.proj-top{
-  background:linear-gradient(135deg,var(--navy),var(--navy2));
-  padding:28px;position:relative;
-  min-height:120px;
-  display:flex;align-items:flex-end;
-}
-.proj-top::before{
-  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
-  background:linear-gradient(135deg,rgba(37,99,235,0.2),transparent);
-}
-.proj-icon{
-  position:absolute;top:18px;right:18px;
-  width:54px;height:54px;border-radius:16px;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 6px 24px rgba(0,0,0,0.35);
-  transition:transform 0.3s,box-shadow 0.3s;
-}
-.proj-card:hover .proj-icon{transform:scale(1.1) rotate(-4deg);box-shadow:0 10px 32px rgba(0,0,0,0.4)}
-.proj-icon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.proj-name{
-  font-family:var(--serif);font-size:1.2rem;
-  font-weight:700;color:#fff;position:relative;z-index:1;
-  line-height:1.2;
-}
+.proj-card:hover{border-color:var(--blue4);box-shadow:0 10px 30px -18px rgba(37,99,235,.45);transform:translateY(-2px)}
+.proj-body{flex:1;display:flex;flex-direction:column}
+.proj-links{margin-top:auto}
+.proj-shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#F1F5F9;border-bottom:1px solid var(--line)}
+.proj-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.proj-card:hover .proj-shot img{transform:scale(1.04)}
+.proj-shot.noimg{display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--tint) 18%,#fff),#F8FAFC 70%)}
+.proj-glyph{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+  background:#fff;border:1px solid var(--line);color:var(--tint);transition:transform .3s}
+.proj-card:hover .proj-glyph{transform:scale(1.08)}
+.proj-glyph svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.proj-label{position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:10px;letter-spacing:.5px;
+  color:#fff;background:rgba(15,23,42,.72);padding:4px 9px;border-radius:20px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.proj-name{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--text);line-height:1.25;margin:0 0 12px}
 .proj-body{padding:24px}
 .proj-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .proj-tech{
@@ -494,9 +484,9 @@ nav{
   background:#fff;border:1px solid var(--line);
   border-radius:var(--r);padding:24px;
   display:flex;flex-direction:column;gap:10px;
-  transition:box-shadow 0.2s,transform 0.2s;
+  transition:border-color .3s,box-shadow .3s,transform .3s;
 }
-.cert-card:hover{box-shadow:0 8px 24px rgba(37,99,235,0.1);transform:translateY(-2px)}
+.cert-card:hover{border-color:var(--blue4);box-shadow:0 10px 30px -18px rgba(37,99,235,.45);transform:translateY(-2px)}
 .cert-issuer{
   font-size:11px;font-weight:600;letter-spacing:1px;
   text-transform:uppercase;color:var(--text3);
@@ -517,6 +507,14 @@ nav{
 #contact{background:var(--navy);padding:96px 0}
 #contact .section-eyebrow{color:var(--blue3)}
 #contact .section-title{color:#fff}
+#home,#research,#contact{
+  background-color:var(--navy);
+  background-image:
+    radial-gradient(ellipse 90% 70% at 50% 0%,rgba(15,23,42,0) 0%,var(--navy) 88%),
+    linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);
+  background-size:100% 100%,56px 56px,56px 56px;
+}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
 .contact-info{display:flex;flex-direction:column;gap:16px}
 .contact-item{
@@ -662,7 +660,7 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
     <div>
       <div class="hero-eyebrow">Software Engineer & Researcher</div>
       <h1 class="hero-name">Sk. Shoumik<br/><span>Haque</span></h1>
-      <div class="hero-role"><span id="typewriter"></span><span class="cursor"></span></div>
+      <div class="hero-role">Software engineer · LLM evaluation researcher</div>
       <p class="hero-bio">
         Final-year <strong>Software Engineering</strong> student at Daffodil International University with a <strong>CGPA of 3.92/4.00</strong>. Actively researching LLM evaluation for clinical decision support. Passionate about AI-enabled healthcare and building impactful software.
       </p>
@@ -676,7 +674,7 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
           <div class="stat-label">CGPA</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">5<span></span></div>
+          <div class="stat-num">6<span></span></div>
           <div class="stat-label">Projects</div>
         </div>
         <div class="stat-item">
@@ -874,13 +872,10 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
     <div class="section-eyebrow">What I've Built</div>
     <h2 class="section-title">Featured <span>Projects</span></h2>
     <div class="proj-grid">
-      <div class="proj-card" style="border-color:rgba(99,102,241,0.35);position:relative;">
-        <div style="position:absolute;top:12px;left:12px;z-index:10;background:linear-gradient(90deg,#6366F1,#8B5CF6);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:3px 10px;border-radius:20px;text-transform:uppercase;">Featured · AI SaaS</div>
-        <div class="proj-top" style="background:linear-gradient(135deg,#1E1B4B,#312E81);">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#6366F1,#A78BFA)"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M12 12m-3 0a3 3 0 106 0 3 3 0 10-6 0"/><path d="M16 12h2M6 12h2"/></svg></div>
-          <div class="proj-name">TryOn.ai</div>
-        </div>
+      <article class="proj-card">
+        <div class="proj-shot"><img src="projects/tryon.webp" alt="TryOn.ai demo storefront with garments to try on" width="960" height="600" loading="lazy"/><span class="proj-label">Featured · SaaS</span></div>
         <div class="proj-body">
+          <h3 class="proj-name">TryOn.ai</h3>
           <div class="proj-stack">
             <span class="proj-tech">Next.js</span>
             <span class="proj-tech">Tailwind CSS</span>
@@ -897,14 +892,30 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
             <a class="proj-link live" href="https://vton-saas-zeta.vercel.app" target="_blank" rel="noopener">↗ Live Demo</a>
           </div>
         </div>
-      </div>
-      <div class="proj-card" style="border-color:rgba(16,185,129,0.35);position:relative;">
-        <div style="position:absolute;top:12px;left:12px;z-index:10;background:linear-gradient(90deg,#059669,#10B981);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:3px 10px;border-radius:20px;text-transform:uppercase;">Featured · Computer Vision</div>
-        <div class="proj-top" style="background:linear-gradient(135deg,#022C22,#064E3B);">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#10B981,#34D399)"><svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 00-4 0v5"/><path d="M14 10V4a2 2 0 00-4 0v2"/><path d="M10 10.5V6a2 2 0 00-4 0v8"/><path d="M18 8a2 2 0 114 0v6a8 8 0 01-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 012.83-2.82L7 15"/></svg></div>
-          <div class="proj-name">Sign Language to Text</div>
-        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-shot"><img src="projects/salon.webp" alt="Salon and Parlour Booking Platform banner" width="960" height="600" loading="lazy"/><span class="proj-label">Final-year project</span></div>
         <div class="proj-body">
+          <h3 class="proj-name">Salon &amp; Parlour Booking Platform</h3>
+          <div class="proj-stack">
+            <span class="proj-tech">React</span>
+            <span class="proj-tech">TypeScript</span>
+            <span class="proj-tech">FastAPI</span>
+            <span class="proj-tech">Supabase</span>
+            <span class="proj-tech">PostgreSQL</span>
+            <span class="proj-tech">Cloudflare</span>
+          </div>
+          <div class="proj-desc">Bilingual (English and Bangla) booking platform for salons and parlours in Bangladesh, with four roles: customer, shop owner, staff and admin. Customers find nearby shops, book real free slots and follow a live queue, and the database itself blocks double bookings. <strong>530+ backend tests</strong> run on PostgreSQL in CI. A two-person final-year project: Shoumik owns the repository and built the design system, public site, booking journey, most of the backend and the deployment.</div>
+          <div class="proj-links">
+            <a class="proj-link gh" href="https://github.com/shoumiksoul01/salon-platform" target="_blank" rel="noopener">⌥ GitHub</a>
+            <a class="proj-link live" href="https://salon-platform.sheikhshoumik64.workers.dev/" target="_blank" rel="noopener">↗ Live Demo</a>
+          </div>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-shot"><img src="projects/sign-language.webp" alt="Sign Language to Text app with camera panel and detected letter" width="960" height="600" loading="lazy"/><span class="proj-label">Computer vision</span></div>
+        <div class="proj-body">
+          <h3 class="proj-name">Sign Language to Text</h3>
           <div class="proj-stack">
             <span class="proj-tech">Python</span>
             <span class="proj-tech">MediaPipe</span>
@@ -919,13 +930,11 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
             <a class="proj-link live" href="https://shoumiksoul01.github.io/sign-language-to-text" target="_blank" rel="noopener">↗ Live Demo</a>
           </div>
         </div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-top">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#6366F1,#8B5CF6)"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-          <div class="proj-name">Exam Ease</div>
-        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-shot"><img src="projects/exam-ease.webp" alt="Exam Ease admin dashboard" width="960" height="600" loading="lazy"/><span class="proj-label">Capstone</span></div>
         <div class="proj-body">
+          <h3 class="proj-name">Exam Ease</h3>
           <div class="proj-stack">
             <span class="proj-tech">Java</span>
             <span class="proj-tech">React</span>
@@ -937,13 +946,11 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
             <a class="proj-link gh" href="https://github.com/shoumiksoul01/Exam-Ease" target="_blank" rel="noopener">⌥ GitHub</a>
           </div>
         </div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-top">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#EC4899,#F43F5E)"><svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.82V15.18a1 1 0 01-1.447.89L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div>
-          <div class="proj-name">Fourth Wall</div>
-        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-shot noimg" style="--tint:#EC4899"><div class="proj-glyph"><svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.82V15.18a1 1 0 01-1.447.89L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div></div>
         <div class="proj-body">
+          <h3 class="proj-name">Fourth Wall</h3>
           <div class="proj-stack">
             <span class="proj-tech">React</span>
             <span class="proj-tech">Firebase</span>
@@ -955,13 +962,11 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
             <a class="proj-link gh" href="https://github.com/shoumiksoul01/Fourth-Wall" target="_blank" rel="noopener">⌥ GitHub</a>
           </div>
         </div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-top">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#EF4444,#F97316)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
-          <div class="proj-name">Blood Bank System</div>
-        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-shot noimg" style="--tint:#F97316"><div class="proj-glyph"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div></div>
         <div class="proj-body">
+          <h3 class="proj-name">Blood Bank System</h3>
           <div class="proj-stack">
             <span class="proj-tech">Java</span>
             <span class="proj-tech">MySQL</span>
@@ -969,7 +974,7 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
           </div>
           <div class="proj-desc">Donor–patient matching system with authentication, eligibility validation, and real-time availability tracking. Designed modular backend using OOP principles with blood group–based filtering to optimize donor search efficiency in emergency scenarios.</div>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1121,29 +1126,6 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
 </footer>
 
 <script>
-// Typewriter
-const roles = [
-  "Software Engineer",
-  "React Developer",
-  "SaaS Builder",
-  "ML Researcher",
-  "AI Enthusiast",
-  "Aspiring Educator"
-];
-let ri = 0, ci = 0, deleting = false;
-const tw = document.getElementById('typewriter');
-function type() {
-  const current = roles[ri];
-  if (!deleting) {
-    tw.textContent = current.slice(0, ++ci);
-    if (ci === current.length) { deleting = true; setTimeout(type, 1800); return; }
-  } else {
-    tw.textContent = current.slice(0, --ci);
-    if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
-  }
-  setTimeout(type, deleting ? 60 : 100);
-}
-type();
 
 // Tabs
 function switchTab(e, id) {
@@ -1207,6 +1189,7 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
     transition: transform 0.2s, box-shadow 0.2s;
   }
 
+  #chat-bubble svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; margin: auto; }
   #chat-bubble:hover {
     transform: scale(1.08);
     box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
@@ -1325,7 +1308,7 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
 
 
 <div id="chat-widget">
-  <button id="chat-bubble" aria-label="Open chat">💬</button>
+  <button id="chat-bubble" aria-label="Open chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></button>
 
   <div id="chat-panel">
     <div id="chat-header">
