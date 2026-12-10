@@ -271,7 +271,7 @@ nav{
   font-size:5rem;margin-bottom:24px;
 }
 .about-contact{display:flex;flex-direction:column;gap:10px}
-.about-contact a{
+.about-contact a,.about-contact-item{
   display:flex;align-items:center;gap:10px;
   font-size:13px;color:var(--text2);text-decoration:none;
   transition:color 0.2s;
@@ -279,11 +279,26 @@ nav{
 .about-contact a:hover{color:var(--blue)}
 .about-contact-icon{
   width:32px;height:32px;border-radius:50%;
-  background:var(--blue5);
+  background:var(--blue5);color:var(--blue);
   display:flex;align-items:center;justify-content:center;
-  font-size:14px;flex-shrink:0;
-  border:1px solid var(--blue4);
+  flex-shrink:0;border:1px solid var(--blue4);
 }
+.about-contact-icon svg,.xp-loc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.about-left{position:sticky;top:96px}
+.about-intro{color:var(--text2);font-size:15px;line-height:1.8;margin-bottom:18px}
+.about-now{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:500;color:var(--text);
+  background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:32px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;flex-shrink:0;display:inline-block;
+  box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:livepulse 2.4s ease-out infinite;position:relative;top:-1px}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%,100%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+.live-dot.off{visibility:hidden;animation:none}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}}
+.abilities{margin:0}
+.abilities div{display:grid;grid-template-columns:210px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.abilities div:first-child{padding-top:0}
+.abilities div:last-child{border-bottom:none}
+.abilities dt{font-size:13px;font-weight:600;color:var(--text)}
+.abilities dd{margin:0;font-size:13.5px;color:var(--text2);line-height:1.6}
 /* Tabs */
 .tabs{display:flex;gap:0;margin-bottom:32px;border-bottom:2px solid var(--line)}
 .tab-btn{
@@ -299,35 +314,6 @@ nav{
 }
 .tab-content{display:none}
 .tab-content.active{display:block}
-.skill-groups{display:flex;flex-direction:column;gap:16px}
-.skill-group-row{display:flex;align-items:flex-start;gap:12px}
-.skill-group-label{
-  font-size:11px;font-weight:600;color:var(--text3);
-  letter-spacing:1px;text-transform:uppercase;
-  width:100px;flex-shrink:0;padding-top:5px;
-}
-.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
-.skill-tag{
-  font-size:12px;background:var(--blue5);
-  color:var(--blue);padding:4px 12px;
-  border-radius:20px;font-weight:500;
-  border:1px solid var(--blue4);
-}
-.skill-tag.ai{background:#F0FDF4;color:#16A34A;border-color:#BBF7D0}
-.skill-tag.ml{background:#FFF7ED;color:#C2410C;border-color:#FED7AA}
-.exp-timeline{display:flex;flex-direction:column;gap:20px}
-.exp-item{
-  display:grid;grid-template-columns:100px 1fr;
-  gap:16px;align-items:start;
-}
-.exp-date{
-  font-family:var(--mono);font-size:11px;
-  color:var(--text3);padding-top:3px;text-align:right;
-}
-.exp-body{}
-.exp-role{font-weight:600;font-size:14px;color:var(--text)}
-.exp-org{font-size:13px;color:var(--blue);margin-top:2px}
-.exp-desc{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.6}
 .edu-list{display:flex;flex-direction:column;gap:20px}
 .edu-item{
   background:var(--blue5);border-radius:var(--r2);
@@ -464,48 +450,37 @@ nav{
 
 /* ── EXPERIENCE ── */
 #experience{background:#fff;padding:96px 0}
-.exp-full-timeline{display:flex;flex-direction:column;gap:0;position:relative}
-.exp-full-timeline::before{
-  content:'';position:absolute;left:120px;top:0;bottom:0;
-  width:1px;background:var(--line);
-}
-.exp-full-item{
-  display:grid;grid-template-columns:120px 1fr;
-  gap:40px;align-items:start;
-  padding-bottom:40px;
-}
-.exp-full-date{
-  font-family:var(--mono);font-size:11px;
-  color:var(--text3);text-align:right;
-  padding-top:4px;
-}
-.exp-full-body{
-  background:#fff;border:1px solid var(--line);
-  border-radius:var(--r);padding:24px;
-  position:relative;margin-left:24px;
-}
-.exp-full-body::before{
-  content:'';position:absolute;
-  left:-33px;top:16px;
-  width:10px;height:10px;border-radius:50%;
-  background:var(--blue);border:2px solid #fff;
-  box-shadow:0 0 0 3px var(--blue4);
-}
-.exp-full-role{font-weight:700;font-size:15px;color:var(--text)}
-.exp-full-org{
-  font-size:13px;color:var(--blue);
-  font-weight:500;margin-top:2px;
-}
-.exp-full-loc{font-size:12px;color:var(--text3);margin-top:2px}
-.exp-full-bullets{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:6px}
-.exp-full-bullets li{
-  font-size:13px;color:var(--text2);
-  padding-left:16px;position:relative;line-height:1.6;
-}
-.exp-full-bullets li::before{
-  content:'—';position:absolute;left:0;
-  color:var(--blue3);font-size:11px;
-}
+.xp-hint{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:.5px;margin:-24px 0 28px}
+.xp-group{margin-bottom:40px}
+.xp-group:last-child{margin-bottom:0}
+.xp-head{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:10px;border-bottom:2px solid var(--text)}
+.xp-head h3{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--text);margin:0}
+.xp-head span{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.xp-row{border-bottom:1px solid var(--line)}
+.xp-row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:170px 1fr auto 18px;gap:20px;align-items:center;
+  padding:16px 8px;margin:0 -8px;border-radius:6px;transition:background .2s}
+.xp-row summary::-webkit-details-marker{display:none}
+.xp-row summary:hover{background:#F8FAFC}
+.xp-row summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.xp-date{font-family:var(--mono);font-size:12px;color:var(--text3);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.xp-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.xp-title{font-size:14.5px;color:var(--blue)}
+.xp-title b{color:var(--text);font-weight:600}
+.xp-line{font-size:13px;color:var(--text2);line-height:1.5}
+.xp-metric{font-family:var(--mono);font-size:11px;color:var(--text2);background:#F1F5F9;border:1px solid var(--line);
+  padding:3px 9px;border-radius:20px;white-space:nowrap}
+.xp-chev{width:18px;height:18px;position:relative}
+.xp-chev::before,.xp-chev::after{content:'';position:absolute;left:3px;right:3px;top:8px;height:1.5px;background:var(--text3);transition:transform .25s}
+.xp-chev::after{transform:rotate(90deg)}
+.xp-row[open] .xp-chev::after{transform:rotate(0)}
+.xp-more{padding:0 0 18px 190px}
+.xp-loc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3);margin-bottom:10px}
+.xp-more ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.xp-more li{font-size:13px;color:var(--text2);line-height:1.6;padding-left:16px;position:relative}
+.xp-more li::before{content:'';position:absolute;left:0;top:.75em;width:8px;height:1.5px;background:var(--blue4)}
+.xp-row[open] .xp-more{animation:xpOpen .25s ease}
+@keyframes xpOpen{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
 
 /* ── CERTIFICATIONS ── */
 #certifications{background:var(--blue5);padding:96px 0}
@@ -551,8 +526,9 @@ nav{
   width:40px;height:40px;border-radius:8px;
   background:rgba(37,99,235,0.15);
   display:flex;align-items:center;justify-content:center;
-  font-size:18px;flex-shrink:0;
+  flex-shrink:0;color:#93C5FD;
 }
+.contact-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .contact-text{}
 .contact-label{font-size:11px;color:var(--text3);letter-spacing:0.5px;margin-bottom:2px}
 .contact-val{font-size:14px;color:#fff;font-weight:500}
@@ -633,8 +609,11 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
   #experience{padding:64px 0}
   #certifications{padding:64px 0}
   #contact{padding:64px 0}
-  .exp-full-timeline::before{left:80px}
-  .exp-full-item{grid-template-columns:80px 1fr;gap:20px}
+  .about-left{position:static}
+  .abilities div{grid-template-columns:1fr;gap:4px}
+  .xp-row summary{grid-template-columns:1fr auto 18px;gap:6px 12px}
+  .xp-date{grid-column:1 / -1}
+  .xp-more{padding-left:0}
 }
 </style>
 </head>
@@ -759,128 +738,28 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
           <img src="about-photo.jpg" alt="Sk. Shoumik Haque" width="800" height="800" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;border-radius:12px;display:block;"/>
         </div>
         <div class="about-contact">
-          <a href="mailto:sheikhshoumik64@gmail.com">
-            <span class="about-contact-icon">✉️</span>sheikhshoumik64@gmail.com
-          </a>
-          <a href="tel:+8801905805093">
-            <span class="about-contact-icon">📞</span>01905805093
-          </a>
-          <a href="#">
-            <span class="about-contact-icon">📍</span>Dhaka, Bangladesh
-          </a>
-          <a href="https://linkedin.com/in/sheikh-shoumik-haque" target="_blank" rel="noopener">
-            <span class="about-contact-icon" style="background:#EFF6FF;color:#2563EB">in</span>sheikh-shoumik-haque
-          </a>
-          <a href="https://github.com/shoumiksoul01" target="_blank" rel="noopener">
-            <span class="about-contact-icon">⌥</span>shoumiksoul01
-          </a>
+          <a href="mailto:sheikhshoumik64@gmail.com"><span class="about-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>sheikhshoumik64@gmail.com</a>
+          <a href="tel:+8801905805093"><span class="about-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>01905805093</a>
+          <span class="about-contact-item"><span class="about-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>Dhaka, Bangladesh</span>
+          <a href="https://linkedin.com/in/sheikh-shoumik-haque" target="_blank" rel="noopener"><span class="about-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>sheikh-shoumik-haque</a>
+          <a href="https://github.com/shoumiksoul01" target="_blank" rel="noopener"><span class="about-contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-5-2"/></svg></span>shoumiksoul01</a>
         </div>
       </div>
       <div>
-        <p style="color:var(--text2);font-size:15px;line-height:1.8;margin-bottom:28px">
-          I'm a final-year Software Engineering student at Daffodil International University with a passion for building meaningful software and exploring AI-driven research. My academic journey has been defined by consistent academic excellence — maintaining a CGPA of 3.92/4.00 while actively engaging in research, campus leadership, and real-world development projects.
-        </p>
-        <p style="color:var(--text2);font-size:15px;line-height:1.8;margin-bottom:32px">
-          My research focuses on evaluating Large Language Models for clinical decision support in resource-limited healthcare settings. I believe technology, when built thoughtfully, can create meaningful change — especially in healthcare and education.
-        </p>
+        <p class="about-intro">I'm a final-year Software Engineering student at Daffodil International University, with a CGPA of 3.92/4.00. I research how well large language models support clinical decisions in resource-limited healthcare, and I build web and machine-learning projects along the way.</p>
+        <p class="about-now"><span class="live-dot" aria-hidden="true"></span>Currently teaching code at Dreamers Academy and looking for tech and academia roles.</p>
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab(event,'skills')">Skills</button>
-          <button class="tab-btn" onclick="switchTab(event,'experience')">Experience</button>
           <button class="tab-btn" onclick="switchTab(event,'education')">Education</button>
         </div>
         <div class="tab-content active" id="tab-skills">
-          <div class="skill-groups">
-            <div class="skill-group-row">
-              <span class="skill-group-label">Programming</span>
-              <div class="skill-tags">
-                <span class="skill-tag">Java</span>
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">PHP</span>
-              </div>
-            </div>
-            <div class="skill-group-row">
-              <span class="skill-group-label">Web</span>
-              <div class="skill-tags">
-                <span class="skill-tag">React</span>
-                <span class="skill-tag">Next.js</span>
-                <span class="skill-tag">FastAPI</span>
-                <span class="skill-tag">HTML</span>
-                <span class="skill-tag">CSS</span>
-                <span class="skill-tag">Firebase</span>
-                <span class="skill-tag">Laravel</span>
-              </div>
-            </div>
-            <div class="skill-group-row">
-              <span class="skill-group-label">ML / AI</span>
-              <div class="skill-tags">
-                <span class="skill-tag ml">XGBoost</span>
-                <span class="skill-tag ml">SHAP</span>
-                <span class="skill-tag ml">Scikit-learn</span>
-              </div>
-            </div>
-            <div class="skill-group-row">
-              <span class="skill-group-label">AI Tools</span>
-              <div class="skill-tags">
-                <span class="skill-tag ai">Claude</span>
-                <span class="skill-tag ai">ChatGPT</span>
-                <span class="skill-tag ai">Gemini</span>
-                <span class="skill-tag ai">Groq</span>
-                <span class="skill-tag ai">Perplexity</span>
-              </div>
-            </div>
-            <div class="skill-group-row">
-              <span class="skill-group-label">Database</span>
-              <div class="skill-tags">
-                <span class="skill-tag">MySQL</span>
-                <span class="skill-tag">Firebase DB</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="tab-content" id="tab-experience">
-          <div class="exp-timeline">
-            <div class="exp-item">
-              <span class="exp-date">Oct 2026<br/>Present</span>
-              <div class="exp-body">
-                <div class="exp-role">Coding Instructor (Part-Time)</div>
-                <div class="exp-org">Dreamers Academy · Remote</div>
-                <div class="exp-desc">Teaching Python, Scratch, HTML, CSS, and JavaScript to students aged 10–16 through live online classes in Bangla and English, both 1:1 and in batches.</div>
-              </div>
-            </div>
-            <div class="exp-item">
-              <span class="exp-date">Dec 2025<br/>April 2026</span>
-              <div class="exp-body">
-                <div class="exp-role">Remote Junior IT Officer</div>
-                <div class="exp-org">Red Network Ltd. · Remote</div>
-                <div class="exp-desc">Provided remote technical support for company systems and assisted with cloud infrastructure monitoring aligned with AWS Cloud Security practices.</div>
-              </div>
-            </div>
-            <div class="exp-item">
-              <span class="exp-date">2026<br/>Present</span>
-              <div class="exp-body">
-                <div class="exp-role">Campus Ambassador</div>
-                <div class="exp-org">Skill Jobs</div>
-                <div class="exp-desc">Coordinated the Skill Jobs NFC card promotional booth on campus and volunteered at the URIC drone seminar.</div>
-              </div>
-            </div>
-            <div class="exp-item">
-              <span class="exp-date">Jan 2025<br/>Jan 2026</span>
-              <div class="exp-body">
-                <div class="exp-role">Campus Ambassador</div>
-                <div class="exp-org">CareTutors</div>
-                <div class="exp-desc">Coordinated CareTutors booth at DIU Job Utshab, directly engaging 200+ prospective students. Led campus outreach via social media campaigns.</div>
-              </div>
-            </div>
-            <div class="exp-item">
-              <span class="exp-date">2024<br/>Present</span>
-              <div class="exp-body">
-                <div class="exp-role">Executive Member</div>
-                <div class="exp-org">DIU Data Science Club</div>
-                <div class="exp-desc">Delivered peer teaching sessions and workshops on data science, ML, and AI tools for members.</div>
-              </div>
-            </div>
-          </div>
+          <dl class="abilities">
+            <div><dt>Builds web apps</dt><dd>React · Next.js · FastAPI · Laravel · HTML &amp; CSS</dd></div>
+            <div><dt>Trains and explains models</dt><dd>Python · scikit-learn · XGBoost · SHAP · Pandas</dd></div>
+            <div><dt>Works with computer vision</dt><dd>MediaPipe · OpenCV</dd></div>
+            <div><dt>Stores data</dt><dd>MySQL · Firebase</dd></div>
+            <div><dt>Also writes</dt><dd>Java · JavaScript · PHP</dd></div>
+          </dl>
         </div>
         <div class="tab-content" id="tab-education">
           <div class="edu-list">
@@ -912,71 +791,72 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
   <div class="section">
     <div class="section-eyebrow">Work History</div>
     <h2 class="section-title">Experience & <span>Leadership</span></h2>
-    <div class="exp-full-timeline">
-      <div class="exp-full-item">
-        <div class="exp-full-date">Oct 2026<br/>Present</div>
-        <div class="exp-full-body">
-          <div class="exp-full-role">Coding Instructor (Part-Time)</div>
-          <div class="exp-full-org">Dreamers Academy</div>
-          <div class="exp-full-loc">📍 Remote · Live online classes</div>
-          <ul class="exp-full-bullets">
-            <li>Teach Python, Scratch, HTML, CSS, and JavaScript to students aged 10–16, covering fundamentals such as variables, loops, functions, and OOP.</li>
-            <li>Deliver sessions in Bangla and English, explaining technical concepts clearly to learners with no prior background.</li>
-            <li>Deliver both 1:1 sessions and group batches, with lesson plans that balance technical accuracy with interactive delivery.</li>
-            <li>Assess progress through assignments and projects, give constructive feedback, and provide extra support to students who fall behind.</li>
-            <li>Hold regular feedback sessions with parents on student performance.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="exp-full-item">
-        <div class="exp-full-date">Dec 2025<br/>April 2026</div>
-        <div class="exp-full-body">
-          <div class="exp-full-role">Remote Junior IT Officer</div>
-          <div class="exp-full-org">Red Network Ltd.</div>
-          <div class="exp-full-loc">📍 Remote · Khulna, Bangladesh</div>
-          <ul class="exp-full-bullets">
-            <li>Provided remote technical support for company systems, troubleshooting hardware, software, and connectivity issues.</li>
-            <li>Assisted with cloud infrastructure monitoring and basic configuration tasks aligned with AWS Cloud Security practices.</li>
-            <li>Maintained documentation for IT processes and coordinated with the development team on system-related issues.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="exp-full-item">
-        <div class="exp-full-date">2026<br/>Present</div>
-        <div class="exp-full-body">
-          <div class="exp-full-role">Campus Ambassador</div>
-          <div class="exp-full-org">Skill Jobs</div>
-          <div class="exp-full-loc">📍 Daffodil International University, Dhaka</div>
-          <ul class="exp-full-bullets">
-            <li>Coordinated the Skill Jobs NFC card promotional booth on campus.</li>
-            <li>Volunteered at the URIC drone seminar.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="exp-full-item">
-        <div class="exp-full-date">Jan 2025<br/>Jan 2026</div>
-        <div class="exp-full-body">
-          <div class="exp-full-role">Campus Ambassador</div>
-          <div class="exp-full-org">CareTutors</div>
-          <div class="exp-full-loc">📍 Daffodil International University, Dhaka</div>
-          <ul class="exp-full-bullets">
-            <li>Coordinated CareTutors booth at DIU Job Utshab, directly engaging 200+ prospective students.</li>
-            <li>Promoted e-learning platform across campus via targeted social media and peer outreach campaigns.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="exp-full-item">
-        <div class="exp-full-date">2024<br/>Present</div>
-        <div class="exp-full-body">
-          <div class="exp-full-role">Executive Member</div>
-          <div class="exp-full-org">DIU Data Science Club</div>
-          <div class="exp-full-loc">📍 Daffodil International University, Dhaka</div>
-          <ul class="exp-full-bullets">
-            <li>Delivered peer teaching sessions and workshops on data science, ML, and AI tools for members.</li>
-            <li>Supported AI literacy and awareness initiatives across the Software Engineering department.</li>
-          </ul>
-        </div>
-      </div>
+    <p class="xp-hint">Select a role to see details</p>
+    <div class="xp-group">
+      <div class="xp-head"><h3>Work</h3><span>2 roles</span></div>
+        <details class="xp-row">
+          <summary>
+            <span class="xp-date"><span class="live-dot" aria-label="current"></span>Oct 2026 – Present</span>
+            <span class="xp-main"><span class="xp-title"><b>Coding Instructor (Part-Time)</b> · Dreamers Academy</span><span class="xp-line">Teaches programming fundamentals in Bangla and English, 1:1 and in batches.</span></span>
+            <span class="xp-metric">ages 10–16</span>
+            <span class="xp-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="xp-more">
+            <div class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Remote · Live online classes</div>
+            <ul><li>Teach Python, Scratch, HTML, CSS, and JavaScript to students aged 10–16, covering fundamentals such as variables, loops, functions, and OOP.</li><li>Deliver sessions in Bangla and English, explaining technical concepts clearly to learners with no prior background.</li><li>Deliver both 1:1 sessions and group batches, with lesson plans that balance technical accuracy with interactive delivery.</li><li>Assess progress through assignments and projects, give constructive feedback, and provide extra support to students who fall behind.</li><li>Hold regular feedback sessions with parents on student performance.</li></ul>
+          </div>
+        </details>
+        <details class="xp-row">
+          <summary>
+            <span class="xp-date"><span class="live-dot off" aria-hidden="true"></span>Dec 2025 – Apr 2026</span>
+            <span class="xp-main"><span class="xp-title"><b>Remote Junior IT Officer</b> · Red Network Ltd.</span><span class="xp-line">Remote IT support and cloud monitoring aligned with AWS security practices.</span></span>
+            <span class="xp-metric">5 months</span>
+            <span class="xp-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="xp-more">
+            <div class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Remote · Khulna, Bangladesh</div>
+            <ul><li>Provided remote technical support for company systems, troubleshooting hardware, software, and connectivity issues.</li><li>Assisted with cloud infrastructure monitoring and basic configuration tasks aligned with AWS Cloud Security practices.</li><li>Maintained documentation for IT processes and coordinated with the development team on system-related issues.</li></ul>
+          </div>
+        </details>
+    </div>
+    <div class="xp-group">
+      <div class="xp-head"><h3>Campus &amp; community</h3><span>3 roles</span></div>
+        <details class="xp-row">
+          <summary>
+            <span class="xp-date"><span class="live-dot" aria-label="current"></span>2026 – Present</span>
+            <span class="xp-main"><span class="xp-title"><b>Campus Ambassador</b> · Skill Jobs</span><span class="xp-line">Ran the NFC card booth on campus and volunteered at the URIC drone seminar.</span></span>
+            <span class="xp-metric">2 events</span>
+            <span class="xp-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="xp-more">
+            <div class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Daffodil International University, Dhaka</div>
+            <ul><li>Coordinated the Skill Jobs NFC card promotional booth on campus.</li><li>Volunteered at the URIC drone seminar.</li></ul>
+          </div>
+        </details>
+        <details class="xp-row">
+          <summary>
+            <span class="xp-date"><span class="live-dot" aria-label="current"></span>2024 – Present</span>
+            <span class="xp-main"><span class="xp-title"><b>Executive Member</b> · DIU Data Science Club</span><span class="xp-line">Runs peer sessions and workshops on data science, ML, and AI tools.</span></span>
+            <span class="xp-metric">since 2024</span>
+            <span class="xp-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="xp-more">
+            <div class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Daffodil International University, Dhaka</div>
+            <ul><li>Delivered peer teaching sessions and workshops on data science, ML, and AI tools for members.</li><li>Supported AI literacy and awareness initiatives across the Software Engineering department.</li></ul>
+          </div>
+        </details>
+        <details class="xp-row">
+          <summary>
+            <span class="xp-date"><span class="live-dot off" aria-hidden="true"></span>Jan 2025 – Jan 2026</span>
+            <span class="xp-main"><span class="xp-title"><b>Campus Ambassador</b> · CareTutors</span><span class="xp-line">Ran the booth at DIU Job Utshab and campus outreach for the platform.</span></span>
+            <span class="xp-metric">200+ students</span>
+            <span class="xp-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="xp-more">
+            <div class="xp-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Daffodil International University, Dhaka</div>
+            <ul><li>Coordinated CareTutors booth at DIU Job Utshab, directly engaging 200+ prospective students.</li><li>Promoted e-learning platform across campus via targeted social media and peer outreach campaigns.</li></ul>
+          </div>
+        </details>
     </div>
   </div>
 </section>
@@ -1181,21 +1061,21 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
       <div>
         <div class="contact-info">
           <a class="contact-item" href="mailto:sheikhshoumik64@gmail.com">
-            <div class="contact-icon">✉️</div>
+            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
             <div class="contact-text">
               <div class="contact-label">EMAIL</div>
               <div class="contact-val">sheikhshoumik64@gmail.com</div>
             </div>
           </a>
           <a class="contact-item" href="tel:+8801905805093">
-            <div class="contact-icon">📞</div>
+            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
             <div class="contact-text">
               <div class="contact-label">PHONE</div>
               <div class="contact-val">01905805093</div>
             </div>
           </a>
           <div class="contact-item">
-            <div class="contact-icon">📍</div>
+            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
             <div class="contact-text">
               <div class="contact-label">LOCATION</div>
               <div class="contact-val">Dhaka, Bangladesh</div>
@@ -1289,7 +1169,7 @@ const observer = new IntersectionObserver((entries) => {
     if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
   });
 }, { threshold: 0.1 });
-document.querySelectorAll('.proj-card, .research-card, .cert-card, .exp-full-body').forEach(el => {
+document.querySelectorAll('.proj-card, .research-card, .cert-card, .xp-group').forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(20px)';
   el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
