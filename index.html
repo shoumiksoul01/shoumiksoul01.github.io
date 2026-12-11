@@ -1204,6 +1204,44 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
   @keyframes mm-jump { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-16px); } 70% { transform: translateY(-2px); } }
   @keyframes mm-z { 0% { transform: translate(0,0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(4px,-8px); opacity: 0; } }
 
+
+  /* props, poses and idle activities */
+  #mm-all { transition: transform .35s ease; }
+  #mm-legL, #mm-legR { transition: transform .35s ease; }
+  .mm-prop { opacity: 0; transform: scale(.4); transform-origin: 50% 100%; transition: opacity .25s, transform .3s cubic-bezier(.3,1.4,.5,1); }
+  #minime[data-sec="about"] #mm-cap, #minime[data-sec="projects"] #mm-laptop, #minime[data-sec="research"] #mm-tube,
+  #minime[data-sec="certifications"] #mm-cert, #minime[data-sec="contact"] #mm-env { opacity: 1; transform: none; }
+  #mm-armL, #mm-arm { transition: opacity .2s; }
+  #mm-tarmL, #mm-tarmR, #mm-carm { opacity: 0; transition: opacity .2s; transform-origin: 50% 8%; }
+  #mm-tarmL { transform: rotate(-32deg); }
+  #mm-tarmR { transform: rotate(32deg); }
+  #mm-carm { transform: rotate(-114deg); }
+  #minime.lapL #mm-armL { opacity: 0; } #minime.lapL #mm-tarmL { opacity: 1; }
+  #minime.lapR #mm-arm { opacity: 0; } #minime.lapR #mm-tarmR { opacity: 1; }
+  #minime.chai #mm-armL { opacity: 0; }
+  #minime.chai #mm-carm { opacity: 1; animation: mm-sip 3.6s ease-in-out infinite; }
+  .mm-steam { opacity: 0; }
+  #minime.chai .mm-steam { animation: mm-steam 1.6s ease-in-out infinite; }
+  #minime.typing #mm-tarmL { animation: mm-tapL .26s ease-in-out infinite alternate; }
+  #minime.typing #mm-tarmR { animation: mm-tapR .26s ease-in-out .13s infinite alternate; }
+  #minime.typing .mm-code { animation: mm-code .9s steps(2) infinite; }
+  .mm-bub { animation: mm-bubble 1.8s ease-in-out infinite; } .mm-bub.b2 { animation-delay: .6s; }
+  .mm-thumb { opacity: 0; }
+  #minime.thumb #mm-arm { transform: rotate(-95deg); animation: none; }
+  #minime.thumb .mm-thumb { opacity: 1; }
+  #minime.sit #mm-all { transform: translateY(13px); }
+  #minime.sit #mm-legL { transform: rotate(82deg); }
+  #minime.sit #mm-legR { transform: rotate(-82deg); }
+  #minime.sit #mm-arm { transform: rotate(-150deg); animation: mm-wave .5s ease-in-out infinite alternate; }
+  #minime.sit.sleep #mm-arm { transform: none; animation: none; }
+  #mm-look { transition: transform .12s ease-out; }
+  @keyframes mm-sip { 0%,100% { transform: rotate(-55deg); } 25%,45% { transform: rotate(-114deg); } 35% { transform: rotate(-106deg); } 60%,75% { transform: rotate(-114deg); } 68% { transform: rotate(-105deg); } }
+  @keyframes mm-steam { 0%,100% { opacity: 0; } 50% { opacity: .9; } }
+  @keyframes mm-tapL { from { transform: rotate(-32deg); } to { transform: rotate(-27deg); } }
+  @keyframes mm-tapR { from { transform: rotate(32deg); } to { transform: rotate(27deg); } }
+  @keyframes mm-code { 0% { opacity: 1; } 50% { opacity: .35; } }
+  @keyframes mm-bubble { 0%,100% { opacity: .2; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-1.5px); } }
+
   #minime .mm-say {
     position: absolute; bottom: calc(100% + 6px); left: 0; width: max-content; max-width: 190px;
     background: #0F172A; color: #E2E8F0; font-size: 12.5px; line-height: 1.4; padding: 8px 11px;
@@ -1232,17 +1270,43 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
     <div class="mm-flip">
       <svg viewBox="0 0 64 88" aria-hidden="true">
         <ellipse cx="32" cy="85" rx="17" ry="3" fill="#0F172A" opacity=".16"/>
-        <g id="mm-legL"><rect x="22" y="64" width="8" height="17" rx="3.5" fill="#1E293B"/><ellipse cx="25.5" cy="81.5" rx="6" ry="3" fill="#0F172A"/></g>
-        <g id="mm-legR"><rect x="34" y="64" width="8" height="17" rx="3.5" fill="#1E293B"/><ellipse cx="38.5" cy="81.5" rx="6" ry="3" fill="#0F172A"/></g>
+        <g id="mm-all">
+        <g id="mm-legL"><rect x="22" y="64" width="8" height="17" rx="3.5" fill="#1E293B"/><ellipse cx="25.5" cy="81.5" rx="6" ry="3" fill="#334155"/></g>
+        <g id="mm-legR"><rect x="34" y="64" width="8" height="17" rx="3.5" fill="#1E293B"/><ellipse cx="38.5" cy="81.5" rx="6" ry="3" fill="#334155"/></g>
         <g id="mm-upper">
-          <rect x="11" y="46" width="7" height="19" rx="3.5" fill="#3A2D3C"/>
-          <circle cx="14.5" cy="66" r="3.3" fill="#D9A07C"/>
+          <g id="mm-armL"><rect x="11" y="46" width="7" height="19" rx="3.5" fill="#3A2D3C"/>
+          <circle cx="14.5" cy="66" r="3.3" fill="#D9A07C"/></g>
           <rect x="16" y="43" width="32" height="26" rx="10" fill="#3A2D3C"/>
           <g stroke="#fff" stroke-opacity=".2" stroke-width=".7"><path d="M22 46v21M26.5 46v21M37.5 46v21M42 46v21"/></g>
           <path d="M27 43h10l-5 14z" fill="#EEF2F7"/>
           <path d="M26 43l-3 13 8 3M38 43l3 13-8 3" fill="none" stroke="#2A1F2C" stroke-width="1.2" stroke-linejoin="round"/>
           <circle cx="29" cy="62" r="1" fill="#1C1917"/><circle cx="35" cy="62" r="1" fill="#1C1917"/>
-          <g id="mm-arm"><rect x="46" y="46" width="7" height="19" rx="3.5" fill="#3A2D3C"/><circle cx="49.5" cy="66" r="3.3" fill="#D9A07C"/></g>
+          <g id="mm-arm"><rect x="46" y="46" width="7" height="19" rx="3.5" fill="#3A2D3C"/><circle cx="49.5" cy="66" r="3.3" fill="#D9A07C"/><ellipse class="mm-thumb" cx="53.800" cy="64.400" rx="2.300" ry="1.500" fill="#D9A07C"/></g>
+          <g id="mm-laptop" class="mm-prop">
+            <rect x="18.500" y="46" width="27" height="15" rx="1.800" fill="#0B1220" stroke="#94A3B8" stroke-width="1.200"/>
+            <g class="mm-code"><rect x="21.500" y="49.500" width="12" height="1.300" rx=".6" fill="#60A5FA"/><rect x="23.500" y="52.500" width="17" height="1.300" rx=".6" fill="#34D399"/><rect x="21.500" y="55.500" width="9" height="1.300" rx=".6" fill="#FBBF24"/></g>
+            <path d="M15 61.500h34l-2.500 3.400h-29z" fill="#94A3B8"/>
+          </g>
+          <g id="mm-tarmL"><rect x="11" y="46" width="7" height="19" rx="3.500" fill="#3A2D3C"/><circle cx="14.500" cy="66" r="3.300" fill="#D9A07C"/></g>
+          <g id="mm-tarmR"><rect x="46" y="46" width="7" height="19" rx="3.500" fill="#3A2D3C"/><circle cx="49.500" cy="66" r="3.300" fill="#D9A07C"/></g>
+          <g transform="rotate(14 12 62)"><g id="mm-tube" class="mm-prop">
+            <rect x="9.500" y="48" width="5.600" height="19" rx="2.800" fill="#fff" fill-opacity=".55" stroke="#94A3B8" stroke-width="1"/>
+            <rect x="10.400" y="57" width="3.800" height="9.200" rx="1.900" fill="#38BDF8"/>
+            <circle class="mm-bub" cx="12.300" cy="54.500" r=".9" fill="#7DD3FC"/><circle class="mm-bub b2" cx="13" cy="51.500" r=".7" fill="#7DD3FC"/>
+            <circle cx="12.300" cy="66" r="3.200" fill="#D9A07C"/>
+          </g></g>
+          <g transform="rotate(-6 10 60)"><g id="mm-cert" class="mm-prop">
+            <rect x="1" y="50" width="19" height="14" rx="1.200" fill="#FEF3C7" stroke="#D97706" stroke-width=".9"/>
+            <path d="M4 54h13M4 57h9" stroke="#D97706" stroke-width=".9" stroke-linecap="round" opacity=".6"/>
+            <path d="M14.500 60.500l-1.200 4 1.700-1 1.700 1-1.200-4z" fill="#DC2626"/><circle cx="15" cy="60" r="2.400" fill="#DC2626"/>
+            <circle cx="12" cy="66" r="3.200" fill="#D9A07C"/>
+          </g></g>
+          <g id="mm-env" class="mm-prop">
+            <rect x="2.500" y="53" width="18" height="12.500" rx="1.600" fill="#fff" stroke="#94A3B8" stroke-width="1"/>
+            <path d="M3 54l8.500 6.500L20 54" fill="none" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round"/>
+            <circle cx="11.500" cy="60.500" r="1.500" fill="#EF4444"/>
+            <circle cx="12" cy="66" r="3.200" fill="#D9A07C"/>
+          </g>
           <g id="mm-head">
             <path d="M14.600 24c-2.500 .5-3.400 5.500-1.200 8 1 1.100 2.400 1.400 3.600.6z" fill="#C48F6C"/>
             <path d="M49.400 24c2.500 .5 3.400 5.500 1.200 8-1 1.100-2.400 1.400-3.600.6z" fill="#C48F6C"/>
@@ -1265,9 +1329,17 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
             <rect x="17.500" y="23" width="13.800" height="8.600" rx="1.900" fill="#fff" fill-opacity=".28" stroke="#2A1F1C" stroke-width="1.450"/>
             <rect x="32.700" y="23" width="13.800" height="8.600" rx="1.900" fill="#fff" fill-opacity=".28" stroke="#2A1F1C" stroke-width="1.450"/>
             <path d="M31.300 25.800h1.400" stroke="#2A1F1C" stroke-width="1.300"/>
-            <ellipse class="mm-eye" cx="24.400" cy="27.400" rx="1.700" ry="1.500" fill="#1C1917"/><ellipse class="mm-eye" cx="39.600" cy="27.400" rx="1.700" ry="1.500" fill="#1C1917"/>
+            <g id="mm-look"><ellipse class="mm-eye" cx="24.400" cy="27.400" rx="1.700" ry="1.500" fill="#1C1917"/><ellipse class="mm-eye" cx="39.600" cy="27.400" rx="1.700" ry="1.500" fill="#1C1917"/></g>
+            <g id="mm-cap" class="mm-prop"><path d="M22 7v5c0 3.500 20 3.500 20 0V7z" fill="#1F2937"/><path d="M13.500 5.500L32 -2.500 50.500 5.500 32 13z" fill="#111827"/><path d="M32 13L32 5.500" stroke="#374151" stroke-width=".6"/><circle cx="32" cy="5.200" r="1.300" fill="#F59E0B"/><path d="M46 7.200V15" stroke="#F59E0B" stroke-width="1.100" stroke-linecap="round"/><circle cx="46" cy="16" r="1.500" fill="#F59E0B"/></g>
+          </g>
+          <g id="mm-carm"><rect x="11" y="46" width="7" height="19" rx="3.500" fill="#3A2D3C"/><circle cx="14.500" cy="66" r="3.300" fill="#D9A07C"/>
+            <rect x="15" y="62.500" width="5.600" height="7" rx="1.300" fill="#F8FAFC" stroke="#CBD5E1" stroke-width=".8"/>
+            <rect x="19.600" y="63.300" width="1.100" height="5.400" fill="#B45309"/>
+            <path d="M16.500 69.500c0 3.200 3 3 3 1" fill="none" stroke="#CBD5E1" stroke-width=".9" stroke-linecap="round"/>
+            <path class="mm-steam" d="M22.500 65c1.500-1.300 3-.2 4.500-1.500s3-.2 4.500-1.500" fill="none" stroke="#94A3B8" stroke-width=".8" stroke-linecap="round"/>
           </g>
           <text id="mm-zzz" x="48" y="10">z</text>
+        </g>
         </g>
       </svg>
     </div>
@@ -1283,6 +1355,7 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
 
   const say = el.querySelector(".mm-say");
   const hit = el.querySelector(".mm-hit");
+  const look = document.getElementById("mm-look");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const TIPS = {
     home: "Hi, I'm the pocket edition of Shoumik. Scroll and I'll tag along.",
@@ -1295,10 +1368,14 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
   };
   const IDS = Object.keys(TIPS);
 
-  let x = 14, tx = 14, running = false, lastDir = 1, sayTimer = 0, sleepTimer = 0;
+  let x = 14, tx = 14, running = false, sayTimer = 0, idleTimer = 0, sleepTimer = 0, lookTimer = 0;
+  let sec = "home", thumb = false, hov = false, mouse = null, lookLocked = false, saidBye = false, secQueued = false, lookQueued = false;
+
+  const docH = () => document.documentElement.scrollHeight;
+  const atBottom = () => docH() > innerHeight + 200 && scrollY + innerHeight >= docH() - 40;
 
   function target() {
-    const max = document.documentElement.scrollHeight - innerHeight;
+    const max = docH() - innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
     const lo = 14, reserve = innerWidth <= 480 ? 84 : 104;
     const hi = Math.max(lo, innerWidth - el.offsetWidth - reserve);
@@ -1310,42 +1387,7 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
   }
   function setWalk(on) { el.classList.toggle("walk", on && !calm); }
 
-  function tick() {
-    const d = tx - x;
-    if (Math.abs(d) < 0.4) { x = tx; apply(); setWalk(false); running = false; return; }
-    x += d * 0.085;
-    if (Math.abs(d) > 1) { lastDir = d > 0 ? 1 : -1; el.classList.toggle("left", lastDir < 0); }
-    setWalk(true);
-    apply();
-    requestAnimationFrame(tick);
-  }
-
-  function wake() {
-    el.classList.remove("sleep");
-    clearTimeout(sleepTimer);
-    sleepTimer = setTimeout(() => { if (!running) el.classList.add("sleep"); }, 9000);
-  }
-
-  function onScroll() {
-    tx = target();
-    wake();
-    if (calm) { x = tx; apply(); return; }
-    if (!running) { running = true; requestAnimationFrame(tick); }
-    if (scrollY > 220) greet();
-  }
-
-  function speak(text, ms) {
-    say.textContent = text;
-    say.classList.add("show");
-    clearTimeout(sayTimer);
-    sayTimer = setTimeout(() => say.classList.remove("show"), ms || 3800);
-  }
-
-  function greet() {
-    try { if (sessionStorage.getItem("miniMeHi")) return; sessionStorage.setItem("miniMeHi", "1"); } catch (e) { return; }
-    speak("I'll tag along while you scroll. Click me for a tip.", 4500);
-  }
-
+  // --- which part of the page is he on? decides his prop
   function currentSection() {
     const mid = innerHeight / 2;
     for (const id of IDS) {
@@ -1356,12 +1398,151 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
     }
     return "home";
   }
+  function refresh() {
+    el.dataset.sec = sec;
+    el.classList.toggle("lapL", sec === "projects");
+    el.classList.toggle("lapR", sec === "projects" && !thumb && !hov);
+    el.classList.toggle("thumb", thumb);
+    if (sec !== "projects") el.classList.remove("typing");
+  }
+  function queueSection() {
+    if (secQueued) return;
+    secQueued = true;
+    requestAnimationFrame(() => {
+      secQueued = false;
+      const s = currentSection();
+      if (s !== sec) { sec = s; refresh(); }
+    });
+  }
 
-  hit.addEventListener("click", () => {
+  // --- eyes follow the pointer (or whatever he was asked to look at)
+  function aim(px, py) {
+    if (!look) return;
+    const r = hit.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height * 0.33;
+    const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220);
+    let nx = (dx / d) * k;
+    const ny = (dy / d) * k;
+    if (el.classList.contains("left")) nx = -nx;
+    look.style.transform = "translate(" + (nx * 1.5).toFixed(2) + "px," + (ny * 1.1).toFixed(2) + "px)";
+  }
+  function lookAt(px, py, ms) {
+    if (calm) return;
+    lookLocked = true;
+    aim(px, py);
+    clearTimeout(lookTimer);
+    lookTimer = setTimeout(() => {
+      lookLocked = false;
+      if (mouse) aim(mouse.x, mouse.y); else if (look) look.style.transform = "";
+    }, ms);
+  }
+  if (!calm) {
+    addEventListener("pointermove", e => {
+      mouse = { x: e.clientX, y: e.clientY };
+      if (lookLocked || lookQueued) return;
+      lookQueued = true;
+      requestAnimationFrame(() => { lookQueued = false; if (!lookLocked && mouse) aim(mouse.x, mouse.y); });
+    }, { passive: true });
+  }
+
+  // --- idle life: sit and wave at the bottom, type on the laptop, sip tea, then nap
+  function speak(text, ms) {
+    say.textContent = text;
+    say.classList.add("show");
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => say.classList.remove("show"), ms || 3800);
+  }
+  function sitDown() {
+    el.classList.remove("typing", "chai");
+    el.classList.add("sit");
+    if (!saidBye) { saidBye = true; speak("That's the whole tour. Thanks for stopping by!", 4200); }
+  }
+  function rest() {
+    clearTimeout(idleTimer); clearTimeout(sleepTimer);
+    idleTimer = setTimeout(() => {
+      if (running) return;
+      if (atBottom()) sitDown();
+      else if (sec === "projects") el.classList.add("typing");
+      else el.classList.add("chai");
+    }, 3500);
+    sleepTimer = setTimeout(() => {
+      if (!running) { el.classList.remove("typing", "chai"); el.classList.add("sleep"); }
+    }, 11000);
+  }
+  function wake(keepSit) {
+    el.classList.remove("sleep", "typing", "chai");
+    if (!keepSit) el.classList.remove("sit");
+    rest();
+  }
+
+  function tick() {
+    const d = tx - x;
+    if (Math.abs(d) < 0.4) {
+      x = tx; apply(); setWalk(false); running = false;
+      rest();
+      if (atBottom()) setTimeout(() => { if (!running && atBottom()) sitDown(); }, 500);
+      return;
+    }
+    x += d * 0.085;
+    if (Math.abs(d) > 1) el.classList.toggle("left", d < 0);
+    setWalk(true);
+    apply();
+    if (mouse && !lookLocked && !calm) aim(mouse.x, mouse.y);
+    requestAnimationFrame(tick);
+  }
+
+  function onScroll() {
+    tx = target();
     wake();
+    queueSection();
+    if (calm) { x = tx; apply(); return; }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+    if (scrollY > 220) greet();
+  }
+
+  function greet() {
+    try { if (sessionStorage.getItem("miniMeHi")) return; sessionStorage.setItem("miniMeHi", "1"); } catch (e) { return; }
+    speak("I'll tag along while you scroll. Click me for a tip.", 4500);
+  }
+
+  // --- reactions
+  hit.addEventListener("click", () => {
+    wake(true);
     if (!calm) { el.classList.remove("jump"); void el.offsetWidth; el.classList.add("jump"); setTimeout(() => el.classList.remove("jump"), 600); }
-    speak(TIPS[currentSection()]);
+    sec = currentSection(); refresh();
+    speak(TIPS[sec]);
   });
+  const hoverOn = () => { hov = true; refresh(); };
+  const hoverOff = () => { hov = false; refresh(); };
+  hit.addEventListener("mouseenter", hoverOn); hit.addEventListener("mouseleave", hoverOff);
+  hit.addEventListener("focus", hoverOn); hit.addEventListener("blur", hoverOff);
+
+  const cta = document.querySelector(".nav-cta");
+  if (cta) {
+    cta.addEventListener("mouseenter", () => {
+      thumb = true; refresh();
+      const r = cta.getBoundingClientRect();
+      lookAt(r.left + r.width / 2, r.top + r.height / 2, 1800);
+      speak("Good call.", 1700);
+    });
+    cta.addEventListener("mouseleave", () => { thumb = false; refresh(); });
+  }
+
+  // The chat widget is defined further down the page, so wait until everything exists.
+  function watchChat() {
+    const chatPanel = document.getElementById("chat-panel"), chatBubble = document.getElementById("chat-bubble");
+    if (!chatPanel || !chatBubble || !window.MutationObserver) return;
+    new MutationObserver(() => {
+      if (!chatPanel.classList.contains("open")) return;
+      const r = chatBubble.getBoundingClientRect();
+      lookAt(r.left + r.width / 2, r.top + r.height / 2, 2600);
+      wake(true);
+      try { if (sessionStorage.getItem("miniMeChat")) return; sessionStorage.setItem("miniMeChat", "1"); } catch (e) { return; }
+      speak("That chat knows his whole CV. Ask it anything.", 3800);
+    }).observe(chatPanel, { attributes: true, attributeFilter: ["class"] });
+  }
+  if (document.readyState === "complete") watchChat(); else addEventListener("load", watchChat);
+
   el.querySelector(".mm-hide").addEventListener("click", () => {
     el.hidden = true;
     try { localStorage.setItem("miniMeOff", "1"); } catch (e) {}
@@ -1369,7 +1550,9 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
 
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", () => { tx = target(); if (calm || !running) { x = tx; apply(); } });
-  x = tx = target(); apply(); wake();
+  x = tx = target(); apply();
+  sec = currentSection(); refresh();
+  rest();
 })();
 </script>
 
