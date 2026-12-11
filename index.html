@@ -1166,6 +1166,203 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
 });
 </script>
 
+<!-- Mini Shoumik: a small cartoon companion that walks along the bottom as you scroll -->
+<style>
+  #minime {
+    position: fixed; left: 0; bottom: 6px; width: 56px; z-index: 9990;
+    transform: translate3d(14px, 0, 0); will-change: transform;
+    pointer-events: none; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #minime .mm-hit { pointer-events: auto; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #minime .mm-hit:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; border-radius: 10px; }
+  #minime .mm-flip { transform-origin: 50% 100%; transition: transform .25s ease; }
+  #minime.left .mm-flip { transform: scaleX(-1); }
+  #minime svg { display: block; width: 100%; height: auto; overflow: visible; }
+  #minime svg * { transform-box: fill-box; }
+
+  #mm-upper { animation: mm-breathe 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+  #mm-legL, #mm-legR { transform-origin: 50% 0; }
+  #mm-arm { transform-origin: 50% 8%; transition: transform .25s ease; }
+  .mm-eye { transform-origin: 50% 50%; animation: mm-blink 5s infinite; }
+
+  #minime.walk #mm-upper { animation: mm-bob .36s ease-in-out infinite; }
+  #minime.walk #mm-legL { animation: mm-step .36s ease-in-out infinite; }
+  #minime.walk #mm-legR { animation: mm-step .36s ease-in-out infinite reverse; }
+  #minime .mm-hit:hover #mm-arm, #minime .mm-hit:focus-visible #mm-arm { transform: rotate(-150deg); animation: mm-wave .5s ease-in-out infinite alternate; }
+  #minime.jump .mm-flip { animation: mm-jump .55s cubic-bezier(.3,.7,.4,1); }
+
+  #minime.sleep .mm-eye { animation: none; transform: scaleY(.12); }
+  #minime.sleep #mm-upper { animation: mm-breathe 4.5s ease-in-out infinite; }
+  #mm-zzz { opacity: 0; font: 700 9px system-ui, sans-serif; fill: #64748B; }
+  #minime.sleep #mm-zzz { opacity: 1; animation: mm-z 2.4s ease-in-out infinite; }
+
+  @keyframes mm-breathe { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
+  @keyframes mm-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.2px); } }
+  @keyframes mm-step { 0%,100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+  @keyframes mm-blink { 0%,93%,100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  @keyframes mm-wave { from { transform: rotate(-135deg); } to { transform: rotate(-165deg); } }
+  @keyframes mm-jump { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-16px); } 70% { transform: translateY(-2px); } }
+  @keyframes mm-z { 0% { transform: translate(0,0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(4px,-8px); opacity: 0; } }
+
+  #minime .mm-say {
+    position: absolute; bottom: calc(100% + 6px); left: 0; width: max-content; max-width: 190px;
+    background: #0F172A; color: #E2E8F0; font-size: 12.5px; line-height: 1.4; padding: 8px 11px;
+    border-radius: 12px; border-bottom-left-radius: 3px; box-shadow: 0 6px 18px rgba(15,23,42,.3);
+    opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none;
+  }
+  #minime.right .mm-say { left: auto; right: 0; border-bottom-left-radius: 12px; border-bottom-right-radius: 3px; }
+  #minime .mm-say.show { opacity: 1; transform: none; }
+  #minime .mm-hide {
+    position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%;
+    border: 0; background: #334155; color: #fff; font-size: 12px; line-height: 1; cursor: pointer;
+    pointer-events: auto; opacity: 0; transition: opacity .15s;
+  }
+  #minime:hover .mm-hide, #minime .mm-hide:focus-visible { opacity: 1; }
+  @media (max-width: 480px) { #minime { width: 46px; } }
+  @media (prefers-reduced-motion: reduce) {
+    #minime *, #minime .mm-flip { animation: none !important; transition: none !important; }
+  }
+  @media print { #minime { display: none; } }
+</style>
+
+<div id="minime" hidden>
+  <div class="mm-say" role="status" aria-live="polite"></div>
+  <button class="mm-hide" type="button" aria-label="Hide mini Shoumik" title="Hide">×</button>
+  <button class="mm-hit" type="button" aria-label="Mini Shoumik. Click for a tip about this part of the page.">
+    <div class="mm-flip">
+      <svg viewBox="0 0 64 88" aria-hidden="true">
+        <ellipse cx="32" cy="85" rx="17" ry="3" fill="#0F172A" opacity=".16"/>
+        <g id="mm-legL"><rect x="22" y="64" width="8" height="17" rx="3.5" fill="#1E293B"/><ellipse cx="25.5" cy="81.5" rx="6" ry="3" fill="#0F172A"/></g>
+        <g id="mm-legR"><rect x="34" y="64" width="8" height="17" rx="3.5" fill="#1E293B"/><ellipse cx="38.5" cy="81.5" rx="6" ry="3" fill="#0F172A"/></g>
+        <g id="mm-upper">
+          <rect x="11" y="46" width="7" height="19" rx="3.5" fill="#3A2D3C"/>
+          <circle cx="14.5" cy="66" r="3.3" fill="#D9A07C"/>
+          <rect x="16" y="43" width="32" height="26" rx="10" fill="#3A2D3C"/>
+          <g stroke="#fff" stroke-opacity=".2" stroke-width=".7"><path d="M22 46v21M26.5 46v21M37.5 46v21M42 46v21"/></g>
+          <path d="M27 43h10l-5 14z" fill="#EEF2F7"/>
+          <path d="M26 43l-3 13 8 3M38 43l3 13-8 3" fill="none" stroke="#2A1F2C" stroke-width="1.2" stroke-linejoin="round"/>
+          <circle cx="29" cy="62" r="1" fill="#1C1917"/><circle cx="35" cy="62" r="1" fill="#1C1917"/>
+          <g id="mm-arm"><rect x="46" y="46" width="7" height="19" rx="3.5" fill="#3A2D3C"/><circle cx="49.5" cy="66" r="3.3" fill="#D9A07C"/></g>
+          <g id="mm-head">
+            <circle cx="15" cy="28" r="3.2" fill="#C98F6B"/><circle cx="49" cy="28" r="3.2" fill="#C98F6B"/>
+            <circle cx="32" cy="26" r="17" fill="#D9A07C"/>
+            <path d="M15.2 27c.6 11 8 15.5 16.8 15.5S48.2 38 48.8 27c-1.8 6.5-8 9-16.8 9s-15-2.500-16.800-9z" fill="#2B2220"/>
+            <path d="M24.500 33c2.500-2.300 12.500-2.300 15 0-3 .8-12 .8-15 0z" fill="#2B2220"/>
+            <path d="M27.500 34.300c2.800 3.200 6.200 3.200 9 0z" fill="#fff" stroke="#2B2220" stroke-width=".9" stroke-linejoin="round"/>
+            <path d="M14.500 25C13 10 24 3.500 33 4.500c10 .8 17.500 7 16.500 20.500-1.800-5-5-8.500-9.500-9.800-5.500-1.600-12.500-.5-17.500 3.800z" fill="#1C1917"/>
+            <path d="M23 9.500C25 2 37 .5 43.500 7c-6-2-13.500-1.500-20.500 2.500z" fill="#1C1917"/>
+            <circle cx="21" cy="33" r="2.300" fill="#E88F7A" opacity=".3"/><circle cx="43" cy="33" r="2.300" fill="#E88F7A" opacity=".3"/>
+            <rect x="18.500" y="21.500" width="12.500" height="9" rx="2.800" fill="#fff" fill-opacity=".35" stroke="#1C1917" stroke-width="1.800"/>
+            <rect x="33" y="21.500" width="12.500" height="9" rx="2.800" fill="#fff" fill-opacity=".35" stroke="#1C1917" stroke-width="1.800"/>
+            <path d="M31 25h2" stroke="#1C1917" stroke-width="1.600"/>
+            <circle class="mm-eye" cx="24.800" cy="26.200" r="1.700" fill="#1C1917"/><circle class="mm-eye" cx="39.200" cy="26.200" r="1.700" fill="#1C1917"/>
+          </g>
+          <text id="mm-zzz" x="48" y="10">z</text>
+        </g>
+      </svg>
+    </div>
+  </button>
+</div>
+
+<script>
+(function () {
+  const el = document.getElementById("minime");
+  if (!el) return;
+  try { if (localStorage.getItem("miniMeOff") === "1") return; } catch (e) {}
+  el.hidden = false;
+
+  const say = el.querySelector(".mm-say");
+  const hit = el.querySelector(".mm-hit");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TIPS = {
+    home: "Hi, I'm the pocket edition of Shoumik. Scroll and I'll tag along.",
+    about: "That's the real one. I'm the travel size.",
+    experience: "He's teaching Python and Scratch to school kids right now.",
+    projects: "Try the TryOn.ai demo. It's his flagship project.",
+    research: "LLMs for clinical decision support. Serious stuff.",
+    certifications: "Six certificates so far, and counting.",
+    contact: "Say hello. He's looking for tech and academia roles."
+  };
+  const IDS = Object.keys(TIPS);
+
+  let x = 14, tx = 14, running = false, lastDir = 1, sayTimer = 0, sleepTimer = 0;
+
+  function target() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const lo = 14, reserve = innerWidth <= 480 ? 84 : 104;
+    const hi = Math.max(lo, innerWidth - el.offsetWidth - reserve);
+    return lo + p * (hi - lo);
+  }
+  function apply() {
+    el.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
+    el.classList.toggle("right", x > innerWidth / 2);
+  }
+  function setWalk(on) { el.classList.toggle("walk", on && !calm); }
+
+  function tick() {
+    const d = tx - x;
+    if (Math.abs(d) < 0.4) { x = tx; apply(); setWalk(false); running = false; return; }
+    x += d * 0.085;
+    if (Math.abs(d) > 1) { lastDir = d > 0 ? 1 : -1; el.classList.toggle("left", lastDir < 0); }
+    setWalk(true);
+    apply();
+    requestAnimationFrame(tick);
+  }
+
+  function wake() {
+    el.classList.remove("sleep");
+    clearTimeout(sleepTimer);
+    sleepTimer = setTimeout(() => { if (!running) el.classList.add("sleep"); }, 9000);
+  }
+
+  function onScroll() {
+    tx = target();
+    wake();
+    if (calm) { x = tx; apply(); return; }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+    if (scrollY > 220) greet();
+  }
+
+  function speak(text, ms) {
+    say.textContent = text;
+    say.classList.add("show");
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => say.classList.remove("show"), ms || 3800);
+  }
+
+  function greet() {
+    try { if (sessionStorage.getItem("miniMeHi")) return; sessionStorage.setItem("miniMeHi", "1"); } catch (e) { return; }
+    speak("I'll tag along while you scroll. Click me for a tip.", 4500);
+  }
+
+  function currentSection() {
+    const mid = innerHeight / 2;
+    for (const id of IDS) {
+      const s = document.getElementById(id);
+      if (!s) continue;
+      const r = s.getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) return id;
+    }
+    return "home";
+  }
+
+  hit.addEventListener("click", () => {
+    wake();
+    if (!calm) { el.classList.remove("jump"); void el.offsetWidth; el.classList.add("jump"); setTimeout(() => el.classList.remove("jump"), 600); }
+    speak(TIPS[currentSection()]);
+  });
+  el.querySelector(".mm-hide").addEventListener("click", () => {
+    el.hidden = true;
+    try { localStorage.setItem("miniMeOff", "1"); } catch (e) {}
+  });
+
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => { tx = target(); if (calm || !running) { x = tx; apply(); } });
+  x = tx = target(); apply(); wake();
+})();
+</script>
+
 <!-- Portfolio Chat Widget -->
 <style>
   #chat-widget {
