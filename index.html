@@ -1250,12 +1250,6 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
   }
   #minime.right .mm-say { left: auto; right: 0; border-bottom-left-radius: 12px; border-bottom-right-radius: 3px; }
   #minime .mm-say.show { opacity: 1; transform: none; }
-  #minime .mm-hide {
-    position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%;
-    border: 0; background: #334155; color: #fff; font-size: 12px; line-height: 1; cursor: pointer;
-    pointer-events: auto; opacity: 0; transition: opacity .15s;
-  }
-  #minime:hover .mm-hide, #minime .mm-hide:focus-visible { opacity: 1; }
   @media (max-width: 480px) { #minime { width: 46px; } }
   @media (prefers-reduced-motion: reduce) {
     #minime *, #minime .mm-flip { animation: none !important; transition: none !important; }
@@ -1265,7 +1259,6 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
 
 <div id="minime" hidden>
   <div class="mm-say" role="status" aria-live="polite"></div>
-  <button class="mm-hide" type="button" aria-label="Hide mini Shoumik" title="Hide">×</button>
   <button class="mm-hit" type="button" aria-label="Mini Shoumik. Click for a tip about this part of the page.">
     <div class="mm-flip">
       <svg viewBox="0 0 64 88" aria-hidden="true">
@@ -1350,7 +1343,7 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
 (function () {
   const el = document.getElementById("minime");
   if (!el) return;
-  try { if (localStorage.getItem("miniMeOff") === "1") return; } catch (e) {}
+  try { localStorage.removeItem("miniMeOff"); } catch (e) {}
   el.hidden = false;
 
   const say = el.querySelector(".mm-say");
@@ -1542,11 +1535,6 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
     }).observe(chatPanel, { attributes: true, attributeFilter: ["class"] });
   }
   if (document.readyState === "complete") watchChat(); else addEventListener("load", watchChat);
-
-  el.querySelector(".mm-hide").addEventListener("click", () => {
-    el.hidden = true;
-    try { localStorage.setItem("miniMeOff", "1"); } catch (e) {}
-  });
 
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", () => { tx = target(); if (calm || !running) { x = tx; apply(); } });
