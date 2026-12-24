@@ -410,43 +410,21 @@ nav{
 .proj-link.live:hover{background:var(--blue4)}
 
 /* ── EXPERIENCE ── */
-#experience{background:#fff;padding:96px 0}
-.tl{position:relative;display:flex;flex-direction:column;gap:28px;--dx:150px}
-.tl-track{position:absolute;left:var(--dx);top:8px;bottom:8px;width:2px;margin-left:-1px;background:var(--line);border-radius:2px;overflow:hidden}
-.tl-fill{position:absolute;inset:0;background:linear-gradient(var(--blue2),var(--blue));transform-origin:top;transform:scaleY(0);will-change:transform}
-.tl-item{display:grid;grid-template-columns:118px 64px 1fr;align-items:start;position:relative}
-.tl-date{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--text3);text-align:right;padding-top:20px;transition:color .4s}
-.tl-now{display:inline-flex;align-items:center;gap:6px}
-.tl-dot{justify-self:center;margin-top:24px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--line);
-  position:relative;z-index:1;transition:border-color .35s,background .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
-.tl-dot::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--blue2);opacity:0;transform:scale(.6)}
-.tl-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 26px;
-  transition:border-color .3s,box-shadow .3s,transform .3s}
-.tl-card:hover{border-color:var(--blue4);box-shadow:0 10px 30px -18px rgba(37,99,235,.45);transform:translateY(-2px)}
-.tl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.tl-role{font-size:15px;font-weight:700;color:var(--text);margin:0}
-.tl-org{font-size:13.5px;color:var(--blue);margin-top:3px}
-.tl-metric{font-family:var(--mono);font-size:11px;color:var(--text2);background:#F1F5F9;border:1px solid var(--line);padding:3px 9px;border-radius:20px;white-space:nowrap}
-.tl-loc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3);margin-top:6px}
-.tl-loc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tl-bullets{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
-.tl-bullets li{font-size:13.5px;color:var(--text2);line-height:1.6;padding-left:16px;position:relative}
-.tl-bullets li::before{content:'';position:absolute;left:0;top:.75em;width:8px;height:1.5px;background:var(--blue4)}
-/* scroll states (only when JS has prepared the timeline) */
-.tl.js .tl-card{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
-.tl.js .tl-bullets li{opacity:0;transform:translateX(-8px);transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--k) * 70ms + 250ms)}
-.tl.js .tl-item.in .tl-card{opacity:1;transform:none}
-.tl.js .tl-item.in .tl-card:hover{transform:translateY(-2px)}
-.tl.js .tl-item.in .tl-bullets li{opacity:1;transform:none}
-.tl-item.lit .tl-dot{border-color:var(--blue);background:var(--blue);transform:scale(1.15)}
-.tl-item.lit .tl-dot::after{animation:ring .9s ease-out 1}
-.tl-item.lit .tl-date{color:var(--blue)}
-@keyframes ring{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(1.6)}}
-@media (prefers-reduced-motion:reduce){
-  .tl.js .tl-card,.tl.js .tl-bullets li{opacity:1;transform:none;transition:none}
-  .tl-item.lit .tl-dot::after{animation:none}
-}
-
+#experience{background:#0C0C0C}
+.xp-panel{background:#fff;color:#0C0C0C;border-radius:clamp(32px,5vw,60px) clamp(32px,5vw,60px) 0 0;padding:clamp(88px,8vw,104px) 20px 64px}
+.xp-title{font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;text-align:center;line-height:1;
+  font-size:clamp(2.4rem,10vw,8rem);margin-bottom:clamp(36px,6vw,72px)}
+.xp-list{list-style:none;max-width:960px;margin:0 auto}
+.xp-row{display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:start;padding:36px 0;border-top:1px solid rgba(12,12,12,.15)}
+.xp-row:last-child{border-bottom:1px solid rgba(12,12,12,.15)}
+.xp-num{font-family:'Kanit',var(--serif);font-weight:900;font-size:clamp(3rem,8vw,6.5rem);line-height:.95}
+.xp-role{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.6rem);font-weight:600;text-transform:uppercase;line-height:1.25}
+.xp-meta{font-size:13px;color:#5B6470;margin:6px 0 12px}
+.xp-meta strong{color:#7621B0;font-weight:600}
+.xp-points{padding-left:18px;font-size:14px;color:#47505C;line-height:1.7}
+.xp-points li+li{margin-top:4px}
+.xp-list.js .xp-row{opacity:0;transform:translateY(36px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.xp-list.js .xp-row.in{opacity:1;transform:none}
 
 /* ── CERTIFICATIONS ── */
 #certifications{background:var(--blue5);padding:96px 0}
@@ -588,20 +566,11 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
   #about{padding:64px 0}
   #research{padding:64px 0}
   #projects{padding:64px 0}
-  #experience{padding:64px 0}
   #certifications{padding:64px 0}
   #contact{padding:64px 0}
   .about-left{position:static}
   .abilities div{grid-template-columns:1fr;gap:4px}
-  .tl{--dx:7px;gap:22px}
-  .tl-item{grid-template-columns:14px 1fr;column-gap:18px}
-  .tl-dot{grid-column:1;grid-row:1 / span 2;margin-top:3px}
-  .tl-date{grid-column:2;grid-row:1;text-align:left;padding:0 0 8px}
-  .tl-date br{display:none}
-  .tl-end::before{content:'\00a0–\00a0';color:var(--text3)}
-  .tl-end{display:inline-flex;align-items:center}
-  .tl-card{grid-column:2;grid-row:2;padding:18px}
-  .tl-head{flex-direction:column;gap:8px}
+  .xp-row{grid-template-columns:1fr;gap:10px;padding:28px 0}
 }
 </style>
 </head>
@@ -752,84 +721,58 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="section">
-    <div class="section-eyebrow">Work History</div>
-    <h2 class="section-title">Experience & <span>Leadership</span></h2>
-    <div class="tl" id="tl">
-      <div class="tl-track" aria-hidden="true"><div class="tl-fill" id="tlFill"></div></div>
-      <article class="tl-item">
-        <div class="tl-date">Oct 2026<br/><span class="tl-end"><span class="tl-now"><span class="live-dot" aria-hidden="true"></span>Present</span></span></div>
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div><h3 class="tl-role">Coding Instructor (Part-Time)</h3><div class="tl-org">Dreamers Academy</div></div>
-            <span class="tl-metric">ages 10–16</span>
-          </div>
-          <div class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Remote · Live online classes</div>
-          <ul class="tl-bullets"><li style="--k:0">Teach Python, Scratch, HTML, CSS, and JavaScript to students aged 10–16, covering fundamentals such as variables, loops, functions, and OOP.</li><li style="--k:1">Deliver sessions in Bangla and English, explaining technical concepts clearly to learners with no prior background.</li><li style="--k:2">Deliver both 1:1 sessions and group batches, with lesson plans that balance technical accuracy with interactive delivery.</li><li style="--k:3">Assess progress through assignments and projects, give constructive feedback, and provide extra support to students who fall behind.</li><li style="--k:4">Hold regular feedback sessions with parents on student performance.</li></ul>
+  <div class="xp-panel">
+    <h2 class="xp-title">Experience</h2>
+    <ol class="xp-list">
+      <li class="xp-row">
+        <span class="xp-num" aria-hidden="true">01</span>
+        <div>
+          <h3 class="xp-role">Coding Instructor (Part-Time)</h3>
+          <p class="xp-meta"><strong>Dreamers Academy</strong> · Oct 2026 – Present · Remote · Live online classes</p>
+          <ul class="xp-points"><li>Teach Python, Scratch, HTML, CSS, and JavaScript to students aged 10–16, covering fundamentals such as variables, loops, functions, and OOP.</li><li>Deliver sessions in Bangla and English, explaining technical concepts clearly to learners with no prior background.</li><li>Deliver both 1:1 sessions and group batches, with lesson plans that balance technical accuracy with interactive delivery.</li><li>Assess progress through assignments and projects, give constructive feedback, and provide extra support to students who fall behind.</li><li>Hold regular feedback sessions with parents on student performance.</li></ul>
         </div>
-      </article>
-      <article class="tl-item">
-        <div class="tl-date">Dec 2026<br/><span class="tl-end"><span class="tl-now"><span class="live-dot" aria-hidden="true"></span>Present</span></span></div>
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div><h3 class="tl-role">Research Assistant</h3><div class="tl-org">NanoBio Technology Center (NBTC)</div></div>
-            <span class="tl-metric">research</span>
-          </div>
-          <div class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Daffodil International University, Dhaka</div>
-          <ul class="tl-bullets"><li style="--k:0">Executed interdisciplinary research bridging nanotechnology, biotechnology, and data science for healthcare and sustainable agriculture applications.</li><li style="--k:1">Conducted systematic literature reviews, experimental design, and statistical data analysis across cross-departmental projects.</li></ul>
+      </li>
+      <li class="xp-row">
+        <span class="xp-num" aria-hidden="true">02</span>
+        <div>
+          <h3 class="xp-role">Research Assistant</h3>
+          <p class="xp-meta"><strong>NanoBio Technology Center (NBTC)</strong> · Dec 2026 – Present · Daffodil International University, Dhaka</p>
+          <ul class="xp-points"><li>Executed interdisciplinary research bridging nanotechnology, biotechnology, and data science for healthcare and sustainable agriculture applications.</li><li>Conducted systematic literature reviews, experimental design, and statistical data analysis across cross-departmental projects.</li></ul>
         </div>
-      </article>
-      <article class="tl-item">
-        <div class="tl-date">Dec 2025<br/><span class="tl-end">Apr 2026</span></div>
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div><h3 class="tl-role">Remote Junior IT Officer</h3><div class="tl-org">Red Network Ltd.</div></div>
-            <span class="tl-metric">5 months</span>
-          </div>
-          <div class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Remote · Khulna, Bangladesh</div>
-          <ul class="tl-bullets"><li style="--k:0">Provided remote technical support for company systems, troubleshooting hardware, software, and connectivity issues.</li><li style="--k:1">Assisted with cloud infrastructure monitoring and basic configuration tasks aligned with AWS Cloud Security practices.</li><li style="--k:2">Maintained documentation for IT processes and coordinated with the development team on system-related issues.</li></ul>
+      </li>
+      <li class="xp-row">
+        <span class="xp-num" aria-hidden="true">03</span>
+        <div>
+          <h3 class="xp-role">Remote Junior IT Officer</h3>
+          <p class="xp-meta"><strong>Red Network Ltd.</strong> · Dec 2025 – Apr 2026 · Remote · Khulna, Bangladesh</p>
+          <ul class="xp-points"><li>Provided remote technical support for company systems, troubleshooting hardware, software, and connectivity issues.</li><li>Assisted with cloud infrastructure monitoring and basic configuration tasks aligned with AWS Cloud Security practices.</li><li>Maintained documentation for IT processes and coordinated with the development team on system-related issues.</li></ul>
         </div>
-      </article>
-      <article class="tl-item">
-        <div class="tl-date">2026<br/><span class="tl-end"><span class="tl-now"><span class="live-dot" aria-hidden="true"></span>Present</span></span></div>
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div><h3 class="tl-role">Campus Ambassador</h3><div class="tl-org">Skill Jobs</div></div>
-            <span class="tl-metric">2 events</span>
-          </div>
-          <div class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Daffodil International University, Dhaka</div>
-          <ul class="tl-bullets"><li style="--k:0">Coordinated the Skill Jobs NFC card promotional booth on campus.</li><li style="--k:1">Volunteered at the URIC drone seminar.</li></ul>
+      </li>
+      <li class="xp-row">
+        <span class="xp-num" aria-hidden="true">04</span>
+        <div>
+          <h3 class="xp-role">Campus Ambassador</h3>
+          <p class="xp-meta"><strong>Skill Jobs</strong> · 2026 – Present · Daffodil International University, Dhaka</p>
+          <ul class="xp-points"><li>Coordinated the Skill Jobs NFC card promotional booth on campus.</li><li>Volunteered at the URIC drone seminar.</li></ul>
         </div>
-      </article>
-      <article class="tl-item">
-        <div class="tl-date">Jan 2025<br/><span class="tl-end">Jan 2026</span></div>
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div><h3 class="tl-role">Campus Ambassador</h3><div class="tl-org">CareTutors</div></div>
-            <span class="tl-metric">200+ students</span>
-          </div>
-          <div class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Daffodil International University, Dhaka</div>
-          <ul class="tl-bullets"><li style="--k:0">Coordinated CareTutors booth at DIU Job Utshab, directly engaging 200+ prospective students.</li><li style="--k:1">Promoted e-learning platform across campus via targeted social media and peer outreach campaigns.</li></ul>
+      </li>
+      <li class="xp-row">
+        <span class="xp-num" aria-hidden="true">05</span>
+        <div>
+          <h3 class="xp-role">Campus Ambassador</h3>
+          <p class="xp-meta"><strong>CareTutors</strong> · Jan 2025 – Jan 2026 · Daffodil International University, Dhaka</p>
+          <ul class="xp-points"><li>Coordinated CareTutors booth at DIU Job Utshab, directly engaging 200+ prospective students.</li><li>Promoted e-learning platform across campus via targeted social media and peer outreach campaigns.</li></ul>
         </div>
-      </article>
-      <article class="tl-item">
-        <div class="tl-date">2024<br/><span class="tl-end"><span class="tl-now"><span class="live-dot" aria-hidden="true"></span>Present</span></span></div>
-        <div class="tl-dot" aria-hidden="true"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div><h3 class="tl-role">Executive Member</h3><div class="tl-org">DIU Data Science Club</div></div>
-            <span class="tl-metric">since 2024</span>
-          </div>
-          <div class="tl-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Daffodil International University, Dhaka</div>
-          <ul class="tl-bullets"><li style="--k:0">Delivered peer teaching sessions and workshops on data science, ML, and AI tools for members.</li><li style="--k:1">Supported AI literacy and awareness initiatives across the Software Engineering department.</li></ul>
+      </li>
+      <li class="xp-row">
+        <span class="xp-num" aria-hidden="true">06</span>
+        <div>
+          <h3 class="xp-role">Executive Member</h3>
+          <p class="xp-meta"><strong>DIU Data Science Club</strong> · 2024 – Present · Daffodil International University, Dhaka</p>
+          <ul class="xp-points"><li>Delivered peer teaching sessions and workshops on data science, ML, and AI tools for members.</li><li>Supported AI literacy and awareness initiatives across the Software Engineering department.</li></ul>
         </div>
-      </article>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -1976,35 +1919,15 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
   update();
 })();
 
-// Experience timeline: line fills with scroll, dots light up, cards slide in
+// Experience rows slide up as they come into view
 (function () {
-  const tl = document.getElementById('tl');
-  if (!tl) return;
-  const fill = document.getElementById('tlFill');
-  const items = [...tl.querySelectorAll('.tl-item')];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (calm) { fill.style.transform = 'scaleY(1)'; items.forEach(i => i.classList.add('in', 'lit')); return; }
-  tl.classList.add('js');
+  const list = document.querySelector('.xp-list');
+  if (!list || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  list.classList.add('js');
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
-  items.forEach(i => io.observe(i));
-  let raf = null;
-  const update = () => {
-    raf = null;
-    const r = tl.getBoundingClientRect();
-    const anchor = innerHeight * 0.62;
-    const p = Math.max(0, Math.min(1, (anchor - r.top) / r.height));
-    fill.style.transform = `scaleY(${p.toFixed(4)})`;
-    items.forEach(i => {
-      const d = i.querySelector('.tl-dot').getBoundingClientRect();
-      i.classList.toggle('lit', d.top + d.height / 2 < anchor);
-    });
-  };
-  const queue = () => { if (!raf) raf = requestAnimationFrame(update); };
-  addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', queue);
-  update();
+  }), { threshold: .15 });
+  list.querySelectorAll('.xp-row').forEach(r => io.observe(r));
 })();
 </script>
 
