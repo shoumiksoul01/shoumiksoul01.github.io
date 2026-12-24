@@ -303,61 +303,32 @@ nav{
 @media (prefers-reduced-motion:reduce){.about-shape{animation:none}.about-title{transition:none}}
 
 /* ── RESEARCH ── */
-#research{background:var(--navy);padding:96px 0}
-#research .section{max-width:1100px}
-#research .section-eyebrow{color:var(--blue3)}
-#research .section-title{color:#fff}
-#research .section-title span{color:inherit}
-.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.research-card{display:flex;flex-direction:column}
-.research-card .research-sup{margin-top:auto}
-.research-card .research-tags{margin-bottom:20px}
-.research-card{
-  background:rgba(30,41,59,0.7);
-  border:1px solid rgba(37,99,235,0.25);
-  border-radius:var(--r);padding:32px;
-  position:relative;overflow:hidden;
-  transition:border-color 0.3s,transform 0.3s;
+#research{background:#fff;color:#0C0C0C;position:relative;z-index:3;margin-top:-48px;border-radius:clamp(32px,5vw,60px) clamp(32px,5vw,60px) 0 0;padding:88px 20px 96px}
+.rs-inner{max-width:1100px;margin:0 auto}
+.rs-title{font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;text-align:center;line-height:1;font-size:clamp(3rem,10vw,8rem);margin-bottom:48px}
+.rs-panels{display:flex;gap:16px;min-height:480px}
+.rs-panel{flex:1 1 0;min-width:0;background:#0C0C0C;color:#D7E2EA;border-radius:36px;padding:32px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:flex-grow .55s cubic-bezier(.2,.7,.2,1)}
+.rs-panel.open{flex-grow:2.6;cursor:default}
+.rs-head{all:unset;cursor:pointer;display:block}
+.rs-head:focus-visible{outline:2px solid #D7E2EA;outline-offset:6px;border-radius:8px}
+.rs-num{display:block;font-family:'Kanit',var(--serif);font-weight:900;font-size:clamp(3rem,6vw,5rem);line-height:1}
+.rs-name{display:block;font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.15;margin-top:12px}
+.rs-body{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:18px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.rs-panel.open .rs-body{opacity:1;visibility:visible;transition:opacity .35s .3s,visibility 0s .3s}
+.research-status{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:#4ADE80}
+.research-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ADE80;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.rs-body p{font-size:14px;line-height:1.7}
+.rs-tags{display:flex;flex-wrap:wrap;gap:8px}
+.rs-tags span{border:1px solid rgba(215,226,234,.5);border-radius:99px;padding:4px 14px;font-size:12px}
+.rs-sup{border-top:1px solid rgba(215,226,234,.18);padding-top:14px;font-size:12px;opacity:.75}
+@media (max-width:768px){
+  .rs-panels{flex-direction:column;min-height:0}
+  .rs-panel{flex:none;padding:26px;border-radius:28px}
+  .rs-body{display:none}
+  .rs-panel.open .rs-body{display:flex}
 }
-.research-card:hover{
-  border-color:rgba(37,99,235,0.6);
-  transform:translateY(-4px);
-}
-.research-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--blue),var(--blue3));
-}
-.research-status{
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--mono);font-size:11px;
-  color:#4ADE80;letter-spacing:1px;
-  margin-bottom:16px;
-}
-.research-status::before{
-  content:'';width:6px;height:6px;border-radius:50%;
-  background:#4ADE80;
-  animation:pulse 2s infinite;
-}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-.research-title{
-  font-family:var(--serif);font-size:1.15rem;
-  font-weight:700;color:#fff;margin-bottom:12px;
-  line-height:1.3;
-}
-.research-desc{font-size:13px;color:var(--text3);line-height:1.7;margin-bottom:20px}
-.research-tags{display:flex;flex-wrap:wrap;gap:6px}
-.research-tag{
-  font-family:var(--mono);font-size:11px;
-  background:rgba(37,99,235,0.15);
-  color:var(--blue3);padding:3px 10px;
-  border-radius:4px;border:1px solid rgba(37,99,235,0.25);
-}
-.research-sup{
-  margin-top:16px;padding-top:16px;
-  border-top:1px solid rgba(255,255,255,0.08);
-  font-size:12px;color:var(--text3);
-  font-style:italic;
-}
+@media (prefers-reduced-motion:reduce){.rs-panel,.rs-body{transition:none!important}}
 
 /* ── PROJECTS ── */
 #projects{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:2;margin-top:-48px;
@@ -450,7 +421,7 @@ nav{
 #contact{background:var(--navy);padding:96px 0}
 #contact .section-eyebrow{color:var(--blue3)}
 #contact .section-title{color:#fff}
-#research,#contact{
+#contact{
   background-color:var(--navy);
   background-image:
     radial-gradient(ellipse 90% 70% at 50% 0%,rgba(15,23,42,0) 0%,var(--navy) 88%),
@@ -553,12 +524,10 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
   .hero-side.left{text-align:center}
   .hero-btns{justify-content:center}
   .about-grid{grid-template-columns:1fr}
-  .research-grid{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
   .section{padding:64px 20px}
   .about-inner{padding:0 20px}
   #about{padding:64px 0}
-  #research{padding:64px 0}
   #certifications{padding:64px 0}
   #contact{padding:64px 0}
   .about-left{position:static}
@@ -836,42 +805,44 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
 
 <!-- RESEARCH -->
 <section id="research">
-  <div class="section">
-    <div class="section-eyebrow">Academic Work</div>
-    <h2 class="section-title">Research <span>Areas</span></h2>
-    <div class="research-grid">
-      <div class="research-card">
-        <div class="research-status">ONGOING · 2026</div>
-        <div class="research-title">LLM Evaluation for Clinical Decision Support</div>
-        <div class="research-desc">
-          Comparing free-tier LLMs — Llama 3.3-70B, Gemini 2.0 Flash and DeepSeek-R1 — against GPT-4o mini for clinical decision support in resource-limited healthcare settings. Alongside this, applying XGBoost and SHAP to the DiaBD dataset (5,288 patients from Bangladesh) for diabetes risk prediction and explainability.
+  <div class="rs-inner">
+    <h2 class="rs-title">Research</h2>
+    <div class="rs-panels">
+      <article class="rs-panel open">
+        <button type="button" class="rs-head" aria-expanded="true" aria-controls="rs0">
+          <span class="rs-num">01</span><span class="rs-name">LLM Evaluation for Clinical Decision Support</span>
+        </button>
+        <div class="rs-body" id="rs0">
+          <div class="research-status">ONGOING · 2026</div>
+          <p>Comparing free-tier LLMs — Llama 3.3-70B, Gemini 2.0 Flash and DeepSeek-R1 — against GPT-4o mini for clinical decision support in resource-limited healthcare settings. Alongside this, applying XGBoost and SHAP to the DiaBD dataset (5,288 patients from Bangladesh) for diabetes risk prediction and explainability.</p>
+          <div class="rs-tags"><span>LLM Evaluation</span><span>XGBoost</span><span>SHAP</span><span>Healthcare AI</span><span>DiaBD</span></div>
+          <div class="rs-sup">Faculty-supervised · Department of Software Engineering, DIU · Journal manuscript in progress</div>
         </div>
-        <div class="research-tags">
-          <span class="research-tag">LLM Evaluation</span>
-          <span class="research-tag">XGBoost</span>
-          <span class="research-tag">SHAP</span>
-          <span class="research-tag">Healthcare AI</span>
-          <span class="research-tag">DiaBD</span>
+      </article>
+      <article class="rs-panel">
+        <button type="button" class="rs-head" aria-expanded="false" aria-controls="rs1">
+          <span class="rs-num">02</span><span class="rs-name">Android Malware Concept Drift Detection</span>
+        </button>
+        <div class="rs-body" id="rs1">
+          <div class="research-status">ONGOING · 2026</div>
+          <p>Studying longitudinal concept drift in Android malware detection — how a detector's accuracy changes as malware evolves over time — using the McNdroid dataset, building on a review of recent concept-drift literature.</p>
+          <div class="rs-tags"><span>Concept Drift</span><span>Android Malware</span><span>ML Security</span><span>McNdroid</span></div>
+          <div class="rs-sup">Department of Software Engineering · DIU · 2026</div>
         </div>
-        <div class="research-sup">Faculty-supervised · Department of Software Engineering, DIU · Journal manuscript in progress</div>
-      </div>
-      <div class="research-card">
-        <div class="research-status">ONGOING · 2026</div>
-        <div class="research-title">Android Malware Concept Drift Detection</div>
-        <div class="research-desc">
-          Studying longitudinal concept drift in Android malware detection — how a detector's accuracy changes as malware evolves over time — using the McNdroid dataset, building on a review of recent concept-drift literature.
-        </div>
-        <div class="research-tags">
-          <span class="research-tag">Concept Drift</span>
-          <span class="research-tag">Android Malware</span>
-          <span class="research-tag">ML Security</span>
-          <span class="research-tag">McNdroid</span>
-        </div>
-        <div class="research-sup">Department of Software Engineering · DIU · 2026</div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var panels=document.querySelectorAll('.rs-panel');
+  function open(p){panels.forEach(function(x){var on=x===p;x.classList.toggle('open',on);x.querySelector('.rs-head').setAttribute('aria-expanded',on);});}
+  panels.forEach(function(p){
+    p.addEventListener('click',function(){open(p);});
+    p.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&innerWidth>768)open(p);});
+  });
+})();
+</script>
 
 <!-- CERTIFICATIONS -->
 <section id="certifications">
