@@ -1853,7 +1853,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
     const all = pts.concat(L, R), W = hero.clientWidth, HH = hero.clientHeight;
     for (const p of all) {
       if (!p.im) continue;
-      let vx = (p.x - p.px) * 0.975, vy = (p.y - p.py) * 0.975;
+      let vx = (p.x - p.px) * 0.955, vy = (p.y - p.py) * 0.955;
       const v = Math.hypot(vx, vy);
       if (v > 60) { vx *= 60 / v; vy *= 60 / v; }
       p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + G;
@@ -1868,7 +1868,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
       for (let i = 0; i < N - 1; i++) link(pts[i], pts[i + 1], seg);
       link(T, L, side); link(T, R, side); link(L, R, w);
       // the lanyard can stretch only a little
-      const x = T.x - ax, y = T.y - ay, d = Math.hypot(x, y), max = len * (drag ? 1.03 : 1.005);
+      const x = T.x - ax, y = T.y - ay, d = Math.hypot(x, y), max = len * (drag ? 1.005 : 1);
       if (d > max) { const k = (d - max) / d; T.x -= x * k; T.y -= y * k; }
     }
     for (const p of [T, L, R]) {
