@@ -425,82 +425,41 @@ nav{
 }
 
 /* ── CONTACT ── */
-#contact{background:var(--navy);padding:96px 0}
-#contact .section-eyebrow{color:var(--blue3)}
-#contact .section-title{color:#fff}
-#contact{
-  background-color:var(--navy);
-  background-image:
-    radial-gradient(ellipse 90% 70% at 50% 0%,rgba(15,23,42,0) 0%,var(--navy) 88%),
-    linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);
-  background-size:100% 100%,56px 56px,56px 56px;
-}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
-.contact-info{display:flex;flex-direction:column;gap:16px}
-.contact-item{
-  display:flex;align-items:center;gap:16px;
-  background:rgba(30,41,59,0.6);
-  border:1px solid rgba(37,99,235,0.2);
-  border-radius:var(--r2);padding:16px 20px;
-  text-decoration:none;transition:border-color 0.2s;
-}
-.contact-item:hover{border-color:var(--blue)}
-.contact-icon{
-  width:40px;height:40px;border-radius:8px;
-  background:rgba(37,99,235,0.15);
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;color:#93C5FD;
-}
-.contact-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.contact-text{}
-.contact-label{font-size:11px;color:var(--text3);letter-spacing:0.5px;margin-bottom:2px}
-.contact-val{font-size:14px;color:#fff;font-weight:500}
-.social-links{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
-.social-btn{
-  display:flex;align-items:center;gap:8px;
-  background:rgba(30,41,59,0.6);
-  border:1px solid rgba(37,99,235,0.2);
-  border-radius:var(--r2);padding:10px 16px;
-  text-decoration:none;color:var(--blue3);
-  font-size:13px;font-weight:500;
-  transition:all 0.2s;
-}
-.social-btn:hover{background:rgba(37,99,235,0.15);border-color:var(--blue);color:#fff}
-
-/* contact form */
-.contact-form{display:flex;flex-direction:column;gap:16px}
-.form-group{display:flex;flex-direction:column;gap:6px}
-.form-group label{font-size:12px;color:var(--text3);font-weight:500;letter-spacing:0.5px}
-.form-group input,.form-group textarea{
-  background:rgba(30,41,59,0.6);
-  border:1px solid rgba(37,99,235,0.2);
-  border-radius:var(--r2);
-  padding:12px 16px;
-  color:#fff;font-size:14px;font-family:var(--body);
-  outline:none;transition:border-color 0.2s;
-}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--blue)}
-.form-group textarea{resize:vertical;min-height:120px}
-.form-submit{
-  background:var(--blue);color:#fff;
-  border:none;border-radius:var(--r2);
-  padding:14px 28px;font-size:14px;font-weight:600;
-  cursor:pointer;font-family:var(--body);
-  transition:background 0.2s;align-self:flex-start;
-}
-.form-submit:hover{background:var(--blue2)}
+#contact{background:#EEF0F3;color:#0C0C0C;position:relative;z-index:5;margin-top:-48px;border-radius:clamp(32px,5vw,60px) clamp(32px,5vw,60px) 0 0;padding:clamp(96px,12vw,170px) clamp(20px,6vw,80px) clamp(120px,13vw,180px)}
+.lt-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.lt-title{font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;line-height:1.02;font-size:clamp(3.2rem,8vw,7.2rem)}
+.lt-title span{display:block;white-space:nowrap}
+.lt-mail{display:inline-block;margin-top:24px;color:#0C0C0C;font-family:var(--serif);font-weight:500;font-size:clamp(1rem,1.8vw,1.45rem);text-underline-offset:5px;overflow-wrap:anywhere}
+.lt-mail:hover{color:#7621B0}
+.lt-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.lt-field{grid-column:1/-1;min-width:0}
+.lt-half{grid-column:auto}
+.lt-form input,.lt-form textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid rgba(12,12,12,.25);border-radius:0;padding:12px 2px;font:400 16px var(--body);color:#0C0C0C;outline:0;transition:border-color .2s,box-shadow .2s}
+.lt-form textarea{min-height:110px;resize:vertical}
+.lt-form ::placeholder{color:#5B6470}
+.lt-form input:focus,.lt-form textarea:focus{border-color:#7621B0;box-shadow:0 1px 0 #7621B0}
+.lt-hp{position:absolute;left:-9999px}
+.lt-send{grid-column:1/-1;margin-top:8px;background:transparent;border:1.5px solid #7621B0;border-radius:999px;padding:14px;color:#7621B0;font:600 14px var(--body);letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.lt-send:hover,.lt-send:focus-visible{background:#7621B0;color:#fff}
+.lt-send:disabled{opacity:.55;cursor:wait}
+.lt-status{grid-column:1/-1;min-height:1.6em;font-size:14px;color:#47505C}
+.lt-shape{position:absolute;width:clamp(72px,10vw,150px);height:auto;pointer-events:none;animation:floaty 6s ease-in-out infinite}
+.lt-shape.a{right:2%;top:-28px}
+.lt-shape.b{left:1%;bottom:56px;animation-delay:-3s}
 
 /* ── FOOTER ── */
-footer{
-  background:rgba(15,23,42,0.95);
-  border-top:1px solid rgba(37,99,235,0.15);
-  padding:24px 40px;
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:12px;
-}
-footer p{font-size:12px;color:var(--text3)}
-footer a{color:var(--blue3);text-decoration:none;font-size:12px}
+footer{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:6;margin-top:-48px;border-radius:clamp(32px,5vw,60px) clamp(32px,5vw,60px) 0 0;padding:clamp(48px,6vw,80px) clamp(20px,5vw,64px) 96px}
+.ft-top{display:grid;grid-template-columns:1fr auto auto;gap:clamp(28px,6vw,96px);align-items:start}
+.ft-name{font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;line-height:1.02;font-size:clamp(2.8rem,7vw,6rem);color:transparent;-webkit-text-stroke:1.5px #D7E2EA}
+.ft-name span{display:block}
+.ft-col h3{font-family:var(--serif);font-size:13px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.ft-col ul{list-style:none;font-size:14px;line-height:2}
+.ft-col a{color:#D7E2EA;text-decoration:none}
+.ft-col a:hover{color:#fff;text-decoration:underline}
+.ft-shapes{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(4px,.8vw,12px);margin-top:clamp(36px,5vw,64px)}
+.ft-shapes svg{width:100%;height:auto;display:block;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.ft-shapes svg:hover{transform:rotate(90deg)}
+.ft-copy{margin-top:28px;font-size:12px;color:#9AA5AF}
 
 /* ── RESPONSIVE ── */
 @media(max-width:900px){
@@ -531,15 +490,24 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
   .hero-side.left{text-align:center}
   .hero-btns{justify-content:center}
   .about-grid{grid-template-columns:1fr}
-  .contact-grid{grid-template-columns:1fr}
+  .lt-grid{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr 1fr}
+  .ft-name{grid-column:1/-1}
   .section{padding:64px 20px}
   .about-inner{padding:0 20px}
   #about{padding:64px 0}
-  #contact{padding:64px 0}
+  #contact{padding:96px 20px 140px}
+  .lt-shape.b{bottom:52px;left:8px}
   .about-left{position:static}
   .abilities div{grid-template-columns:1fr;gap:4px}
   .xp-row{grid-template-columns:1fr;gap:10px;padding:28px 0}
 }
+@media(max-width:520px){
+  .lt-half{grid-column:1/-1}
+  .ft-top{grid-template-columns:1fr}
+  .ft-shapes{grid-template-columns:repeat(4,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.lt-shape{animation:none}.ft-shapes svg{transition:none}}
 </style>
 </head>
 <body>
@@ -910,63 +878,57 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="section">
-    <div class="section-eyebrow">Get In Touch</div>
-    <h2 class="section-title">Contact <span>Me</span></h2>
-    <div class="contact-grid">
-      <div>
-        <div class="contact-info">
-          <a class="contact-item" href="mailto:sheikhshoumik64@gmail.com">
-            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
-            <div class="contact-text">
-              <div class="contact-label">EMAIL</div>
-              <div class="contact-val">sheikhshoumik64@gmail.com</div>
-            </div>
-          </a>
-          <a class="contact-item" href="tel:+8801905805093">
-            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-            <div class="contact-text">
-              <div class="contact-label">PHONE</div>
-              <div class="contact-val">01905805093</div>
-            </div>
-          </a>
-          <div class="contact-item">
-            <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div class="contact-text">
-              <div class="contact-label">LOCATION</div>
-              <div class="contact-val">Dhaka, Bangladesh</div>
-            </div>
-          </div>
-        </div>
-        <div class="social-links" style="margin-top:24px">
-          <a class="social-btn" href="https://linkedin.com/in/sheikh-shoumik-haque" target="_blank" rel="noopener">in LinkedIn</a>
-          <a class="social-btn" href="https://github.com/shoumiksoul01" target="_blank" rel="noopener">⌥ GitHub</a>
-          <a class="social-btn" href="mailto:sheikhshoumik64@gmail.com">✉ Email</a>
-        </div>
-      </div>
-      <div class="contact-form">
-        <div class="form-group">
-          <label>YOUR NAME</label>
-          <input type="text" placeholder="John Doe"/>
-        </div>
-        <div class="form-group">
-          <label>EMAIL ADDRESS</label>
-          <input type="email" placeholder="john@example.com"/>
-        </div>
-        <div class="form-group">
-          <label>MESSAGE</label>
-          <textarea placeholder="Hello Shoumik, I'd like to discuss..."></textarea>
-        </div>
-        <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
-      </div>
+  <img class="lt-shape a" src="projects/shapes/network.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy"/>
+  <img class="lt-shape b" src="projects/shapes/code.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy"/>
+  <div class="lt-grid">
+    <div>
+      <h2 class="lt-title"><span>Let’s</span><span>get in</span><span>touch</span></h2>
+      <a class="lt-mail" href="mailto:sheikhshoumik64@gmail.com">sheikhshoumik64@gmail.com</a>
     </div>
+    <form class="lt-form" id="contactForm" action="https://formsubmit.co/sheikhshoumik64@gmail.com" method="POST">
+      <input class="lt-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true"/>
+      <input type="hidden" name="_subject" value="New message from your portfolio"/>
+      <div class="lt-field"><input type="text" name="name" placeholder="Full name*" aria-label="Full name" autocomplete="name" required/></div>
+      <div class="lt-field lt-half"><input type="email" name="email" placeholder="Email*" aria-label="Email" autocomplete="email" required/></div>
+      <div class="lt-field lt-half"><input type="tel" name="phone" placeholder="Phone" aria-label="Phone" autocomplete="tel"/></div>
+      <div class="lt-field"><textarea name="message" placeholder="Message*" aria-label="Message" required></textarea></div>
+      <button class="lt-send" type="submit">Send</button>
+      <p class="lt-status" role="status"></p>
+    </form>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2026 Sk. Shoumik Haque · All Rights Reserved</p>
-  <a href="mailto:sheikhshoumik64@gmail.com">sheikhshoumik64@gmail.com</a>
+  <div class="ft-top">
+    <p class="ft-name"><span>Shoumik</span><span>Haque</span></p>
+    <div class="ft-col">
+      <h3>Social</h3>
+      <ul>
+        <li><a href="https://linkedin.com/in/sheikh-shoumik-haque" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/shoumiksoul01" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:sheikhshoumik64@gmail.com">sheikhshoumik64@gmail.com</a></li>
+        <li><a href="tel:+8801905805093">+880 1905-805093</a></li>
+        <li>Dhaka, Bangladesh</li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-shapes">
+    <svg viewBox="0 0 100 100" fill="#E8EEF2" aria-hidden="true"><g transform="rotate(45 50 50)"><rect x="-8" y="29" width="116" height="42" rx="21"/><rect x="29" y="-8" width="42" height="116" rx="21"/></g></svg>
+    <svg viewBox="0 0 100 100" fill="#E524C8" aria-hidden="true"><circle cx="25" cy="25" r="25"/><circle cx="75" cy="25" r="25"/><circle cx="25" cy="75" r="25"/><circle cx="75" cy="75" r="25"/></svg>
+    <svg viewBox="0 0 100 100" fill="#E8EEF2" aria-hidden="true"><path d="M50 0A50 50 0 1 1 0 50H30A20 20 0 1 0 50 30Z"/></svg>
+    <svg viewBox="0 0 100 100" fill="#7C3AED" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>
+    <svg viewBox="0 0 100 100" fill="#E8EEF2" aria-hidden="true"><path d="M0 0H60L100 42H40ZM0 58H60L100 100H40Z"/></svg>
+    <svg viewBox="0 0 100 100" fill="#F0A23A" aria-hidden="true"><path d="M0 0A50 50 0 0 1 0 100ZM100 0A50 50 0 0 0 100 100Z"/></svg>
+    <svg viewBox="0 0 100 100" fill="#E8EEF2" aria-hidden="true"><path d="M50 0 100 46H0ZM50 46 100 100H0Z"/></svg>
+    <svg viewBox="0 0 100 100" fill="#E524C8" aria-hidden="true"><path fill-rule="evenodd" d="M50 0a50 50 0 1 1 0 100 50 50 0 0 1 0-100Zm0 30a20 20 0 1 0 0 40 20 20 0 0 0 0-40Z"/></svg>
+  </div>
+  <p class="ft-copy">© 2026 Sk. Shoumik Haque. All rights reserved.</p>
 </footer>
 
 <script>
@@ -992,9 +954,21 @@ document.querySelectorAll('.mobile-menu a').forEach(a => {
 });
 
 // Contact form
-function handleSubmit() {
-  alert('Thanks for reaching out! This is a static portfolio — please email sheikhshoumik64@gmail.com directly.');
-}
+(function(){
+  var f=document.getElementById('contactForm'),btn=f.querySelector('.lt-send'),out=f.querySelector('.lt-status');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    btn.disabled=true;btn.textContent='Sending…';out.textContent='';
+    fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(String(d.success)!=='true')throw new Error();
+        f.reset();out.textContent='Message sent. Thank you!';
+      })
+      .catch(function(){out.textContent='Your message was not sent. Please email sheikhshoumik64@gmail.com instead.';})
+      .finally(function(){btn.disabled=false;btn.textContent='Send';});
+  });
+})();
 
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
