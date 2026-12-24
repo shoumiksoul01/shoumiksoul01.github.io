@@ -518,6 +518,11 @@ footer{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:6;margin-top:-
   .ft-shapes{grid-template-columns:repeat(4,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.lt-shape{animation:none}.ft-shapes svg{transition:none}}
+
+/* ── SECTION JOINS: overlap must equal the corner radius, and content needs room above the next panel ── */
+:root{--lap:clamp(32px,5vw,60px)}
+#projects,#research,#certifications,#contact,footer{margin-top:calc(-1 * var(--lap))}
+.xp-panel,#projects,#research,#certifications{padding-bottom:calc(var(--lap) + 56px)}
 </style>
 </head>
 <body>
