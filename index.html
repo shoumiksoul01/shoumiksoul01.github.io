@@ -519,6 +519,13 @@ footer{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:6;margin-top:-
 }
 @media(prefers-reduced-motion:reduce){.lt-shape{animation:none}.ft-shapes svg{transition:none}}
 
+/* ── EXPERIENCE CARDS ── */
+.xp-list .xp-row,.xp-list .xp-row:last-child{background:#fff;border:1px solid rgba(12,12,12,.15);border-radius:28px;padding:28px clamp(18px,3vw,32px);box-shadow:0 6px 18px rgba(12,12,12,.06)}
+.xp-list .xp-row+.xp-row{margin-top:20px}
+.xp-list.js .xp-row.in{transition:opacity .6s ease,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+@media (hover:hover){.xp-list .xp-row:hover,.xp-list.js .xp-row.in:hover{transform:translateY(-8px) scale(1.025);border-color:#B600A8;box-shadow:0 22px 44px rgba(118,33,176,.25)}}
+@media (prefers-reduced-motion:reduce){.xp-list .xp-row:hover{transform:none}}
+
 /* ── SECTION JOINS: overlap must equal the corner radius, and content needs room above the next panel ── */
 :root{--lap:clamp(32px,5vw,60px)}
 #projects,#research,#certifications,#contact,footer{margin-top:calc(-1 * var(--lap))}
