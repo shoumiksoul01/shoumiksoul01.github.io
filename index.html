@@ -262,7 +262,7 @@ nav{
 #about .about-inner{width:100%;position:relative;z-index:1}
 .about-title{
   font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;text-align:center;
-  font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.1;margin-bottom:28px;
+  font-size:clamp(3rem,min(8vw,13svh),6.8rem);line-height:1.05;margin-bottom:28px;
   color:transparent;-webkit-text-stroke:1.5px #BBCCD7;
   background:linear-gradient(180deg,#8B919C,#D7E2EA) no-repeat 0 0/0% 100%;
   -webkit-background-clip:text;background-clip:text;transition:background-size 1.4s ease,-webkit-text-stroke-color 1.4s ease;
@@ -289,7 +289,7 @@ nav{
 .about-shape.s4{right:2.5%;bottom:110px;animation-delay:-4.5s}
 @keyframes floaty{50%{translate:0 -14px;rotate:4deg}}
 @media (min-width:901px) and (max-height:720px){
-  #about{padding:68px 0 14px}.about-title{margin-bottom:14px;font-size:2.2rem}
+  #about{padding:68px 0 14px}.about-title{margin-bottom:12px;font-size:3.6rem}
   #about .about-grid{grid-template-columns:240px 1fr}#about .about-intro{line-height:1.6}
 }
 @media (max-width:1320px){.about-shape.s3,.about-shape.s4{display:none}}
@@ -1944,13 +1944,36 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
     let start = null;
     const tick = t => {
       if (start === null) start = t;
-      const n = Math.min(text.length, Math.floor((t - start) / 12));
+      const n = Math.min(text.length, Math.floor((t - start) / 4));
       done.textContent = text.slice(0, n); rest.textContent = text.slice(n);
       if (n < text.length) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }, { threshold: .4 });
   io.observe(title.parentElement);
+})();
+
+// About: the 3D shapes slide in from off screen as you scroll
+(function () {
+  const sec = document.getElementById('about');
+  if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const shapes = [...sec.querySelectorAll('.about-shape')];
+  let raf = null;
+  const update = () => {
+    raf = null;
+    const r = sec.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight * .9)));
+    const away = Math.pow(1 - p, 2);
+    shapes.forEach(el => {
+      const left = el.offsetLeft + el.offsetWidth / 2 < sec.clientWidth / 2;
+      const dist = (left ? el.offsetLeft + el.offsetWidth : sec.clientWidth - el.offsetLeft) + 40;
+      el.style.transform = `translateX(${((left ? -1 : 1) * dist * away).toFixed(1)}px) rotate(${((left ? -1 : 1) * 120 * away).toFixed(1)}deg)`;
+    });
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  update();
 })();
 
 // Experience timeline: line fills with scroll, dots light up, cards slide in
