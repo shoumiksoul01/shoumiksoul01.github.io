@@ -329,13 +329,14 @@ nav{
   .rs-panel.open .rs-body{display:flex}
 }
 @media (min-width:769px){
-  .rs-inner{max-width:none;width:80vw;font-size:clamp(14px,.9vw,34px)}
-  .rs-title{font-size:8.5em;margin-bottom:.4em}
-  .rs-panels{min-height:34em;gap:1.2em}
+  #research{padding-top:clamp(56px,9vh,160px);padding-bottom:clamp(40px,7vh,130px)}
+  .rs-inner{max-width:none;--w:min(80vw,150vh);width:var(--w);font-size:clamp(12px,min(.9vw,1.7vh),34px)}
+  .rs-title{font-size:8em;margin-bottom:.25em}
+  .rs-panels{min-height:28em;gap:1.2em}
   .rs-panel{padding:2.4em;border-radius:2.6em}
-  .rs-num{font-size:5.4em}
+  .rs-num{font-size:4.6em}
   .rs-name{font-size:2.1em}
-  .rs-body{gap:1.3em;padding-top:1.7em}
+  .rs-body{width:calc((var(--w) - 10.8em) * .72);flex-shrink:0;gap:1.3em;padding-top:1.7em}
   .rs-body p{font-size:1.1em}
   .rs-body .research-status,.rs-tags span,.rs-sup{font-size:.9em}
 }
