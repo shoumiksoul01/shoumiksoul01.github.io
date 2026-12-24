@@ -252,6 +252,56 @@ nav{
   padding:2px 10px;border-radius:20px;margin-top:6px;
 }
 
+/* ── ABOUT, dark theme ── */
+#about{
+  --text:#E6ECF2;--text2:#A9B4BE;--text3:#8A95A0;--line:rgba(215,226,234,.14);
+  --blue:#E06AD6;--blue4:rgba(214,92,203,.35);--blue5:rgba(215,226,234,.06);
+  background:#0C0C0C;color:var(--text);position:relative;overflow:hidden;
+  min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:72px 0 32px;
+}
+#about .about-inner{width:100%;position:relative;z-index:1}
+.about-title{
+  font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;text-align:center;
+  font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.1;margin-bottom:28px;
+  color:transparent;-webkit-text-stroke:1.5px #BBCCD7;
+  background:linear-gradient(180deg,#8B919C,#D7E2EA) no-repeat 0 0/0% 100%;
+  -webkit-background-clip:text;background-clip:text;transition:background-size 1.4s ease,-webkit-text-stroke-color 1.4s ease;
+}
+.about-title.in{background-size:100% 100%;-webkit-text-stroke-color:transparent}
+#about .about-grid{grid-template-columns:300px 1fr;gap:56px}
+#about .about-left{position:static}
+#about .about-avatar{margin-bottom:16px;border:1px solid var(--line)}
+#about .about-contact{gap:6px}
+#about .about-contact-icon{width:28px;height:28px}
+#about .about-intro{margin-bottom:14px}
+#about .about-intro .rest{visibility:hidden}
+#about .about-now{background:var(--blue5);margin-bottom:20px}
+#about .tabs{margin-bottom:20px}
+#about .abilities div{padding:11px 0}
+#about .edu-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#about .edu-item{padding:14px 18px}
+#about .edu-item.top{grid-column:1/-1}
+#about .gpa-pill{background:rgba(250,204,21,.14);color:#FACC15}
+.about-shape{position:absolute;width:clamp(56px,7.5vw,112px);height:auto;pointer-events:none;animation:floaty 6s ease-in-out infinite}
+.about-shape.s1{left:4%;top:90px}
+.about-shape.s2{right:4%;top:90px;animation-delay:-1.5s}
+.about-shape.s3{left:2.5%;bottom:48px;animation-delay:-3s}
+.about-shape.s4{right:2.5%;bottom:110px;animation-delay:-4.5s}
+@keyframes floaty{50%{translate:0 -14px;rotate:4deg}}
+@media (min-width:901px) and (max-height:720px){
+  #about{padding:68px 0 14px}.about-title{margin-bottom:14px;font-size:2.2rem}
+  #about .about-grid{grid-template-columns:240px 1fr}#about .about-intro{line-height:1.6}
+}
+@media (max-width:1320px){.about-shape.s3,.about-shape.s4{display:none}}
+@media (max-width:900px){
+  #about{display:block;padding:56px 0}
+  #about .about-grid{grid-template-columns:1fr;gap:28px}
+  #about .about-avatar{margin-left:auto;margin-right:auto}
+  #about .edu-list{grid-template-columns:1fr}
+  .about-shape.s1{left:12px;top:20px;width:48px}.about-shape.s2{right:12px;top:20px;width:48px}
+}
+@media (prefers-reduced-motion:reduce){.about-shape{animation:none}.about-title{transition:none}}
+
 /* ── RESEARCH ── */
 #research{background:var(--navy);padding:96px 0}
 #research .section{max-width:1100px}
@@ -640,9 +690,12 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
 
 <!-- ABOUT -->
 <section id="about">
+  <img class="about-shape s1" src="projects/shapes/code.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy"/>
+  <img class="about-shape s2" src="projects/shapes/database.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy"/>
+  <img class="about-shape s3" src="projects/shapes/cap.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy"/>
+  <img class="about-shape s4" src="projects/shapes/network.webp" alt="" aria-hidden="true" width="240" height="240" loading="lazy"/>
   <div class="about-inner">
-    <div class="section-eyebrow">Who I Am</div>
-    <h2 class="section-title">About <span>Me</span></h2>
+    <h2 class="about-title" id="aboutTitle">About Me</h2>
     <div class="about-grid">
       <div class="about-left">
         <div class="about-avatar" style="overflow:hidden;padding:0;display:block;background:none;">
@@ -657,7 +710,7 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
         </div>
       </div>
       <div>
-        <p class="about-intro">I'm a final-year Software Engineering student at Daffodil International University, with a CGPA of 3.92/4.00. I research how well large language models support clinical decisions in resource-limited healthcare, and I build web and machine-learning projects along the way.</p>
+        <p class="about-intro" id="aboutIntro">I'm a final-year Software Engineering student at Daffodil International University, with a CGPA of 3.92/4.00. I research how well large language models support clinical decisions in resource-limited healthcare, and I build web and machine-learning projects along the way.</p>
         <p class="about-now"><span class="live-dot" aria-hidden="true"></span>Currently teaching code at Dreamers Academy and looking for tech and academia roles.</p>
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab(event,'skills')">Skills</button>
@@ -1873,6 +1926,31 @@ document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el =
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
   update();
+})();
+
+// About: heading fills in and the intro types itself once in view
+(function () {
+  const title = document.getElementById('aboutTitle'), p = document.getElementById('aboutIntro');
+  if (!title || !p) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) { title.classList.add('in'); return; }
+  const text = p.textContent;
+  const done = document.createElement('span'), rest = document.createElement('span');
+  rest.className = 'rest'; rest.textContent = text;
+  p.setAttribute('aria-label', text);
+  p.replaceChildren(done, rest);
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect(); title.classList.add('in');
+    let start = null;
+    const tick = t => {
+      if (start === null) start = t;
+      const n = Math.min(text.length, Math.floor((t - start) / 12));
+      done.textContent = text.slice(0, n); rest.textContent = text.slice(n);
+      if (n < text.length) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: .4 });
+  io.observe(title.parentElement);
 })();
 
 // Experience timeline: line fills with scroll, dots light up, cards slide in
