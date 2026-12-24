@@ -526,6 +526,11 @@ footer{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:6;margin-top:-
 @media (hover:hover){.xp-list .xp-row:hover,.xp-list.js .xp-row.in:hover{transform:translateY(-8px) scale(1.025);border-color:#B600A8;box-shadow:0 22px 44px rgba(118,33,176,.25)}}
 @media (prefers-reduced-motion:reduce){.xp-list .xp-row:hover{transform:none}}
 
+.xp-head{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.xp-head .xp-meta{margin-bottom:0}
+.xp-logo{width:72px;height:72px;flex-shrink:0;object-fit:cover;border-radius:18px;border:1px solid rgba(12,12,12,.12)}
+@media (max-width:480px){.xp-head{gap:12px}.xp-logo{width:56px;height:56px;border-radius:14px}}
+
 /* ── SECTION JOINS: overlap must equal the corner radius, and content needs room above the next panel ── */
 :root{--lap:clamp(32px,5vw,60px)}
 #projects,#research,#certifications,#contact,footer{margin-top:calc(-1 * var(--lap))}
@@ -685,48 +690,42 @@ footer{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:6;margin-top:-
       <li class="xp-row">
         <span class="xp-num" aria-hidden="true">01</span>
         <div>
-          <h3 class="xp-role">Coding Instructor (Part-Time)</h3>
-          <p class="xp-meta"><strong>Dreamers Academy</strong> · Oct 2026 – Present · Remote · Live online classes</p>
+          <div class="xp-head"><img class="xp-logo" src="logos/xp/dreamers.webp" alt="Dreamers Academy logo" width="72" height="72" loading="lazy"/><div><h3 class="xp-role">Coding Instructor (Part-Time)</h3><p class="xp-meta"><strong>Dreamers Academy</strong> · Oct 2026 – Present · Remote · Live online classes</p></div></div>
           <ul class="xp-points"><li>Teach Python, Scratch, HTML, CSS, and JavaScript to students aged 10–16, covering fundamentals such as variables, loops, functions, and OOP.</li><li>Deliver sessions in Bangla and English, explaining technical concepts clearly to learners with no prior background.</li><li>Deliver both 1:1 sessions and group batches, with lesson plans that balance technical accuracy with interactive delivery.</li><li>Assess progress through assignments and projects, give constructive feedback, and provide extra support to students who fall behind.</li><li>Hold regular feedback sessions with parents on student performance.</li></ul>
         </div>
       </li>
       <li class="xp-row">
         <span class="xp-num" aria-hidden="true">02</span>
         <div>
-          <h3 class="xp-role">Research Assistant</h3>
-          <p class="xp-meta"><strong>NanoBio Technology Center (NBTC)</strong> · Dec 2026 – Present · Daffodil International University, Dhaka</p>
+          <div class="xp-head"><img class="xp-logo" src="logos/xp/nbtc.webp" alt="NanoBio Technology Center (NBTC) logo" width="72" height="72" loading="lazy"/><div><h3 class="xp-role">Research Assistant</h3><p class="xp-meta"><strong>NanoBio Technology Center (NBTC)</strong> · Dec 2026 – Present · Daffodil International University, Dhaka</p></div></div>
           <ul class="xp-points"><li>Executed interdisciplinary research bridging nanotechnology, biotechnology, and data science for healthcare and sustainable agriculture applications.</li><li>Conducted systematic literature reviews, experimental design, and statistical data analysis across cross-departmental projects.</li></ul>
         </div>
       </li>
       <li class="xp-row">
         <span class="xp-num" aria-hidden="true">03</span>
         <div>
-          <h3 class="xp-role">Remote Junior IT Officer</h3>
-          <p class="xp-meta"><strong>Red Network Ltd.</strong> · Dec 2025 – Apr 2026 · Remote · Khulna, Bangladesh</p>
+          <div class="xp-head"><img class="xp-logo" src="logos/xp/rednetwork.webp" alt="Red Network Ltd. logo" width="72" height="72" loading="lazy"/><div><h3 class="xp-role">Remote Junior IT Officer</h3><p class="xp-meta"><strong>Red Network Ltd.</strong> · Dec 2025 – Apr 2026 · Remote · Khulna, Bangladesh</p></div></div>
           <ul class="xp-points"><li>Provided remote technical support for company systems, troubleshooting hardware, software, and connectivity issues.</li><li>Assisted with cloud infrastructure monitoring and basic configuration tasks aligned with AWS Cloud Security practices.</li><li>Maintained documentation for IT processes and coordinated with the development team on system-related issues.</li></ul>
         </div>
       </li>
       <li class="xp-row">
         <span class="xp-num" aria-hidden="true">04</span>
         <div>
-          <h3 class="xp-role">Campus Ambassador</h3>
-          <p class="xp-meta"><strong>Skill Jobs</strong> · 2026 – Present · Daffodil International University, Dhaka</p>
+          <div class="xp-head"><img class="xp-logo" src="logos/xp/skilljobs.webp" alt="Skill Jobs logo" width="72" height="72" loading="lazy"/><div><h3 class="xp-role">Campus Ambassador</h3><p class="xp-meta"><strong>Skill Jobs</strong> · 2026 – Present · Daffodil International University, Dhaka</p></div></div>
           <ul class="xp-points"><li>Coordinated the Skill Jobs NFC card promotional booth on campus.</li><li>Volunteered at the URIC drone seminar.</li></ul>
         </div>
       </li>
       <li class="xp-row">
         <span class="xp-num" aria-hidden="true">05</span>
         <div>
-          <h3 class="xp-role">Campus Ambassador</h3>
-          <p class="xp-meta"><strong>CareTutors</strong> · Jan 2025 – Jan 2026 · Daffodil International University, Dhaka</p>
+          <div class="xp-head"><img class="xp-logo" src="logos/xp/caretutors.webp" alt="CareTutors logo" width="72" height="72" loading="lazy"/><div><h3 class="xp-role">Campus Ambassador</h3><p class="xp-meta"><strong>CareTutors</strong> · Jan 2025 – Jan 2026 · Daffodil International University, Dhaka</p></div></div>
           <ul class="xp-points"><li>Coordinated CareTutors booth at DIU Job Utshab, directly engaging 200+ prospective students.</li><li>Promoted e-learning platform across campus via targeted social media and peer outreach campaigns.</li></ul>
         </div>
       </li>
       <li class="xp-row">
         <span class="xp-num" aria-hidden="true">06</span>
         <div>
-          <h3 class="xp-role">Executive Member</h3>
-          <p class="xp-meta"><strong>DIU Data Science Club</strong> · 2024 – Present · Daffodil International University, Dhaka</p>
+          <div class="xp-head"><img class="xp-logo" src="logos/xp/datascience.webp" alt="DIU Data Science Club logo" width="72" height="72" loading="lazy"/><div><h3 class="xp-role">Executive Member</h3><p class="xp-meta"><strong>DIU Data Science Club</strong> · 2024 – Present · Daffodil International University, Dhaka</p></div></div>
           <ul class="xp-points"><li>Delivered peer teaching sessions and workshops on data science, ML, and AI tools for members.</li><li>Supported AI literacy and awareness initiatives across the Software Engineering department.</li></ul>
         </div>
       </li>
