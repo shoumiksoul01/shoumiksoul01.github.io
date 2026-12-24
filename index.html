@@ -97,8 +97,9 @@ nav{
 .id-strap .band{stroke:#7621B0;stroke-width:26;stroke-linejoin:round}
 .id-strap .edge{stroke:#E58BE0;stroke-width:18;stroke-linejoin:round}
 .id-strap .print{stroke:#5A1486;stroke-width:14;stroke-linejoin:round}
+.id-strap text{fill:#fff;stroke:none;font:700 10px 'Kanit',sans-serif;letter-spacing:1.5px}
 .id-card{position:absolute;left:0;top:0;z-index:5;padding-top:22px;transform-origin:50% 0;visibility:hidden;
-  touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;perspective:900px;will-change:transform;outline:none}
+  touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;perspective:900px;will-change:transform;outline:none}
 .id-card.ready{visibility:visible}
 .id-card.drag{cursor:grabbing}
 .id-clip{position:absolute;left:50%;top:-6px;width:46px;height:36px;margin-left:-23px;z-index:2;border-radius:8px 8px 5px 5px;
@@ -107,6 +108,9 @@ nav{
 .id-tilt{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .25s ease-out}
 .id-face{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   border:1.5px solid rgba(215,226,234,.45);background:#141418;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.id-glare{position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:var(--shine,.12);
+  background:linear-gradient(115deg,transparent 30%,rgba(255,80,200,.5) 40%,rgba(90,220,255,.55) 48%,rgba(255,255,255,.65) 52%,rgba(150,255,170,.45) 58%,transparent 70%);
+  background-size:260% 260%;background-position:var(--gx,100%) var(--gx,100%);transition:opacity .25s}
 .id-card:focus-visible .id-face{border-color:#fff;border-width:3px}
 .id-front{display:flex;flex-direction:column}
 .id-photo{flex:1;min-height:0;margin:10px 10px 0;border-radius:15px;overflow:hidden;background:linear-gradient(165deg,#2A0B3D,#7621B0 62%,#BE4C00)}
@@ -115,12 +119,14 @@ nav{
 .id-info strong{font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;font-size:clamp(.95rem,1.45vw,1.3rem);color:#fff;line-height:1.2}
 .id-info span{font-size:12px;color:#E58BE0}
 .id-info small{font-size:10.5px;color:#9AA5AF}
-.id-back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;
+.id-back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;
   background:linear-gradient(165deg,#18011F,#4B0E6B 60%,#7621B0)}
-.id-back b{font-family:'Kanit',var(--serif);font-size:4.5rem;line-height:1;color:#fff}
 .id-back strong{font-family:var(--serif);font-size:1.05rem;color:#fff}
-.id-back span{font-size:12px;color:#D7E2EA;word-break:break-all}
-.id-back small{font-size:10.5px;color:#BBCCD7;margin-top:10px;text-transform:uppercase;letter-spacing:1.5px}
+.id-back a{font-size:12px;color:#D7E2EA;word-break:break-all;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.id-back a:hover,.id-back a:focus-visible{color:#fff}
+.id-back em{font-style:normal;font-size:11px;color:#E58BE0}
+.id-qr{display:block;width:min(58%,150px);height:auto;flex:none;border-radius:10px}
+.id-back small{font-size:10.5px;color:#BBCCD7;margin-top:4px;text-transform:uppercase;letter-spacing:1.5px}
 
 .hero-side{position:absolute;z-index:3;bottom:118px;width:clamp(250px,26vw,360px)}
 .hero-side.left{left:clamp(20px,3vw,48px)}
@@ -593,12 +599,13 @@ footer{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:6;margin-top:-
 <!-- HERO -->
 <section id="home">
   <h1 class="hero-title">Hi, I am <br/>Shoumik</h1>
-  <svg class="id-strap" aria-hidden="true"><path class="band"/><path class="edge"/><path class="print"/></svg>
+  <svg class="id-strap" aria-hidden="true"><path class="band"/><path class="edge"/><path class="print" id="idStrapLine"/><text dy="3.5"><textPath href="#idStrapLine">SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; SHOUMIK · DIU &#160;•&#160; </textPath></text></svg>
   <div class="id-slot" id="idSlot"></div>
-  <div class="id-card" id="idCard" tabindex="0" role="button" aria-label="ID card of Sk Shoumik Haque. Drag to swing it, press Enter to flip it.">
+  <div class="id-card" id="idCard" tabindex="0" role="group" aria-label="ID card of Sk Shoumik Haque. Drag to swing it, press Enter to flip it.">
     <span class="id-clip" aria-hidden="true"></span>
     <div class="id-tilt">
       <div class="id-face id-front">
+        <i class="id-glare" aria-hidden="true"></i>
         <div class="id-photo">
           <picture>
             <source srcset="hero-person.webp" type="image/webp"/>
@@ -612,11 +619,13 @@ footer{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:6;margin-top:-
         </div>
       </div>
       <div class="id-face id-back">
-        <b>SH</b>
         <strong>Let&rsquo;s work together</strong>
-        <span>sheikhshoumik64@gmail.com</span>
-        <span>github.com/shoumiksoul01</span>
+        <svg class="id-qr" role="img" aria-label="QR code that opens shoumiksoul01.github.io" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" class="segno"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#18011f" d="M3 3.5h7m2 0h1m1 0h1m1 0h3m2 0h1m3 0h7m-29 1h1m5 0h1m1 0h1m6 0h3m1 0h1m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h5m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m3 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m3 0h3m1 0h1m3 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m4 0h1m2 0h3m-20 1h1m1 0h4m1 0h1m4 0h3m1 0h2m1 0h3m1 0h2m1 0h1m-28 1h2m2 0h1m3 0h3m2 0h2m3 0h2m3 0h5m-28 1h1m3 0h1m1 0h1m5 0h1m3 0h2m2 0h4m1 0h2m-24 1h2m3 0h2m1 0h2m1 0h2m1 0h1m7 0h1m2 0h1m-28 1h4m1 0h2m2 0h1m3 0h1m1 0h1m3 0h3m2 0h1m1 0h1m-25 1h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h2m3 0h1m1 0h1m1 0h3m-29 1h5m1 0h3m1 0h1m1 0h2m3 0h1m1 0h2m1 0h2m1 0h1m2 0h1m-29 1h2m1 0h1m6 0h1m3 0h2m2 0h4m2 0h4m-26 1h2m1 0h3m2 0h1m2 0h2m5 0h1m2 0h1m1 0h1m2 0h1m-29 1h2m1 0h1m4 0h1m1 0h1m5 0h1m1 0h3m2 0h4m-27 1h2m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h3m1 0h1m-29 1h3m1 0h2m5 0h3m1 0h2m2 0h1m1 0h2m1 0h3m-27 1h2m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1m1 0h6m1 0h3m-21 1h1m4 0h1m1 0h1m1 0h4m3 0h3m-27 1h7m3 0h1m3 0h7m1 0h1m1 0h1m1 0h1m-27 1h1m5 0h1m1 0h2m2 0h6m1 0h2m3 0h2m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h1m2 0h6m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m4 0h1m1 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m2 0h2m2 0h1m1 0h2m1 0h3m1 0h2m-29 1h1m5 0h1m1 0h1m1 0h3m2 0h1m3 0h1m4 0h1m1 0h1m1 0h1m-29 1h7m5 0h1m6 0h2m2 0h3"/></svg>
+        <em>Scan to open my portfolio</em>
+        <a href="mailto:sheikhshoumik64@gmail.com">sheikhshoumik64@gmail.com</a>
+        <a href="https://github.com/shoumiksoul01" target="_blank" rel="noopener">github.com/shoumiksoul01</a>
         <small>Tap to flip back</small>
+        <i class="id-glare" aria-hidden="true"></i>
       </div>
     </div>
   </div>
@@ -1875,6 +1884,9 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
     card.style.transform = `translate3d(${T.x - w / 2}px,${T.y}px,0) rotate(${angle()}rad)`;
     const twist = calm ? 0 : Math.max(-28, Math.min(28, ((L.x + R.x) / 2 - (L.px + R.px) / 2) * 1.6));
     tilt.style.transform = `rotateX(${lean.x}deg) rotateY(${(flipped ? 180 : 0) + lean.y + twist}deg)`;
+    const swing = calm ? 0 : angle() * 120 + twist + lean.y * 2;
+    card.style.setProperty('--gx', Math.max(0, Math.min(100, 50 + swing * 1.8)).toFixed(1) + '%');
+    card.style.setProperty('--shine', (calm ? 0.08 : Math.min(0.55, 0.12 + Math.abs(swing) / 60 + (lean.x || lean.y ? 0.25 : 0))).toFixed(2));
     let d = `M${pts[0].x} ${pts[0].y}`;
     for (let i = 1; i < N - 1; i++) d += `Q${pts[i].x} ${pts[i].y} ${(pts[i].x + pts[i + 1].x) / 2} ${(pts[i].y + pts[i + 1].y) / 2}`;
     d += `L${T.x} ${T.y}`;
@@ -1890,11 +1902,13 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   }
   function wake() { still = 0; if (!raf && seen) { last = 0; acc = 0; raf = requestAnimationFrame(frame); } }
   function push(vx, vy) { [L, R].forEach(p => { p.px -= vx; p.py -= vy; }); wake(); }
-  function flip() { flipped = !flipped; draw(); push(flipped ? 5 : -5, 0); }
+  const front = card.querySelector('.id-front'), back = card.querySelector('.id-back');
+  back.inert = true;
+  function flip() { flipped = !flipped; front.inert = flipped; back.inert = !flipped; draw(); push(flipped ? 5 : -5, 0); }
   const local = e => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
 
   card.addEventListener('pointerdown', e => {
-    if (e.button) return;
+    if (e.button || e.target.closest('a')) return;
     e.preventDefault(); card.setPointerCapture(e.pointerId);
     const p = local(e), a = -angle(), dx = p.x - T.x, dy = p.y - T.y;
     const lx = dx * Math.cos(a) - dy * Math.sin(a), ly = dx * Math.sin(a) + dy * Math.cos(a);
@@ -1924,10 +1938,16 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   card.addEventListener('pointercancel', drop);
   card.addEventListener('pointerleave', () => { lean = { x: 0, y: 0 }; wake(); });
   card.addEventListener('keydown', e => {
+    if (e.target !== card) return;
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); push(e.key === 'ArrowLeft' ? -9 : 9, 0); }
   });
 
+  let lastY = scrollY;
+  if (!calm) addEventListener('scroll', () => {
+    const dy = scrollY - lastY; lastY = scrollY;
+    if (seen && !drag && dy) push(Math.max(-1.4, Math.min(1.4, dy * 0.03)), 0);
+  }, { passive: true });
   if (window.IntersectionObserver) new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) wake(); }).observe(hero);
   let width = 0, height = 0;
   const resize = () => {
