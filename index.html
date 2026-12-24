@@ -360,58 +360,52 @@ nav{
 }
 
 /* ── PROJECTS ── */
-#projects{background:var(--white);padding:96px 0}
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-.proj-card{
-  background:#fff;border:1px solid var(--line);
-  border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;
-  transition:border-color .3s,box-shadow .3s,transform .3s;
+#projects{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:2;margin-top:-48px;
+  border-radius:clamp(32px,5vw,60px) clamp(32px,5vw,60px) 0 0;padding:88px 20px 80px}
+.pj-inner{max-width:1100px;margin:0 auto}
+.pj-title{font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;text-align:center;line-height:1;
+  font-size:clamp(3rem,10vw,8rem);margin-bottom:48px;background:linear-gradient(180deg,#646973,#BBCCD7);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stack-list{display:flex;flex-direction:column;gap:48px}
+.stack-card{position:sticky;top:calc(80px + var(--i) * 26px);height:clamp(520px,calc(100svh - 156px),680px);
+  display:flex;flex-direction:column;gap:12px;background:#0C0C0C;border:2px solid #D7E2EA;border-radius:clamp(28px,4vw,48px);
+  padding:22px 26px 26px;box-shadow:0 -12px 40px rgba(0,0,0,.55)}
+.stack-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.stack-num{font-family:'Kanit',var(--serif);font-weight:900;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.9}
+.stack-title{flex:1;min-width:200px}
+.stack-title p{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#9AA5AF}
+.stack-title h3{font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.7rem);line-height:1.2;color:#fff}
+.stack-desc{font-size:13.5px;color:#A9B4BE;line-height:1.6;max-width:900px}
+.stack-desc strong{color:#D7E2EA}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(215,226,234,.22);color:#BBCCD7}
+.shots{flex:1;min-height:0;display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.shots img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:top left;border-radius:clamp(16px,2.5vw,28px);background:#171717}
+.shots img:first-child{grid-row:1/-1;object-position:top center}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap}
+.pbtn{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1.5px;text-decoration:none;color:#D7E2EA;
+  border:2px solid #D7E2EA;border-radius:999px;padding:9px 20px;transition:background .2s,color .2s}
+.pbtn:hover{background:#D7E2EA;color:#0C0C0C}
+.pbtn.solid{border-color:transparent;background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);color:#fff}
+.pbtn.solid:hover{filter:brightness(1.18);color:#fff}
+.pj-more{position:relative;font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.2rem);margin:72px 0 22px;text-align:center}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini-card{display:flex;flex-direction:column;gap:12px;border:1px solid rgba(215,226,234,.22);border-radius:24px;padding:22px}
+.mini-card h4{font-family:var(--serif);font-size:1.1rem;color:#fff}
+.mini-card p{font-size:13px;color:#A9B4BE;line-height:1.65}
+.mini-card .pbtns{margin-top:auto;padding-top:4px}
+.mini-card .pbtn{font-size:11px;border-width:1px;padding:7px 16px}
+@media (max-width:900px){
+  .stack-card{position:static;height:auto;padding:20px}
+  .shots{flex:none;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+  .shots img{height:auto;aspect-ratio:21/10}
+  .shots img:first-child{grid-row:auto;grid-column:1/-1}
+  .mini-grid{grid-template-columns:1fr}
 }
-.proj-card:hover{border-color:var(--blue4);box-shadow:0 10px 30px -18px rgba(37,99,235,.45);transform:translateY(-2px)}
-.proj-body{flex:1;display:flex;flex-direction:column}
-.proj-links{margin-top:auto}
-.proj-shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#F1F5F9;border-bottom:1px solid var(--line)}
-.proj-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.proj-card:hover .proj-shot img{transform:scale(1.04)}
-.proj-shot.noimg{display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--tint) 18%,#fff),#F8FAFC 70%)}
-.proj-glyph{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;
-  background:#fff;border:1px solid var(--line);color:var(--tint);transition:transform .3s}
-.proj-card:hover .proj-glyph{transform:scale(1.08)}
-.proj-glyph svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.proj-label{position:absolute;top:12px;left:12px;font-family:var(--mono);font-size:10px;letter-spacing:.5px;
-  color:#fff;background:rgba(15,23,42,.72);padding:4px 9px;border-radius:20px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.proj-name{font-family:var(--serif);font-size:1.15rem;font-weight:700;color:var(--text);line-height:1.25;margin:0 0 12px}
-.proj-body{padding:24px}
-.proj-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.proj-tech{
-  font-family:var(--mono);font-size:11px;
-  background:var(--blue5);color:var(--blue);
-  padding:3px 8px;border-radius:4px;
-  border:1px solid var(--blue4);
-}
-.proj-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:16px}
-.proj-links{display:flex;gap:10px}
-.proj-link{
-  display:flex;align-items:center;gap:6px;
-  font-size:12px;font-weight:500;
-  text-decoration:none;padding:6px 14px;
-  border-radius:6px;transition:all 0.2s;
-}
-.proj-link.gh{
-  background:var(--navy);color:#fff;
-  border:1px solid var(--navy2);
-}
-.proj-link.gh:hover{background:var(--navy2)}
-.proj-link.live{
-  background:var(--blue5);color:var(--blue);
-  border:1px solid var(--blue4);
-}
-.proj-link.live:hover{background:var(--blue4)}
 
 /* ── EXPERIENCE ── */
 #experience{background:#0C0C0C}
-.xp-panel{background:#fff;color:#0C0C0C;border-radius:clamp(32px,5vw,60px) clamp(32px,5vw,60px) 0 0;padding:clamp(88px,8vw,104px) 20px 64px}
+.xp-panel{background:#fff;color:#0C0C0C;border-radius:clamp(32px,5vw,60px) clamp(32px,5vw,60px) 0 0;padding:clamp(88px,8vw,104px) 20px 112px}
 .xp-title{font-family:'Kanit',var(--serif);font-weight:900;text-transform:uppercase;text-align:center;line-height:1;
   font-size:clamp(2.4rem,10vw,8rem);margin-bottom:clamp(36px,6vw,72px)}
 .xp-list{list-style:none;max-width:960px;margin:0 auto}
@@ -565,7 +559,6 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
   .about-inner{padding:0 20px}
   #about{padding:64px 0}
   #research{padding:64px 0}
-  #projects{padding:64px 0}
   #certifications{padding:64px 0}
   #contact{padding:64px 0}
   .about-left{position:static}
@@ -778,130 +771,64 @@ footer a{color:var(--blue3);text-decoration:none;font-size:12px}
 
 <!-- PROJECTS -->
 <section id="projects">
-  <div class="section">
-    <div class="section-eyebrow">What I've Built</div>
-    <h2 class="section-title">Featured <span>Projects</span></h2>
-    <div class="proj-grid">
-      <article class="proj-card">
-        <div class="proj-shot"><img src="projects/tryon.webp" alt="TryOn.ai virtual try-on overview with landing page, before and after, and setup screens" width="960" height="600" loading="lazy"/><span class="proj-label" style="left:auto;right:12px">Featured · SaaS</span></div>
-        <div class="proj-body">
-          <h3 class="proj-name">TryOn.ai</h3>
-          <div class="proj-stack">
-            <span class="proj-tech">Next.js</span>
-            <span class="proj-tech">Tailwind CSS</span>
-            <span class="proj-tech">Supabase</span>
-            <span class="proj-tech">FastAPI</span>
-            <span class="proj-tech">IDM-VTON</span>
-            <span class="proj-tech">Hugging Face</span>
-            <span class="proj-tech">Vercel</span>
-            <span class="proj-tech">Render</span>
-          </div>
-          <div class="proj-desc">B2B SaaS virtual try-on platform powered by AI. Merchants embed a widget on their storefront; customers upload a photo and instantly see themselves wearing any garment. Features two tiers — Starter (IDM-VTON, free model) and Pro (fashn.ai) — with a tier-gated dashboard, API key management, usage tracking via Supabase Auth, and a live demo storefront. Built for the DIU "AI in Entrepreneurship" showcase and startup incubator applications.</div>
-          <div class="proj-links">
-            <a class="proj-link gh" href="https://github.com/shoumiksoul01/vton-saas" target="_blank" rel="noopener">⌥ GitHub</a>
-            <a class="proj-link live" href="https://vton-saas-zeta.vercel.app" target="_blank" rel="noopener">↗ Live Demo</a>
-          </div>
-        </div>
+  <div class="pj-inner">
+    <h2 class="pj-title">Projects</h2>
+    <div class="stack-list">
+      <article class="stack-card" style="--i:0">
+        <header class="stack-head">
+          <span class="stack-num" aria-hidden="true">01</span>
+          <div class="stack-title"><p>Featured · SaaS</p><h3>TryOn.ai</h3></div>
+          <div class="pbtns"><a class="pbtn solid" href="https://vton-saas-zeta.vercel.app" target="_blank" rel="noopener" aria-label="TryOn.ai live project">Live Project</a><a class="pbtn" href="https://github.com/shoumiksoul01/vton-saas" target="_blank" rel="noopener" aria-label="TryOn.ai on GitHub">GitHub</a></div>
+        </header>
+        <p class="stack-desc">B2B SaaS virtual try-on platform. Merchants embed a widget on their storefront; customers upload a photo and see themselves wearing any garment. Two tiers, with a dashboard, API key management and usage tracking.</p>
+        <ul class="chips"><li>Next.js</li><li>Tailwind CSS</li><li>Supabase</li><li>FastAPI</li><li>IDM-VTON</li><li>Hugging Face</li><li>Vercel</li><li>Render</li></ul>
+        <div class="shots"><img src="projects/strip/tryon-home.webp" alt="TryOn.ai screenshot 1" loading="lazy"/><img src="projects/strip/tryon-before-after.webp" alt="TryOn.ai screenshot 2" loading="lazy"/><img src="projects/strip/tryon-setup.webp" alt="TryOn.ai screenshot 3" loading="lazy"/></div>
       </article>
-      <article class="proj-card">
-        <div class="proj-shot"><img src="projects/salon.webp" alt="Salon and Parlour Booking Platform banner" width="960" height="600" loading="lazy"/><span class="proj-label">Final-year project</span></div>
-        <div class="proj-body">
-          <h3 class="proj-name">Salon &amp; Parlour Booking Platform</h3>
-          <div class="proj-stack">
-            <span class="proj-tech">React</span>
-            <span class="proj-tech">TypeScript</span>
-            <span class="proj-tech">FastAPI</span>
-            <span class="proj-tech">Supabase</span>
-            <span class="proj-tech">PostgreSQL</span>
-            <span class="proj-tech">Cloudflare</span>
-          </div>
-          <div class="proj-desc">Bilingual (English and Bangla) booking platform for salons and parlours in Bangladesh, with four roles: customer, shop owner, staff and admin. Customers find nearby shops, book real free slots and follow a live queue, and the database itself blocks double bookings. <strong>530+ backend tests</strong> run on PostgreSQL in CI. A two-person final-year project: Shoumik owns the repository and built the design system, public site, booking journey, most of the backend and the deployment.</div>
-          <div class="proj-links">
-            <a class="proj-link gh" href="https://github.com/shoumiksoul01/salon-platform" target="_blank" rel="noopener">⌥ GitHub</a>
-            <a class="proj-link live" href="https://salon-platform.sheikhshoumik64.workers.dev/" target="_blank" rel="noopener">↗ Live Demo</a>
-          </div>
-        </div>
+      <article class="stack-card" style="--i:1">
+        <header class="stack-head">
+          <span class="stack-num" aria-hidden="true">02</span>
+          <div class="stack-title"><p>Final-year project</p><h3>Salon &amp; Parlour Booking Platform</h3></div>
+          <div class="pbtns"><a class="pbtn solid" href="https://salon-platform.sheikhshoumik64.workers.dev/" target="_blank" rel="noopener" aria-label="Salon &amp; Parlour Booking Platform live project">Live Project</a><a class="pbtn" href="https://github.com/shoumiksoul01/salon-platform" target="_blank" rel="noopener" aria-label="Salon &amp; Parlour Booking Platform on GitHub">GitHub</a></div>
+        </header>
+        <p class="stack-desc">Bilingual (English and Bangla) booking platform for salons and parlours in Bangladesh, with real free slots, a live queue, database-level double-booking protection and <strong>530+ backend tests</strong>. Two-person project: Shoumik built the design system, public site, booking journey, most of the backend and the deployment.</p>
+        <ul class="chips"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>Supabase</li><li>PostgreSQL</li><li>Cloudflare</li></ul>
+        <div class="shots"><img src="projects/strip/salon-home.webp" alt="Salon &amp; Parlour Booking Platform screenshot 1" loading="lazy"/><img src="projects/strip/salon-map.webp" alt="Salon &amp; Parlour Booking Platform screenshot 2" loading="lazy"/><img src="projects/strip/salon-shop.webp" alt="Salon &amp; Parlour Booking Platform screenshot 3" loading="lazy"/></div>
       </article>
-      <article class="proj-card">
-        <div class="proj-shot"><img src="projects/signspeak.webp" alt="SignSpeak AI sign translator overview with app screenshot, features and results" width="960" height="600" loading="lazy"/></div>
-        <div class="proj-body">
-          <h3 class="proj-name">SignSpeak</h3>
-          <div class="proj-stack">
-            <span class="proj-tech">TensorFlow.js</span>
-            <span class="proj-tech">MediaPipe</span>
-            <span class="proj-tech">MobileNetV2</span>
-            <span class="proj-tech">MLP</span>
-            <span class="proj-tech">JavaScript</span>
-          </div>
-          <div class="proj-desc">Real-time ASL fingerspelling recognizer that turns webcam hand signs into typed text and spoken audio, entirely in the browser with no video uploaded. A landmark MLP (63 features from 21 MediaPipe landmarks, 245 KB) reaches <strong>96.96% accuracy</strong> and a MobileNetV2 hand-crop CNN 95.00%, on the same 2,998 held-out Kaggle test hands. Deep Learning Lab project at DIU.</div>
-          <div class="proj-links">
-            <a class="proj-link gh" href="https://github.com/shoumiksoul01/signspeak" target="_blank" rel="noopener">⌥ GitHub</a>
-            <a class="proj-link live" href="https://shoumiksoul01.github.io/signspeak/" target="_blank" rel="noopener">↗ Live Demo</a>
-          </div>
-        </div>
+      <article class="stack-card" style="--i:2">
+        <header class="stack-head">
+          <span class="stack-num" aria-hidden="true">03</span>
+          <div class="stack-title"><p>Deep learning</p><h3>SignSpeak</h3></div>
+          <div class="pbtns"><a class="pbtn solid" href="https://shoumiksoul01.github.io/signspeak/" target="_blank" rel="noopener" aria-label="SignSpeak live project">Live Project</a><a class="pbtn" href="https://github.com/shoumiksoul01/signspeak" target="_blank" rel="noopener" aria-label="SignSpeak on GitHub">GitHub</a></div>
+        </header>
+        <p class="stack-desc">Turns webcam ASL fingerspelling into text and speech, entirely in the browser. A landmark MLP reaches <strong>96.96%</strong> and a MobileNetV2 CNN 95.00% on the same 2,998 held-out Kaggle test hands. Deep Learning Lab project at DIU.</p>
+        <ul class="chips"><li>TensorFlow.js</li><li>MediaPipe</li><li>MobileNetV2</li><li>MLP</li><li>JavaScript</li></ul>
+        <div class="shots"><img src="projects/strip/signspeak-app.webp" style="object-position:top left" alt="SignSpeak screenshot 1" loading="lazy"/><img src="projects/strip/signspeak-results.webp" alt="SignSpeak screenshot 2" loading="lazy"/><img src="projects/signspeak.webp" alt="SignSpeak screenshot 3" loading="lazy"/></div>
       </article>
-      <article class="proj-card">
-        <div class="proj-shot"><img src="projects/sign-language.webp" alt="Sign Language to Text app with camera panel and detected letter" width="960" height="600" loading="lazy"/><span class="proj-label">Computer vision</span></div>
-        <div class="proj-body">
-          <h3 class="proj-name">Sign Language to Text</h3>
-          <div class="proj-stack">
-            <span class="proj-tech">Python</span>
-            <span class="proj-tech">MediaPipe</span>
-            <span class="proj-tech">scikit-learn</span>
-            <span class="proj-tech">OpenCV</span>
-            <span class="proj-tech">ONNX Runtime Web</span>
-            <span class="proj-tech">JavaScript</span>
-          </div>
-          <div class="proj-desc">Real-time ASL fingerspelling recognizer that runs in the browser. MediaPipe extracts 21 hand landmarks (63 features) from the webcam feed and a Random Forest classifies them into 26 letters, reaching <strong>97.99% accuracy</strong> on a held-out test split of 62,397 samples. The model is exported to ONNX and served client-side on GitHub Pages.</div>
-          <div class="proj-links">
-            <a class="proj-link gh" href="https://github.com/shoumiksoul01/sign-language-to-text" target="_blank" rel="noopener">⌥ GitHub</a>
-            <a class="proj-link live" href="https://shoumiksoul01.github.io/sign-language-to-text" target="_blank" rel="noopener">↗ Live Demo</a>
-          </div>
-        </div>
+    </div>
+    <h3 class="pj-more">More projects</h3>
+    <div class="mini-grid">
+      <article class="mini-card">
+        <h4>Sign Language to Text</h4>
+        <p>Real-time ASL fingerspelling recognizer that runs in the browser. MediaPipe extracts 21 hand landmarks (63 features) from the webcam feed and a Random Forest classifies them into 26 letters, reaching <strong>97.99% accuracy</strong> on a held-out test split of 62,397 samples. The model is exported to ONNX and served client-side on GitHub Pages.</p>
+        <ul class="chips"><li>Python</li><li>MediaPipe</li><li>scikit-learn</li><li>OpenCV</li><li>ONNX Runtime Web</li><li>JavaScript</li></ul>
+        <div class="pbtns"><a class="pbtn solid" href="https://shoumiksoul01.github.io/sign-language-to-text" target="_blank" rel="noopener" aria-label="Sign Language to Text live project">Live Project</a><a class="pbtn" href="https://github.com/shoumiksoul01/sign-language-to-text" target="_blank" rel="noopener" aria-label="Sign Language to Text on GitHub">GitHub</a></div>
       </article>
-      <article class="proj-card">
-        <div class="proj-shot"><img src="projects/exam-ease.webp" alt="Exam Ease admin dashboard" width="960" height="600" loading="lazy"/><span class="proj-label">Capstone</span></div>
-        <div class="proj-body">
-          <h3 class="proj-name">Exam Ease</h3>
-          <div class="proj-stack">
-            <span class="proj-tech">Java</span>
-            <span class="proj-tech">React</span>
-            <span class="proj-tech">System Design</span>
-            <span class="proj-tech">UML</span>
-          </div>
-          <div class="proj-desc">Centralized academic scheduling system with role-based React dashboards for Student, Teacher, and Admin, including schedule conflict detection and reporting. Led a team of 3 with full system documentation: Use Case, ER, Class, Activity, Sequence, and DFD diagrams following OBE principles. Capstone project (2026) supervised by Md Shohel Arman, DIU.</div>
-          <div class="proj-links">
-            <a class="proj-link gh" href="https://github.com/shoumiksoul01/Exam-Ease" target="_blank" rel="noopener">⌥ GitHub</a>
-          </div>
-        </div>
+      <article class="mini-card">
+        <h4>Exam Ease</h4>
+        <p>Centralized academic scheduling system with role-based React dashboards for Student, Teacher, and Admin, including schedule conflict detection and reporting. Led a team of 3 with full system documentation: Use Case, ER, Class, Activity, Sequence, and DFD diagrams following OBE principles. Capstone project (2026) supervised by Md Shohel Arman, DIU.</p>
+        <ul class="chips"><li>Java</li><li>React</li><li>System Design</li><li>UML</li></ul>
+        <div class="pbtns"><a class="pbtn" href="https://github.com/shoumiksoul01/Exam-Ease" target="_blank" rel="noopener" aria-label="Exam Ease on GitHub">GitHub</a></div>
       </article>
-      <article class="proj-card">
-        <div class="proj-shot noimg" style="--tint:#EC4899"><div class="proj-glyph"><svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.82V15.18a1 1 0 01-1.447.89L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div></div>
-        <div class="proj-body">
-          <h3 class="proj-name">Fourth Wall</h3>
-          <div class="proj-stack">
-            <span class="proj-tech">React</span>
-            <span class="proj-tech">Firebase</span>
-            <span class="proj-tech">JavaScript</span>
-            <span class="proj-tech">Vite</span>
-          </div>
-          <div class="proj-desc">Full-stack web application for managing and organizing user-generated movie dialogues. Features Google Authentication, admin moderation panel, favourites system, and responsive UI with client-side state management. Deployed on Firebase Hosting.</div>
-          <div class="proj-links">
-            <a class="proj-link gh" href="https://github.com/shoumiksoul01/Fourth-Wall" target="_blank" rel="noopener">⌥ GitHub</a>
-          </div>
-        </div>
+      <article class="mini-card">
+        <h4>Fourth Wall</h4>
+        <p>Full-stack web application for managing and organizing user-generated movie dialogues. Features Google Authentication, admin moderation panel, favourites system, and responsive UI with client-side state management. Deployed on Firebase Hosting.</p>
+        <ul class="chips"><li>React</li><li>Firebase</li><li>JavaScript</li><li>Vite</li></ul>
+        <div class="pbtns"><a class="pbtn" href="https://github.com/shoumiksoul01/Fourth-Wall" target="_blank" rel="noopener" aria-label="Fourth Wall on GitHub">GitHub</a></div>
       </article>
-      <article class="proj-card">
-        <div class="proj-shot noimg" style="--tint:#F97316"><div class="proj-glyph"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div></div>
-        <div class="proj-body">
-          <h3 class="proj-name">Blood Bank System</h3>
-          <div class="proj-stack">
-            <span class="proj-tech">Java</span>
-            <span class="proj-tech">MySQL</span>
-            <span class="proj-tech">OOP</span>
-          </div>
-          <div class="proj-desc">Donor–patient matching system with authentication, eligibility validation, and real-time availability tracking. Designed modular backend using OOP principles with blood group–based filtering to optimize donor search efficiency in emergency scenarios.</div>
-        </div>
+      <article class="mini-card">
+        <h4>Blood Bank System</h4>
+        <p>Donor–patient matching system with authentication, eligibility validation, and real-time availability tracking. Designed modular backend using OOP principles with blood group–based filtering to optimize donor search efficiency in emergency scenarios.</p>
+        <ul class="chips"><li>Java</li><li>MySQL</li><li>OOP</li></ul>
       </article>
     </div>
   </div>
@@ -1086,7 +1013,7 @@ const observer = new IntersectionObserver((entries) => {
     if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
   });
 }, { threshold: 0.1 });
-document.querySelectorAll('.proj-card, .research-card, .cert-card').forEach(el => {
+document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(20px)';
   el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
