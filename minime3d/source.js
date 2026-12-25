@@ -68,7 +68,7 @@ async function start(){
     const sec=el.dataset.force?el.dataset.fsec||'':el.dataset.sec;
     const walk=has('walk'), sit=has('sit'), sleep=has('sleep'), typing=has('typing'), chai=has('chai'), thumb=has('thumb'), jump=has('jump');
     const free=!walk&&!sit&&!sleep&&!typing&&!thumb;
-    const clap=free&&has('clap'), point=free&&!clap&&has('point')&&document.querySelector('.rs-panel.open');
+    const clap=free&&has('clap'), point=free&&!clap&&has('point')&&(el.pointAt||document.querySelector('.rs-panel.open'));
     const wave=!g.phase&&!clap&&!point&&(has('wave')||!walk&&!sleep&&!typing&&(sit||hover||now<waveUntil));
     const breathe=Math.sin(t*2);
     // targets: [x,y,z] per bone. s=+1 is the arm on screen right.

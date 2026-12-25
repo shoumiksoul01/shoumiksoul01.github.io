@@ -1165,6 +1165,12 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   }
   #minime.right .mm-say { left: auto; right: 0; border-bottom-left-radius: 12px; border-bottom-right-radius: 3px; }
   #minime .mm-say.show { opacity: 1; transform: none; }
+  #minime .mm-tour {
+    display: none; position: absolute; left: calc(100% - 8px); bottom: 12px; white-space: nowrap; pointer-events: auto;
+    font: 600 12.5px system-ui, sans-serif; color: #fff; background: linear-gradient(100deg, #7621B0, #B600A8);
+    border: 1px solid rgba(255,255,255,.35); border-radius: 99px; padding: 7px 13px; cursor: pointer;
+  }
+  #minime.d3[data-sec="home"] .mm-tour, #minime.d3.touring .mm-tour { display: block; }
   @media (max-width: 480px) { #minime { width: 46px; } }
   @media (prefers-reduced-motion: reduce) {
     #minime *, #minime .mm-flip { animation: none !important; transition: none !important; }
@@ -1289,7 +1295,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
     actTimer = setTimeout(() => el.classList.remove(name), ms);
   }
   function arrive() {
-    if (calm) return;
+    if (calm || touring) return;
     if (clapDue && sec === "certifications") { clapDue = false; act("clap", 2200); }
     else if (sec === "research") act("point", 2600);
   }
@@ -1297,6 +1303,54 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   if (window.MutationObserver) document.querySelectorAll(".rs-panel").forEach(p => new MutationObserver(() => {
     if (p.classList.contains("open") && sec === "research" && !running) act("point", 2600);
   }).observe(p, { attributes: true, attributeFilter: ["class"] }));
+
+  // --- "Show me around": a 30 second tour, stopped by any scroll, click or key
+  const tourBtn = document.createElement("button");
+  tourBtn.type = "button"; tourBtn.className = "mm-tour"; tourBtn.textContent = "Show me around";
+  el.appendChild(tourBtn);
+  const $ = q => document.querySelector(q);
+  const STOPS = [
+    ["#about", 0, "Final-year software engineering student at DIU, majoring in data science."],
+    ["#projects .stack-card", 90, "Start with TryOn.ai, it's the flagship.", "point"],
+    ["#research .rs-panels", 150, "LLMs for clinical decisions, and malware drift.", "point"],
+    ["#certifications", 0, "And these.", "clap"],
+    ["#contact", 0, "That's the tour. Want to talk?", "thumb"]
+  ];
+  let touring = false, tourTimers = [];
+  const later = (fn, ms) => tourTimers.push(setTimeout(fn, ms));
+  function endTour() {
+    if (!touring) return;
+    touring = false; tourTimers.forEach(clearTimeout); tourTimers = [];
+    el.classList.remove("touring", "point", "clap"); el.pointAt = null;
+    thumb = false; clapDue = false; refresh();
+    say.classList.remove("show");
+    tourBtn.textContent = "Show me around";
+    wake();
+  }
+  function visit(i) {
+    const [sel, gap, line, move] = STOPS[i], node = $(sel);
+    el.classList.remove("point", "clap"); el.pointAt = null; thumb = false; refresh();
+    say.classList.remove("show");
+    if (node) scrollTo({ top: node.getBoundingClientRect().top + scrollY - gap, behavior: "smooth" });
+    later(() => {
+      speak(line, 4600);
+      clapDue = false;
+      if (move === "thumb") { thumb = true; refresh(); }
+      else if (move) { el.pointAt = sel.startsWith("#projects") ? node : null; act(move, 4400); }
+    }, 1500);
+    later(() => i + 1 < STOPS.length ? visit(i + 1) : endTour(), 6000);
+  }
+  tourBtn.addEventListener("click", () => {
+    if (touring) return endTour();
+    touring = true; el.classList.add("touring"); tourBtn.textContent = "Stop tour";
+    visit(0);
+  });
+  function interrupt(e) {
+    if (!touring || e.target === tourBtn && e.key !== "Escape") return;
+    scrollTo({ top: scrollY, behavior: "instant" });
+    endTour();
+  }
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach(t => addEventListener(t, interrupt, { capture: true, passive: true }));
 
   const docH = () => document.documentElement.scrollHeight;
   const atBottom = () => docH() > innerHeight + 200 && scrollY + innerHeight >= docH() - 40;
@@ -1388,7 +1442,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   function rest() {
     clearTimeout(idleTimer); clearTimeout(sleepTimer);
     idleTimer = setTimeout(() => {
-      if (running) return;
+      if (running || touring) return;
       if (atBottom()) sitDown();
       else if (sec === "projects") el.classList.add("typing");
       else el.classList.add("chai");
@@ -1430,6 +1484,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   }
 
   function greet() {
+    if (touring) return;
     try { if (sessionStorage.getItem("miniMeHi")) return; sessionStorage.setItem("miniMeHi", "1"); } catch (e) { return; }
     speak("I'll tag along while you scroll. Click me for a tip.", 4500);
   }
@@ -2090,7 +2145,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
 addEventListener('load',function(){setTimeout(function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:768px)').matches)return;
   var c=document.createElement('canvas'); if(!c.getContext('webgl2'))return;
-  import('./minime3d/minime3d-next.js?v=10').catch(function(e){console.warn('3D mini me not loaded',e)});
+  import('./minime3d/minime3d-next.js?v=11').catch(function(e){console.warn('3D mini me not loaded',e)});
 },500)});
 </script>
 </body>
