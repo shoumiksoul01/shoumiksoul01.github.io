@@ -2053,5 +2053,13 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
 })();
 </script>
 
+<!-- 3D mini me, loaded after the page; the 2D one stays if anything fails -->
+<script>
+addEventListener('load',function(){setTimeout(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:768px)').matches)return;
+  var c=document.createElement('canvas'); if(!c.getContext('webgl2'))return;
+  import('./minime3d/minime3d.js?v=5').catch(function(e){console.warn('3D mini me not loaded',e)});
+},500)});
+</script>
 </body>
 </html>
