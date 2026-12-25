@@ -14,6 +14,7 @@ async function start(){
   scene.add(new T.HemisphereLight(0xffffff,0x777788,2.4));
   const key=new T.DirectionalLight(0xffffff,1.2); key.position.set(1,2,3); scene.add(key);
   addRim(src.material);
+  src.material.map.anisotropy=gl.capabilities.getMaxAnisotropy();
   const yawG=new T.Group(); yawG.add(rig.mesh); scene.add(yawG);
   const props=makeProps(rig), hand=makeThumb(rig);
 
@@ -41,7 +42,7 @@ async function start(){
   function size(){
     H=innerHeight<720?118:146; W=Math.round(H*.8);
     el.style.setProperty('--mm3w',W+'px'); el.style.setProperty('--mm3h',H+'px');
-    gl.setPixelRatio(Math.min(devicePixelRatio||1,2)); gl.setSize(W,H,false);
+    gl.setPixelRatio(Math.min(3,Math.max(2,(devicePixelRatio||1)*1.5))); gl.setSize(W,H,false); // supersample: he is tiny on screen
     cam.left=-(TOP-BOT)*.4; cam.right=(TOP-BOT)*.4; cam.updateProjectionMatrix();
   }
   size(); addEventListener('resize',size);
@@ -245,7 +246,8 @@ function makeGrab(el,zone){
 function addRim(mat){
   mat.onBeforeCompile=sh=>{
     sh.uniforms.rimA={value:new T.Color(0xb600a8)}; sh.uniforms.rimB={value:new T.Color(0x7621b0)};
-    sh.fragmentShader='uniform vec3 rimA,rimB;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
+    sh.fragmentShader='uniform vec3 rimA,rimB;\n'+sh.fragmentShader.replace('#include <map_fragment>','diffuseColor*=texture2D(map,vMapUv,-.75);') // bias toward the finer mip
+      .replace('#include <opaque_fragment>',`
       float edge=smoothstep(.62,.95,1.-abs(dot(normal,geometryViewDir)));
       float dark=1.-smoothstep(.05,.2,dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)));
       float side=mix(.45,1.,smoothstep(-.5,.7,normal.y*.5-normal.x));
