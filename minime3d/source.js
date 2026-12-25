@@ -6,7 +6,7 @@ if(el&&hit) start().catch(e=>console.warn('3D mini me unavailable, keeping 2D:',
 
 async function start(){
   const gl=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-  const gltf=await new GLTFLoader().loadAsync(new URL('minime.glb?v=6',import.meta.url).href);
+  const gltf=await new GLTFLoader().loadAsync(new URL('minime.glb?v=7',import.meta.url).href);
   let src; gltf.scene.traverse(o=>{if(o.isMesh)src=o});
   const rig=buildRig(src);
   const lids=makeLids(src,rig);
@@ -15,7 +15,7 @@ async function start(){
   const key=new T.DirectionalLight(0xffffff,1.2); key.position.set(1,2,3); scene.add(key);
   const rim=new T.DirectionalLight(0x9db4ff,2.2); rim.position.set(-2,1,-2); scene.add(rim);
   const yawG=new T.Group(); yawG.add(rig.mesh); scene.add(yawG);
-  const props=makeProps(rig);
+  const props=makeProps(rig), hand=makeThumb(rig);
 
   // view: feet at -0.5, room above for the hair, the cap and a raised hand
   const BOT=-0.53, TOP=0.67, cam=new T.OrthographicCamera(-.5,.5,TOP,BOT,.1,10);
@@ -65,15 +65,22 @@ async function start(){
     // targets: [x,y,z] per bone. s=+1 is the arm on screen right.
     const P={root:[0,0,0],spine:[.012*breathe,0,0],head:[0,0,.025*Math.sin(t*.9)],
       armR:[0,0,-.55-.02*breathe],foreR:[-.08,0,-.1],armL:[0,0,.55+.02*breathe],foreL:[-.08,0,.1],
-      thighR:[0,0,0],shinR:[0,0,0],thighL:[0,0,0],shinL:[0,0,0]};
+      thighR:[0,0,0],shinR:[0,0,0],thighL:[0,0,0],shinL:[0,0,0],footR:[0,0,0],footL:[0,0,0]};
     let y=.004*breathe, yaw=0;
     if(walk){
-      const w=t*9.5, s=Math.sin(w);
+      const w=force&&el.dataset.fphase?+el.dataset.fphase:t*9.5, s=Math.sin(w), c=Math.cos(w);
       yaw=has('left')?-.95:.95;
-      P.thighR=[-.62*s,0,0]; P.thighL=[.62*s,0,0];
-      P.shinR=[.7*Math.max(0,Math.cos(w)),0,0]; P.shinL=[.7*Math.max(0,-Math.cos(w)),0,0];
-      P.armR=[.5*s,0,-.62]; P.armL=[-.5*s,0,.62]; P.spine=[.05,.08*s,0];
-      y=.018*Math.abs(Math.cos(w))-.008;
+      P.thighR=[-.55*s,0,0]; P.thighL=[.55*s,0,0];
+      P.shinR=[.08+.7*Math.max(0,c),0,0]; P.shinL=[.08+.7*Math.max(0,-c),0,0];
+      // heel strikes toe-up, rolls flat, pushes off the toe; pitch is relative to the ground
+      const roll=v=>-.3*Math.max(0,v)**2+.4*Math.max(0,-v)**2;
+      P.footR=[roll(s)-P.thighR[0]-P.shinR[0],0,0]; P.footL=[roll(-s)-P.thighL[0]-P.shinL[0],0,0];
+      // arms trail the legs, forearms trail the arms
+      const a=Math.sin(w-.45), f=Math.sin(w-1);
+      P.armR=[.4*a,0,-.62]; P.armL=[-.4*a,0,.62];
+      P.foreR=[-.22+.2*f,0,-.1]; P.foreL=[-.22-.2*f,0,.1];
+      P.spine=[.05,.09*s,.025*s]; P.head=[-.02*Math.cos(2*w),-.06*s,-.02*s];
+      y=.012*(c*c)-.008;
     }
     if(sit){
       yaw=has('right')?-.62:.62;
@@ -88,7 +95,7 @@ async function start(){
       P.head=[.2,0,0];
     }
     if(chai&&!typing){ const sip=Math.max(0,Math.sin(t*1.3))**3; P.armR=[-.55-.35*sip,0,-.6+.1*sip]; P.foreR=[-.9-.55*sip,0,-.35-.35*sip]; P.head=[.1*(1-sip)-.12*sip,0,0]; }
-    if(thumb){ P.armR=[-.3,0,.25]; P.foreR=[-.25,0,1.6]; yaw=0; }
+    if(thumb){ P.armR=[-.35,0,0]; P.foreR=[-.3,0,1.25]; yaw=0; }
     const prop=!walk&&!typing&&!chai&&!wave&&!thumb&&!sit&&!sleep;
     if(prop&&(sec==='research'||sec==='certifications'||sec==='contact')){ P.armR=[-.5,0,-.35]; P.foreR=[-.55,0,.25]; }
     if(sleep){ // sits down, hands in lap, head nods with slow breathing
@@ -132,10 +139,12 @@ async function start(){
     props.tube.visible=prop&&sec==='research';
     props.cert.visible=prop&&sec==='certifications';
     props.env.visible=prop&&sec==='contact';
+    hand.show(thumb);
     // held things stay upright whatever the arm does
     scene.updateMatrixWorld(true);
     B.foreR.getWorldQuaternion(props.q).invert(); yawG.getWorldQuaternion(props.q2);
     for(const h of props.held)h.quaternion.copy(props.q).multiply(props.q2);
+    if(thumb)hand.aim(yawG);
     gl.render(scene,cam);
   }
   requestAnimationFrame(frame);
@@ -151,11 +160,12 @@ function buildRig(src){
   }
   g.setIndex(src.geometry.index);
   const J={root:[0,-.171],spine:[0,-.171],head:[0,.11],armR:[.105,.082],foreR:[.23,.079],armL:[-.105,.082],foreL:[-.23,.079],
-    thighR:[.055,-.175],shinR:[.088,-.306],thighL:[-.055,-.175],shinL:[-.088,-.306]};
-  const parent={spine:'root',head:'spine',armR:'spine',foreR:'armR',armL:'spine',foreL:'armL',thighR:'root',shinR:'thighR',thighL:'root',shinL:'thighL'};
+    thighR:[.055,-.175],shinR:[.088,-.306],thighL:[-.055,-.175],shinL:[-.088,-.306],
+    footR:[.12,-.445,-.03],footL:[-.12,-.445,-.03]};
+  const parent={spine:'root',head:'spine',armR:'spine',foreR:'armR',armL:'spine',foreL:'armL',thighR:'root',shinR:'thighR',thighL:'root',shinL:'thighL',footR:'shinR',footL:'shinL'};
   const names=Object.keys(J), bones={};
   for(const k of names){ bones[k]=new T.Bone(); bones[k].name=k; }
-  for(const k of names){ const p=parent[k]; const o=p?J[p]:[0,0]; bones[k].position.set(J[k][0]-o[0],J[k][1]-o[1],0); if(p)bones[p].add(bones[k]); }
+  for(const k of names){ const p=parent[k]; const o=p?J[p]:[0,0]; bones[k].position.set(J[k][0]-o[0],J[k][1]-o[1],(J[k][2]||0)-(o[2]||0)); if(p)bones[p].add(bones[k]); }
   const si=new Uint16Array(n*4), sw=new Float32Array(n*4), pos=g.attributes.position;
   const sm=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
   for(let i=0;i<n;i++){
@@ -170,7 +180,9 @@ function buildRig(src){
     const lw=Math.abs(x)<.26? sm(-.178,-.228,y):0;
     if(lw>0){
       const rs=sm(-.014,.014,x), sh=sm(-.285,-.33,y);
-      w.thighR=rest*lw*rs*(1-sh); w.shinR=rest*lw*rs*sh; w.thighL=rest*lw*(1-rs)*(1-sh); w.shinL=rest*lw*(1-rs)*sh;
+      const ft=sm(-.425,-.458,y);
+      w.thighR=rest*lw*rs*(1-sh); w.shinR=rest*lw*rs*sh*(1-ft); w.footR=rest*lw*rs*ft;
+      w.thighL=rest*lw*(1-rs)*(1-sh); w.shinL=rest*lw*(1-rs)*sh*(1-ft); w.footL=rest*lw*(1-rs)*ft;
     }
     w.spine=rest*(1-lw);
     const top=Object.entries(w).filter(e=>e[1]>0).sort((p,q)=>q[1]-p[1]).slice(0,4), sum=top.reduce((t,e)=>t+e[1],0);
@@ -224,6 +236,35 @@ function makeLids(src,{bones,J}){
       });
       for(const m of [lid,lash])m.geometry.attributes.position.needsUpdate=true;
       lid.geometry.attributes.uv.needsUpdate=true;
+    }
+  };
+}
+
+/* ---------- thumbs-up hand, swapped in for the right hand only during that pose ---------- */
+function makeThumb({mesh,bones,J}){
+  const g=mesh.geometry, p=g.attributes.position, uv=g.attributes.uv, full=g.index, ix=full.array;
+  const gone=i=>p.getX(i)>.338&&Math.abs(p.getY(i)-.08)<.06;
+  const keep=[]; for(let i=0;i<ix.length;i+=3)if(!(gone(ix[i])||gone(ix[i+1])||gone(ix[i+2])))keep.push(ix[i],ix[i+1],ix[i+2]);
+  const cut=new T.BufferAttribute(new ix.constructor(keep),1);
+  let v=0,best=9; for(let i=0;i<p.count;i++){const d=Math.abs(p.getX(i)-.37)+Math.abs(p.getY(i)-.08); if(d<best){best=d;v=i}}
+  const skin=mesh.material, hand=new T.Group(); hand.visible=false;
+  const add=(r,len,x,y,z,axis,sy=1,sz=1)=>{
+    const c=new T.CapsuleGeometry(r,len,6,14); if(axis==='x')c.rotateZ(Math.PI/2); if(axis==='z')c.rotateX(Math.PI/2);
+    c.scale(1,sy,sz); c.translate(x,y,z);
+    const a=c.attributes.uv; for(let i=0;i<a.count;i++)a.setXY(i,uv.getX(v),uv.getY(v));
+    hand.add(new T.Mesh(c,skin));
+  };
+  add(.021,.022,.006,0,0,'x',.9,1.05);                 // wrist, tucked into the cuff
+  add(.027,.016,.038,-.002,-.004,'x',1.12,.8);         // palm
+  for(let i=0;i<4;i++)add(.0088,.026,.064-(i===0)*.004,-.025+i*.0163,.004,'z');  // curled fingers
+  add(.0112,.038,.026,.045,.006,'y');                  // thumb
+  hand.position.set(.336-J.foreR[0],.08-J.foreR[1],-.032); bones.foreR.add(hand);
+  const q=new T.Quaternion(), m=new T.Matrix4(), X=new T.Vector3(), Y=new T.Vector3(), Z=new T.Vector3();
+  return {
+    show(on){ if(hand.visible===on)return; hand.visible=on; g.setIndex(on?cut:full); },
+    aim(){ // fingers follow the forearm, thumb stays pointing up
+      bones.foreR.getWorldQuaternion(q); X.set(1,0,0).applyQuaternion(q); Y.set(0,1,0).addScaledVector(X,-X.y).normalize(); Z.crossVectors(X,Y);
+      hand.quaternion.setFromRotationMatrix(m.makeBasis(X,Y,Z)).premultiply(q.invert()); hand.updateMatrixWorld(true);
     }
   };
 }

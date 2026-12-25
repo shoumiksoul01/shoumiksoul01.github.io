@@ -561,7 +561,6 @@ footer{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:6;margin-top:-
 .xp-logo{width:72px;height:72px;flex-shrink:0;object-fit:cover;border-radius:18px;border:1px solid rgba(12,12,12,.12)}
 @media (max-width:480px){.xp-head{gap:12px}.xp-logo{width:56px;height:56px;border-radius:14px}}
 
-@media (max-width:768px){#minime{display:none!important}}
 
 /* ── SECTION JOINS: overlap must equal the corner radius, and content needs room above the next panel ── */
 :root{--lap:clamp(32px,5vw,60px)}
@@ -2059,7 +2058,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
 addEventListener('load',function(){setTimeout(function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:768px)').matches)return;
   var c=document.createElement('canvas'); if(!c.getContext('webgl2'))return;
-  import('./minime3d/minime3d.js?v=6').catch(function(e){console.warn('3D mini me not loaded',e)});
+  import('./minime3d/minime3d-next.js?v=7').catch(function(e){console.warn('3D mini me not loaded',e)});
 },500)});
 </script>
 </body>
