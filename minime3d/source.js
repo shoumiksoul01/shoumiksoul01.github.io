@@ -63,7 +63,9 @@ async function start(){
     const force=el.dataset.force, has=c=>force?force.split(' ').includes(c):el.classList.contains(c);
     const sec=el.dataset.force?el.dataset.fsec||'':el.dataset.sec;
     const walk=has('walk'), sit=has('sit'), sleep=has('sleep'), typing=has('typing'), chai=has('chai'), thumb=has('thumb'), jump=has('jump');
-    const wave=has('wave')||!walk&&!sleep&&!typing&&(sit||hover||now<waveUntil);
+    const free=!walk&&!sit&&!sleep&&!typing&&!thumb;
+    const clap=free&&has('clap'), point=free&&!clap&&has('point')&&document.querySelector('.rs-panel.open');
+    const wave=!clap&&!point&&(has('wave')||!walk&&!sleep&&!typing&&(sit||hover||now<waveUntil));
     const breathe=Math.sin(t*2);
     // targets: [x,y,z] per bone. s=+1 is the arm on screen right.
     const P={root:[0,0,0],spine:[.012*breathe,0,0],head:[0,0,.025*Math.sin(t*.9)],
@@ -98,8 +100,21 @@ async function start(){
       P.head=[.2,0,0];
     }
     if(chai&&!typing){ const sip=Math.max(0,Math.sin(t*1.3))**3; P.armR=[-.55-.35*sip,0,-.6+.1*sip]; P.foreR=[-.9-.55*sip,0,-.35-.35*sip]; P.head=[.1*(1-sip)-.12*sip,0,0]; }
+    if(clap){ // hands meet about three times a second
+      const o=Math.abs(Math.sin(t*9.5)), mix=(a,b)=>a.map((v,i)=>v+(b[i]-v)*o);
+      const a=mix([-.59,-.39,-.69],[-.29,-.08,-.35]), f=mix([-.72,.93,-1.39],[-.9,.77,-1.58]);
+      P.armR=a; P.foreR=f; P.armL=[a[0],-a[1],-a[2]]; P.foreL=[f[0],-f[1],-f[2]];
+      yaw=0; y=.008*o;
+    }
+    if(point){ // straight arm toward the open panel, on whichever side it is
+      const r=point.getBoundingClientRect(), me=el.getBoundingClientRect();
+      const dx=r.left+r.width/2-(me.left+W/2), dy=me.top+H*.5-(r.top+r.height/2);
+      const up=Math.min(.9,Math.max(0,Math.atan2(dy,Math.abs(dx))));
+      if(dx>=0){ P.armR=[-.2,0,up+DOWN]; P.foreR=[0,0,0]; } else { P.armL=[-.2,0,-up-DOWN]; P.foreL=[0,0,0]; }
+      yaw=0;
+    }
     if(thumb){ P.armR=[-.35,0,0]; P.foreR=[-.3,0,1.25]; yaw=0; }
-    const prop=!walk&&!typing&&!chai&&!wave&&!thumb&&!sit&&!sleep;
+    const prop=!walk&&!typing&&!chai&&!wave&&!thumb&&!sit&&!sleep&&!clap&&!point;
     if(prop&&(sec==='research'||sec==='certifications'||sec==='contact')){ P.armR=[-.5,0,-.35]; P.foreR=[-.55,0,.25]; }
     if(sleep){ // sits down, hands in lap, head nods with slow breathing
       const slow=Math.sin(t*1.2);
@@ -111,7 +126,7 @@ async function start(){
     else if(!typing&&!chai){
       // head follows the cursor, the Hire Me button, or the open chat
       let tx=px,ty=py;
-      const tgt=thumb?document.querySelector('.nav-cta'):document.querySelector('#chat-panel.open');
+      const tgt=thumb?document.querySelector('.nav-cta'):document.querySelector('#chat-panel.open')||point;
       if(tgt){const r=tgt.getBoundingClientRect(); tx=r.left+r.width/2; ty=r.top+r.height/2;}
       if(tx!==null&&!walk){
         const r=el.getBoundingClientRect(), dx=tx-(r.left+W/2), dy=ty-(r.top+H*.32);
@@ -119,7 +134,7 @@ async function start(){
       }
     }
     if(jump)y+=.1*Math.abs(Math.sin(t*9));
-    const k=1-Math.exp(-dt*(walk?20:11));
+    const k=1-Math.exp(-dt*(clap?30:walk?20:11));
     for(const n in P){
       const c=cur[n]||(cur[n]=P[n].slice()); for(let i=0;i<3;i++)c[i]+=(P[n][i]-c[i])*k;
       if(n==='root')continue;

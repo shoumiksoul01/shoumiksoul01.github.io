@@ -955,16 +955,18 @@ footer{background:#0C0C0C;color:#D7E2EA;position:relative;z-index:6;margin-top:-
 <script>
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var sec=document.getElementById('certifications'),rows=sec.querySelectorAll('.ct-row'),cards=sec.querySelectorAll('.ct-card'),best=[];
+  var sec=document.getElementById('certifications'),rows=sec.querySelectorAll('.ct-row'),cards=sec.querySelectorAll('.ct-card'),best=[],landed=false;
   function update(){
-    var vh=innerHeight,phone=innerWidth<=768,els=phone?cards:rows;
+    var vh=innerHeight,phone=innerWidth<=768,els=phone?cards:rows,all=true;
     els.forEach(function(el,i){
       var top=(phone?el.parentNode:sec).getBoundingClientRect().top+(phone?el.offsetTop-el.parentNode.offsetTop:0);
       var p=Math.min(1,Math.max(0,(vh-top)/(vh*(phone?.35:.85))));
       var k=(phone?'c':'r')+i;
       best[k]=Math.max(best[k]||0,p);
+      if(best[k]<1)all=false;
       el.style.transform=best[k]<1?'translateX('+(i%2?1:-1)*(1-best[k])*100+'vw)':'none';
     });
+    if(all&&!landed){landed=true;dispatchEvent(new Event('certs-landed'));}
   }
   addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
 })();
@@ -1276,6 +1278,25 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   let x = 14, tx = 14, running = false, sayTimer = 0, idleTimer = 0, sleepTimer = 0, lookTimer = 0;
   let sec = "home", thumb = false, hov = false, mouse = null, lookLocked = false, saidBye = false, secQueued = false, lookQueued = false;
 
+  // --- section actions: point at the open research panel, clap once the certificates are in
+  let actTimer = 0, clapDue = false, tipUp = false;
+  function act(name, ms) {
+    if (el.classList.contains("sit")) return;
+    wake(true);
+    el.classList.remove("point", "clap"); el.classList.add(name);
+    clearTimeout(actTimer);
+    actTimer = setTimeout(() => el.classList.remove(name), ms);
+  }
+  function arrive() {
+    if (calm) return;
+    if (clapDue && sec === "certifications") { clapDue = false; act("clap", 2200); }
+    else if (sec === "research") act("point", 2600);
+  }
+  addEventListener("certs-landed", () => { clapDue = true; });
+  if (window.MutationObserver) document.querySelectorAll(".rs-panel").forEach(p => new MutationObserver(() => {
+    if (p.classList.contains("open") && sec === "research" && !running) act("point", 2600);
+  }).observe(p, { attributes: true, attributeFilter: ["class"] }));
+
   const docH = () => document.documentElement.scrollHeight;
   const atBottom = () => docH() > innerHeight + 200 && scrollY + innerHeight >= docH() - 40;
 
@@ -1316,7 +1337,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
     requestAnimationFrame(() => {
       secQueued = false;
       const s = currentSection();
-      if (s !== sec) { sec = s; refresh(); }
+      if (s !== sec) { sec = s; el.classList.remove("point", "clap"); refresh(); }
     });
   }
 
@@ -1352,6 +1373,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
 
   // --- idle life: sit and wave at the bottom, type on the laptop, sip tea, then nap
   function speak(text, ms) {
+    tipUp = false;
     say.textContent = text;
     say.classList.add("show");
     clearTimeout(sayTimer);
@@ -1385,6 +1407,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
     if (Math.abs(d) < 0.4) {
       x = tx; apply(); setWalk(false); running = false;
       rest();
+      arrive();
       if (atBottom()) setTimeout(() => { if (!running && atBottom()) sitDown(); }, 500);
       return;
     }
@@ -1413,9 +1436,17 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   // --- reactions
   hit.addEventListener("click", () => {
     wake(true);
+    // a second click while his tip is still up opens the chat
+    const bubble = document.getElementById("chat-bubble");
+    if (tipUp && say.classList.contains("show") && bubble) {
+      tipUp = false; say.classList.remove("show");
+      if (bubble.getAttribute("aria-expanded") !== "true") bubble.click();
+      return;
+    }
     if (!calm) { el.classList.remove("jump"); void el.offsetWidth; el.classList.add("jump"); setTimeout(() => el.classList.remove("jump"), 600); }
     sec = currentSection(); refresh();
-    speak(TIPS[sec]);
+    speak(TIPS[sec], 4500);
+    tipUp = true;
   });
   const hoverOn = () => { hov = true; refresh(); };
   const hoverOff = () => { hov = false; refresh(); };
@@ -2057,7 +2088,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
 addEventListener('load',function(){setTimeout(function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:768px)').matches)return;
   var c=document.createElement('canvas'); if(!c.getContext('webgl2'))return;
-  import('./minime3d/minime3d.js?v=8').catch(function(e){console.warn('3D mini me not loaded',e)});
+  import('./minime3d/minime3d.js?v=9').catch(function(e){console.warn('3D mini me not loaded',e)});
 },500)});
 </script>
 </body>
