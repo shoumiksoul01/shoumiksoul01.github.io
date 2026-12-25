@@ -208,7 +208,7 @@ function makeProps({bones}){
   const hold=(...kids)=>{const g=new T.Group();g.position.set(.12,-.11,.05);g.add(...kids);g.visible=false;bones.foreR.add(g);return g};
   const cap=new T.Group(); cap.add(box(.3,.018,.3,0x16161a),box(.012,.09,.012,0xf2b63c,.13,-.04,.13));
   const base=cyl(.11,.13,.06,0x16161a); base.position.y=-.038; cap.add(base);
-  cap.position.set(0,.44,0); cap.rotation.z=-.08; cap.visible=false; bones.head.add(cap);
+  cap.position.set(0,.42,0); cap.rotation.z=-.08; cap.visible=false; bones.head.add(cap);
   const laptop=new T.Group(); laptop.add(box(.25,.016,.13,0xb9bcc6),box(.25,.15,.012,0x2b2d36,0,.07,.07),box(.04,.04,.004,0x9db4ff,0,.07,.078));
   laptop.position.set(0,.02,.22); laptop.visible=false; bones.spine.add(laptop);
   const cup=cyl(.042,.034,.075,0xf4efe6), tea=cyl(.036,.036,.004,0xb06a2c); tea.position.y=.038;
