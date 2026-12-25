@@ -78,7 +78,7 @@ async function start(){
   setInterval(avoid,200);
 
   /* ---------- poses ---------- */
-  const B=rig.bones, cur={}, headP=new T.Vector3();
+  const B=rig.bones, cur={}, DOWN=.736, qo=new T.Quaternion(), Z=new T.Vector3(0,0,1);
   let last=performance.now(), blinkFrame=0;
   function frame(now){
     if(dead)return;
@@ -134,7 +134,12 @@ async function start(){
     const k=1-Math.exp(-dt*(walk?20:11));
     for(const n in P){
       const c=cur[n]||(cur[n]=P[n].slice()); for(let i=0;i<3;i++)c[i]+=(P[n][i]-c[i])*k;
-      if(n!=='root')B[n].rotation.set(c[0],c[1],c[2]);
+      if(n==='root')continue;
+      // poses are written for arms resting 42 degrees down; this model rests in a T-pose
+      const off=n.endsWith('R')?-DOWN:DOWN;
+      if(n.startsWith('arm'))B[n].rotation.set(c[0],c[1],c[2]+off);
+      else if(n.startsWith('fore')){qo.setFromAxisAngle(Z,off);B[n].rotation.set(c[0],c[1],c[2]);B[n].quaternion.premultiply(qo.clone().invert()).multiply(qo);}
+      else B[n].rotation.set(c[0],c[1],c[2]);
     }
     yawG.rotation.y+=(yaw-yawG.rotation.y)*(1-Math.exp(-dt*9));
     rig.mesh.position.y+=(y-rig.mesh.position.y)*(1-Math.exp(-dt*14));
@@ -162,7 +167,7 @@ function buildRig(src){
     g.setAttribute(name,new T.BufferAttribute(out,sz));
   }
   g.setIndex(src.geometry.index);
-  const J={root:[0,-.171],spine:[0,-.171],head:[0,.11],armR:[.099,.068],foreR:[.18,-.009],armL:[-.099,.068],foreL:[-.18,-.009],
+  const J={root:[0,-.171],spine:[0,-.171],head:[0,.11],armR:[.105,.082],foreR:[.23,.079],armL:[-.105,.082],foreL:[-.23,.079],
     thighR:[.055,-.175],shinR:[.088,-.306],thighL:[-.055,-.175],shinL:[-.088,-.306]};
   const parent={spine:'root',head:'spine',armR:'spine',foreR:'armR',armL:'spine',foreL:'armL',thighR:'root',shinR:'thighR',thighL:'root',shinL:'thighL'};
   const names=Object.keys(J), bones={};
@@ -170,20 +175,16 @@ function buildRig(src){
   for(const k of names){ const p=parent[k]; const o=p?J[p]:[0,0]; bones[k].position.set(J[k][0]-o[0],J[k][1]-o[1],0); if(p)bones[p].add(bones[k]); }
   const si=new Uint16Array(n*4), sw=new Float32Array(n*4), pos=g.attributes.position;
   const sm=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
-  const len=Math.hypot(.234,.212), ux=.234/len, uy=-.212/len;
   for(let i=0;i<n;i++){
     const x=pos.getX(i), y=pos.getY(i), w={};
     const s=x>0?1:-1, S=s>0?'R':'L';
-    const qx=Math.abs(x)-.099, qy=y-.068, along=qx*ux+qy*uy, perp=qx*(-uy)+qy*ux; // perp>0: outer/upper side
-    const c=Math.min(len,Math.max(0,along)), dist=Math.hypot(qx-c*ux,qy-c*uy);
-    const hand=sm(.2,.27,along);
-    const rad=perp<0? .030+.012*sm(.06,.14,along)+.038*hand : .058+.022*hand;
-    let arm=(Math.abs(x)>.085&&y<.105)? sm(-.025,.06,along)*(1-sm(rad-.008,rad+.014,dist)) : 0;
-    const fore=sm(.092,.135,along);
+    const along=Math.abs(x)-.105, dist=Math.abs(y-.08); // T-pose: the arms lie flat
+    let arm=(Math.abs(x)>.085&&y<.14)? sm(-.025,.05,along)*(1-sm(.048,.066,dist)) : 0;
+    const fore=sm(.10,.15,along);
     if(arm>0){ w['arm'+S]=arm*(1-fore); w['fore'+S]=arm*fore; }
     let rest=1-arm;
-    const hw=sm(.095,.125,y); w.head=rest*hw; rest*=1-hw;
-    const lw=Math.abs(x)<.2? sm(-.178,-.228,y):0;
+    const hw=sm(.11,.14,y); w.head=rest*hw; rest*=1-hw;
+    const lw=Math.abs(x)<.26? sm(-.178,-.228,y):0;
     if(lw>0){
       const rs=sm(-.014,.014,x), sh=sm(-.285,-.33,y);
       w.thighR=rest*lw*rs*(1-sh); w.shinR=rest*lw*rs*sh; w.thighL=rest*lw*(1-rs)*(1-sh); w.shinL=rest*lw*(1-rs)*sh;
@@ -205,7 +206,7 @@ function makeProps({bones}){
   const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.7});
   const box=(w,h,d,c,x=0,y=0,z=0)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);return m};
   const cyl=(a,b,h,c)=>new T.Mesh(new T.CylinderGeometry(a,b,h,20),mat(c));
-  const hold=(...kids)=>{const g=new T.Group();g.position.set(.12,-.11,.05);g.add(...kids);g.visible=false;bones.foreR.add(g);return g};
+  const hold=(...kids)=>{const g=new T.Group();g.position.set(.16,0,.05);g.add(...kids);g.visible=false;bones.foreR.add(g);return g};
   const cap=new T.Group(); cap.add(box(.3,.018,.3,0x16161a),box(.012,.09,.012,0xf2b63c,.13,-.04,.13));
   const base=cyl(.11,.13,.06,0x16161a); base.position.y=-.038; cap.add(base);
   cap.position.set(0,.42,0); cap.rotation.z=-.08; cap.visible=false; bones.head.add(cap);
