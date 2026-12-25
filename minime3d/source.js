@@ -21,7 +21,7 @@ async function start(){
   cam.position.z=3;
   const css=document.createElement('style');
   css.textContent=`
-  #minime.d3{width:var(--mm3w);bottom:0}
+  #minime.d3{width:var(--mm3w);bottom:0;transform:none!important}
   #minime.d3 .mm-flip,#minime.d3 .mm-flip *{display:none}
   #minime.d3 .mm-hit{position:relative;display:block;width:var(--mm3w);height:var(--mm3h);pointer-events:none;background:none;border:0;padding:0}
   #minime.d3 canvas{display:block;width:100%;height:100%;pointer-events:none}
@@ -50,15 +50,15 @@ async function start(){
 
   /* ---------- roam the floor on his own ---------- */
   const room=()=>Math.max(8,innerWidth-W-90); // leaves the chat button alone
-  let pos=null,goal=0,dir=0,pauseUntil=performance.now()+1500,lastUser=performance.now(),napping=false;
+  let talkUntil=0,pos=null,goal=0,dir=0,pauseUntil=performance.now()+1500,lastUser=performance.now(),napping=false;
   for(const e of ['scroll','pointermove','pointerdown','keydown'])addEventListener(e,()=>{lastUser=performance.now()},{passive:true});
+  hit.addEventListener('click',()=>{talkUntil=performance.now()+4000});
   function roam(now,dt){
-    const m=getComputedStyle(el).transform, base=m==='none'?0:new DOMMatrix(m).m41;
-    if(pos===null)pos=goal=base;
+    if(pos===null)pos=goal=Math.min(14,room());
     const c=el.classList;
     napping=c.contains('sleep')&&now-lastUser>45000; // only naps once you have been away a while
     c.toggle('napping',napping);
-    const stay=hover||napping||c.contains('sit')||c.contains('thumb')||el.querySelector('.mm-say.show')||document.activeElement===hit;
+    const stay=hover||napping||c.contains('sit')||c.contains('thumb')||now<talkUntil||document.activeElement===hit;
     pos=Math.min(pos,room());
     if(stay){dir=0;pauseUntil=Math.max(pauseUntil,now+1200)}
     else if(dir){
@@ -68,7 +68,7 @@ async function start(){
       do goal=8+Math.random()*(room()-8); while(room()>300&&Math.abs(goal-pos)<150);
       dir=Math.sign(goal-pos);
     }
-    el.style.translate=(pos-base)+'px 0';
+    el.style.translate=pos+'px 0';
     c.toggle('right',pos>innerWidth/2);
   }
 
