@@ -6,9 +6,10 @@ if(el&&hit) start().catch(e=>console.warn('3D mini me unavailable, keeping 2D:',
 
 async function start(){
   const gl=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-  const gltf=await new GLTFLoader().loadAsync(new URL('minime.glb?v=5',import.meta.url).href);
+  const gltf=await new GLTFLoader().loadAsync(new URL('minime.glb?v=6',import.meta.url).href);
   let src; gltf.scene.traverse(o=>{if(o.isMesh)src=o});
   const rig=buildRig(src);
+  const lids=makeLids(src,rig);
   const scene=new T.Scene();
   scene.add(new T.HemisphereLight(0xffffff,0x777788,2.4));
   const key=new T.DirectionalLight(0xffffff,1.2); key.position.set(1,2,3); scene.add(key);
@@ -50,7 +51,7 @@ async function start(){
 
   /* ---------- poses ---------- */
   const B=rig.bones, cur={}, DOWN=.736, qo=new T.Quaternion(), Z=new T.Vector3(0,0,1);
-  let last=performance.now(), blinkFrame=0;
+  let last=performance.now(), blinkFrame=0, nextBlink=last+2000, shut=0;
   function frame(now){
     if(dead)return;
     requestAnimationFrame(frame);
@@ -90,7 +91,13 @@ async function start(){
     if(thumb){ P.armR=[-.3,0,.25]; P.foreR=[-.25,0,1.6]; yaw=0; }
     const prop=!walk&&!typing&&!chai&&!wave&&!thumb&&!sit&&!sleep;
     if(prop&&(sec==='research'||sec==='certifications'||sec==='contact')){ P.armR=[-.5,0,-.35]; P.foreR=[-.55,0,.25]; }
-    if(sleep){ P.head=[.34,0,.14]; P.spine=[.09+.02*Math.sin(t*1.2),0,0]; P.armR=[0,0,-.68]; P.armL=[0,0,.68]; }
+    if(sleep){ // sits down, hands in lap, head nods with slow breathing
+      const slow=Math.sin(t*1.2);
+      yaw=-.4; y=-.13;
+      P.thighR=[-1.45,0,.1]; P.thighL=[-1.45,0,-.1]; P.shinR=[1.45,0,0]; P.shinL=[1.45,0,0];
+      P.spine=[.12+.025*slow,0,.04]; P.head=[.38+.05*slow,0,.2];
+      P.armR=[-.35,0,-.62]; P.armL=[-.35,0,.62]; P.foreR=[-.65,0,-.2]; P.foreL=[-.65,0,.2];
+    }
     else if(!typing&&!chai){
       // head follows the cursor, the Hire Me button, or the open chat
       let tx=px,ty=py;
@@ -112,6 +119,11 @@ async function start(){
       else if(n.startsWith('fore')){qo.setFromAxisAngle(Z,off);B[n].rotation.set(c[0],c[1],c[2]);B[n].quaternion.premultiply(qo.clone().invert()).multiply(qo);}
       else B[n].rotation.set(c[0],c[1],c[2]);
     }
+    // blink every few seconds; eyes stay closed for a nap
+    if(now>nextBlink+170)nextBlink=now+2200+Math.random()*3500;
+    const blink=now>nextBlink?Math.sin((now-nextBlink)/170*Math.PI):0;
+    shut+=((sleep?1:0)-shut)*(1-Math.exp(-dt*5));
+    lids(force&&has('blink')?1:Math.max(shut,blink));
     yawG.rotation.y+=(yaw-yawG.rotation.y)*(1-Math.exp(-dt*9));
     rig.mesh.position.y+=(y-rig.mesh.position.y)*(1-Math.exp(-dt*14));
     props.cap.visible=sec==='about'&&!sleep;
@@ -170,6 +182,50 @@ function buildRig(src){
   mesh.add(bones.root); mesh.updateMatrixWorld(true);
   mesh.bind(new T.Skeleton(names.map(k=>bones[k])));
   return {mesh,bones,J};
+}
+
+/* ---------- eyelids: the eyes are painted on, so skin patches slide down over them ---------- */
+function makeLids(src,{bones,J}){
+  const face=new T.Mesh(src.geometry,src.material), ray=new T.Raycaster(), dir=new T.Vector3(0,0,-1);
+  const cast=(x,y)=>{ray.set(new T.Vector3(x,y,1),dir);return ray.intersectObject(face)[0]};
+  const C=14,R=8, hw=.0245, up=.0135, down=.0135;
+  const skin=src.material.clone(); skin.side=T.DoubleSide;
+  const dark=new T.MeshBasicMaterial({color:0x2a1712,side:T.DoubleSide});
+  const eyes=[[-.0634,.2668],[.037,.2694]].map(([cx,cy])=>{
+    const depth=cast(cx,cy).point.z, grid=[];
+    for(let i=0;i<=C;i++){
+      const u=i/C*2-1, x=cx+u*hw, arch=Math.sqrt(Math.max(0,1-u*u*.92)), col=[];
+      for(let j=0;j<=R;j++){
+        const y=cy+up*arch-(up+down)*arch*j/R, h=cast(x,y), s=cast(x,y-.029); // skin colour comes from just under the eye
+        const z=h&&h.point.z<depth+.006? h.point.z : depth-.002;             // ignore hits on the glasses frame
+        col.push({x:x-J.head[0],y:y-J.head[1],z:z+.0022,u:s.uv.x,v:s.uv.y});
+      }
+      grid.push(col);
+    }
+    const strip=(rows,mat)=>{
+      const g=new T.BufferGeometry(), idx=[], n=(C+1)*(rows+1);
+      g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*3),3));
+      g.setAttribute('uv',new T.BufferAttribute(new Float32Array(n*2),2));
+      const nm=new Float32Array(n*3); for(let i=0;i<n;i++)nm.set([0,.1,1],i*3);
+      g.setAttribute('normal',new T.BufferAttribute(nm,3));
+      for(let i=0;i<C;i++)for(let j=0;j<rows;j++){const a=i*(rows+1)+j,b=a+rows+1;idx.push(a,a+1,b,b,a+1,b+1)}
+      g.setIndex(idx);
+      const m=new T.Mesh(g,mat); m.frustumCulled=false; bones.head.add(m); return m;
+    };
+    return {grid,lid:strip(R,skin),lash:strip(1,dark)};
+  });
+  return shut=>{
+    for(const {grid,lid,lash} of eyes){
+      lid.visible=lash.visible=shut>.03; if(!lid.visible)continue;
+      const at=(col,t)=>{const f=t*R,a=Math.min(R-1,f|0),k=f-a,p=col[a],q=col[a+1],o={};for(const n in p)o[n]=p[n]+(q[n]-p[n])*k;return o};
+      grid.forEach((col,i)=>{
+        for(let j=0;j<=R;j++){const o=at(col,shut*j/R),n=i*(R+1)+j;lid.geometry.attributes.position.setXYZ(n,o.x,o.y,o.z);lid.geometry.attributes.uv.setXY(n,o.u,o.v)}
+        const e=at(col,shut); lash.geometry.attributes.position.setXYZ(i*2,e.x,e.y+.0012,e.z+.0006); lash.geometry.attributes.position.setXYZ(i*2+1,e.x,e.y-.0016,e.z+.0006);
+      });
+      for(const m of [lid,lash])m.geometry.attributes.position.needsUpdate=true;
+      lid.geometry.attributes.uv.needsUpdate=true;
+    }
+  };
 }
 
 /* ---------- little props ---------- */
