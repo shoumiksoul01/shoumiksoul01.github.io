@@ -6,7 +6,7 @@ if(el&&hit) start().catch(e=>console.warn('3D mini me unavailable, keeping 2D:',
 
 async function start(){
   const gl=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-  const gltf=await new GLTFLoader().loadAsync(new URL('minime.glb',import.meta.url).href);
+  const gltf=await new GLTFLoader().loadAsync(new URL('minime.glb?v=4',import.meta.url).href);
   let src; gltf.scene.traverse(o=>{if(o.isMesh)src=o});
   const rig=buildRig(src);
   const scene=new T.Scene();
