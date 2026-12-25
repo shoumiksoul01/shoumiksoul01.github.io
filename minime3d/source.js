@@ -6,7 +6,7 @@ if(el&&hit) start().catch(e=>console.warn('3D mini me unavailable, keeping 2D:',
 
 async function start(){
   const gl=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});
-  const gltf=await new GLTFLoader().loadAsync(new URL('minime.glb?v=4',import.meta.url).href);
+  const gltf=await new GLTFLoader().loadAsync(new URL('minime.glb?v=5',import.meta.url).href);
   let src; gltf.scene.traverse(o=>{if(o.isMesh)src=o});
   const rig=buildRig(src);
   const scene=new T.Scene();
@@ -21,13 +21,13 @@ async function start(){
   cam.position.z=3;
   const css=document.createElement('style');
   css.textContent=`
-  #minime.d3{width:var(--mm3w);bottom:0;transform:none!important}
+  #minime.d3{width:var(--mm3w);bottom:0}
   #minime.d3 .mm-flip,#minime.d3 .mm-flip *{display:none}
   #minime.d3 .mm-hit{position:relative;display:block;width:var(--mm3w);height:var(--mm3h);pointer-events:none;background:none;border:0;padding:0}
   #minime.d3 canvas{display:block;width:100%;height:100%;pointer-events:none}
   #minime.d3 .mm3-zone{position:absolute;left:24%;right:24%;top:10%;bottom:4%;pointer-events:auto;cursor:pointer}
   #minime.d3 .mm3-z{position:absolute;right:14%;top:8%;font:900 14px Kanit,sans-serif;color:#9db4ff;text-shadow:0 1px 3px #000;display:none;animation:mm3z 2s ease-in-out infinite}
-  #minime.d3.napping .mm3-z{display:block}
+  #minime.d3.sleep .mm3-z{display:block}
   @keyframes mm3z{0%{opacity:0;transform:translate(0,6px)}50%{opacity:1}100%{opacity:0;transform:translate(8px,-12px)}}`;
   document.head.appendChild(css);
   const zone=document.createElement('span'); zone.className='mm3-zone';
@@ -41,36 +41,12 @@ async function start(){
   }
   size(); addEventListener('resize',size);
   hit.append(gl.domElement,zone,zz); el.classList.add('d3');
-  gl.domElement.addEventListener('webglcontextlost',()=>{el.classList.remove('d3','napping');el.style.translate='';gl.domElement.remove();zone.remove();zz.remove();dead=true});
+  gl.domElement.addEventListener('webglcontextlost',()=>{el.classList.remove('d3');el.style.translate='';gl.domElement.remove();zone.remove();zz.remove();dead=true});
 
   let px=null,py=null,hover=false,dead=false,waveUntil=performance.now()+2600;
   addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
   zone.addEventListener('pointerenter',()=>{hover=true}); zone.addEventListener('pointerleave',()=>{hover=false});
   hit.addEventListener('focus',()=>{waveUntil=performance.now()+1600});
-
-  /* ---------- roam the floor on his own ---------- */
-  const room=()=>Math.max(8,innerWidth-W-90); // leaves the chat button alone
-  let talkUntil=0,pos=null,goal=0,dir=0,pauseUntil=performance.now()+1500,lastUser=performance.now(),napping=false;
-  for(const e of ['scroll','pointermove','pointerdown','keydown'])addEventListener(e,()=>{lastUser=performance.now()},{passive:true});
-  hit.addEventListener('click',()=>{talkUntil=performance.now()+4000});
-  function roam(now,dt){
-    if(pos===null)pos=goal=Math.min(14,room());
-    const c=el.classList;
-    napping=c.contains('sleep')&&now-lastUser>45000; // only naps once you have been away a while
-    c.toggle('napping',napping);
-    const stay=hover||napping||c.contains('sit')||c.contains('thumb')||now<talkUntil||document.activeElement===hit;
-    pos=Math.min(pos,room());
-    if(stay){dir=0;pauseUntil=Math.max(pauseUntil,now+1200)}
-    else if(dir){
-      pos+=dir*90*dt;
-      if((goal-pos)*dir<=0){pos=goal;dir=0;pauseUntil=now+2000+Math.random()*4000}
-    }else if(now>pauseUntil){
-      do goal=8+Math.random()*(room()-8); while(room()>300&&Math.abs(goal-pos)<150);
-      dir=Math.sign(goal-pos);
-    }
-    el.style.translate=pos+'px 0';
-    c.toggle('right',pos>innerWidth/2);
-  }
 
   /* ---------- poses ---------- */
   const B=rig.bones, cur={}, DOWN=.736, qo=new T.Quaternion(), Z=new T.Vector3(0,0,1);
@@ -82,8 +58,7 @@ async function start(){
     const dt=Math.min(.1,(now-last)/1000); last=now; const t=now/1000;
     const force=el.dataset.force, has=c=>force?force.split(' ').includes(c):el.classList.contains(c);
     const sec=el.dataset.force?el.dataset.fsec||'':el.dataset.sec;
-    if(!force)roam(now,dt);
-    const walk=force?has('walk'):dir!==0, sit=has('sit'), sleep=force?has('sleep'):napping, typing=has('typing'), chai=has('chai'), thumb=has('thumb'), jump=has('jump');
+    const walk=has('walk'), sit=has('sit'), sleep=has('sleep'), typing=has('typing'), chai=has('chai'), thumb=has('thumb'), jump=has('jump');
     const wave=has('wave')||!walk&&!sleep&&!typing&&(sit||hover||now<waveUntil);
     const breathe=Math.sin(t*2);
     // targets: [x,y,z] per bone. s=+1 is the arm on screen right.
@@ -93,7 +68,7 @@ async function start(){
     let y=.004*breathe, yaw=0;
     if(walk){
       const w=t*9.5, s=Math.sin(w);
-      yaw=(force?has('left'):dir<0)?-.95:.95;
+      yaw=has('left')?-.95:.95;
       P.thighR=[-.62*s,0,0]; P.thighL=[.62*s,0,0];
       P.shinR=[.7*Math.max(0,Math.cos(w)),0,0]; P.shinL=[.7*Math.max(0,-Math.cos(w)),0,0];
       P.armR=[.5*s,0,-.62]; P.armL=[-.5*s,0,.62]; P.spine=[.05,.08*s,0];
