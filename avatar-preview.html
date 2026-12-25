@@ -1435,6 +1435,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
   }
 
   // --- reactions
+  el.addEventListener("mm-wake", () => wake());
   hit.addEventListener("click", () => {
     wake(true);
     // a second click while his tip is still up opens the chat
@@ -2089,7 +2090,7 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
 addEventListener('load',function(){setTimeout(function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:768px)').matches)return;
   var c=document.createElement('canvas'); if(!c.getContext('webgl2'))return;
-  import('./minime3d/minime3d-next.js?v=9').catch(function(e){console.warn('3D mini me not loaded',e)});
+  import('./minime3d/minime3d-next.js?v=10').catch(function(e){console.warn('3D mini me not loaded',e)});
 },500)});
 </script>
 </body>

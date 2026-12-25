@@ -27,7 +27,8 @@ async function start(){
   #minime.d3 .mm-hit{position:relative;display:block;width:var(--mm3w);height:var(--mm3h);pointer-events:none;background:none;border:0;padding:0}
   #minime.d3 canvas{position:relative;display:block;width:100%;height:100%;pointer-events:none}
   #minime.d3 .mm3-shadow{position:absolute;left:27%;width:46%;bottom:-.3%;height:5.6%;background:radial-gradient(closest-side,rgba(14,4,26,.42),rgba(14,4,26,.24) 55%,transparent);pointer-events:none}
-  #minime.d3 .mm3-zone{position:absolute;left:24%;right:24%;top:10%;bottom:4%;pointer-events:auto;cursor:pointer}
+  #minime.d3 .mm3-zone{position:absolute;left:24%;right:24%;top:10%;bottom:4%;pointer-events:auto;cursor:grab}
+  #minime.d3 .mm3-zone:active{cursor:grabbing}
   #minime.d3 .mm3-z{position:absolute;right:14%;top:8%;font:900 14px Kanit,sans-serif;color:#9db4ff;text-shadow:0 1px 3px #000;display:none;animation:mm3z 2s ease-in-out infinite}
   #minime.d3.sleep .mm3-z{display:block}
   @keyframes mm3z{0%{opacity:0;transform:translate(0,6px)}50%{opacity:1}100%{opacity:0;transform:translate(8px,-12px)}}`;
@@ -52,6 +53,8 @@ async function start(){
   zone.addEventListener('pointerenter',()=>{hover=true}); zone.addEventListener('pointerleave',()=>{hover=false});
   hit.addEventListener('focus',()=>{waveUntil=performance.now()+1600});
 
+  const grab=makeGrab(el,zone);
+
   /* ---------- poses ---------- */
   const B=rig.bones, cur={}, DOWN=.736, qo=new T.Quaternion(), Z=new T.Vector3(0,0,1);
   let last=performance.now(), blinkFrame=0, nextBlink=last+2000, shut=0;
@@ -60,12 +63,13 @@ async function start(){
     requestAnimationFrame(frame);
     if(document.hidden||(blinkFrame^=1))return;
     const dt=Math.min(.1,(now-last)/1000); last=now; const t=now/1000;
-    const force=el.dataset.force, has=c=>force?force.split(' ').includes(c):el.classList.contains(c);
+    const g=grab(now,dt); // being picked up beats every other pose
+    const force=el.dataset.force, has=c=>!g.phase&&(force?force.split(' ').includes(c):el.classList.contains(c));
     const sec=el.dataset.force?el.dataset.fsec||'':el.dataset.sec;
     const walk=has('walk'), sit=has('sit'), sleep=has('sleep'), typing=has('typing'), chai=has('chai'), thumb=has('thumb'), jump=has('jump');
     const free=!walk&&!sit&&!sleep&&!typing&&!thumb;
     const clap=free&&has('clap'), point=free&&!clap&&has('point')&&document.querySelector('.rs-panel.open');
-    const wave=!clap&&!point&&(has('wave')||!walk&&!sleep&&!typing&&(sit||hover||now<waveUntil));
+    const wave=!g.phase&&!clap&&!point&&(has('wave')||!walk&&!sleep&&!typing&&(sit||hover||now<waveUntil));
     const breathe=Math.sin(t*2);
     // targets: [x,y,z] per bone. s=+1 is the arm on screen right.
     const P={root:[0,0,0],spine:[.012*breathe,0,0],head:[0,0,.025*Math.sin(t*.9)],
@@ -114,7 +118,7 @@ async function start(){
       yaw=0;
     }
     if(thumb){ P.armR=[-.35,0,0]; P.foreR=[-.3,0,1.25]; yaw=0; }
-    const prop=!walk&&!typing&&!chai&&!wave&&!thumb&&!sit&&!sleep&&!clap&&!point;
+    const prop=!g.phase&&!walk&&!typing&&!chai&&!wave&&!thumb&&!sit&&!sleep&&!clap&&!point;
     if(prop&&(sec==='research'||sec==='certifications'||sec==='contact')){ P.armR=[-.5,0,-.35]; P.foreR=[-.55,0,.25]; }
     if(sleep){ // sits down, hands in lap, head nods with slow breathing
       const slow=Math.sin(t*1.2);
@@ -123,7 +127,7 @@ async function start(){
       P.spine=[.12+.025*slow,0,.04]; P.head=[.38+.05*slow,0,.2];
       P.armR=[-.35,0,-.62]; P.armL=[-.35,0,.62]; P.foreR=[-.65,0,-.2]; P.foreL=[-.65,0,.2];
     }
-    else if(!typing&&!chai){
+    else if(!typing&&!chai&&!g.phase){
       // head follows the cursor, the Hire Me button, or the open chat
       let tx=px,ty=py;
       const tgt=thumb?document.querySelector('.nav-cta'):document.querySelector('#chat-panel.open')||point;
@@ -134,7 +138,23 @@ async function start(){
       }
     }
     if(jump)y+=.1*Math.abs(Math.sin(t*9));
-    const k=1-Math.exp(-dt*(clap?30:walk?20:11));
+    if(g.phase){
+      const s=Math.sin(t*13), both=(a,f)=>{P.armR=a;P.foreR=f;P.armL=[a[0],-a[1],-a[2]];P.foreL=[f[0],-f[1],-f[2]]};
+      y=0; yaw=0; P.spine=[0,0,0]; P.head=[-.08,0,.06*s];
+      if(g.phase==='held'){ // arms flapping, legs pedalling
+        P.armR=[0,0,DOWN+.45+.35*s]; P.armL=[0,0,-DOWN-.45+.35*s]; P.foreR=[0,0,.3*s]; P.foreL=[0,0,.3*s];
+        P.thighR=[-.55*s,0,.12]; P.thighL=[.55*s,0,-.12]; P.shinR=[.6+.4*s,0,0]; P.shinL=[.6-.4*s,0,0];
+      } else if(g.phase==='fall'){
+        both([0,0,DOWN+1],[0,0,.2]); P.thighR=[-.4,0,.15]; P.thighL=[-.4,0,-.15]; P.shinR=P.shinL=[.7,0,0];
+      } else if(g.phase==='land'){
+        both([0,0,DOWN-.25],[-.2,0,.1]); P.thighR=[-.7,0,.1]; P.thighL=[-.7,0,-.1]; P.shinR=P.shinL=[1.15,0,0]; P.spine=[.25,0,0]; y=-.07;
+      } else { // dust off: one hand brushes the jacket, then the other
+        const a=[-.59,-.39,-.69], f=[-.72+.45*Math.sin(t*24),.93,-1.39];
+        if(g.time<.55){P.armR=a;P.foreR=f} else {P.armL=[a[0],-a[1],-a[2]];P.foreL=[f[0],-f[1],-f[2]]}
+        P.head=[.25,g.time<.55?.15:-.15,0];
+      }
+    }
+    const k=1-Math.exp(-dt*(g.phase?24:clap?30:walk?20:11));
     for(const n in P){
       const c=cur[n]||(cur[n]=P[n].slice()); for(let i=0;i<3;i++)c[i]+=(P[n][i]-c[i])*k;
       if(n==='root')continue;
@@ -152,12 +172,14 @@ async function start(){
     yawG.rotation.y+=(yaw-yawG.rotation.y)*(1-Math.exp(-dt*9));
     rig.mesh.position.y+=(y-rig.mesh.position.y)*(1-Math.exp(-dt*14));
     props.cap.visible=sec==='about'&&!sleep;
-    props.laptop.visible=typing||sec==='projects'&&!walk&&!sit&&!sleep&&!wave;
+    props.laptop.visible=typing||sec==='projects'&&!g.phase&&!walk&&!sit&&!sleep&&!wave;
     props.cup.visible=chai&&!typing&&!walk&&!sit;
     props.tube.visible=prop&&sec==='research';
     props.cert.visible=prop&&sec==='certifications';
     props.env.visible=prop&&sec==='contact';
     hand.show(thumb);
+    // swing while held, squash on impact, feet stay planted
+    yawG.rotation.z=g.swing; yawG.scale.set(1+.16*g.squash,1-.22*g.squash,1+.16*g.squash); yawG.position.y=-.11*g.squash;
     // held things stay upright whatever the arm does
     scene.updateMatrixWorld(true);
     B.foreR.getWorldQuaternion(props.q).invert(); yawG.getWorldQuaternion(props.q2);
@@ -166,11 +188,57 @@ async function start(){
     // ground shadow: stays under him, shrinks and fades as he leaves the floor, spreads when he sits
     const up=Math.max(0,rig.mesh.position.y), low=Math.min(1,Math.max(0,-rig.mesh.position.y/.13));
     const mid=(worldX(B.root)*2+worldX(B.footR)+worldX(B.footL))/4;
-    shadow.style.transform=`translateX(${(mid*H/(TOP-BOT)).toFixed(1)}px) scale(${((1+.4*low)*(1-3.5*up)).toFixed(3)})`;
-    shadow.style.opacity=(1-5*up).toFixed(3);
+    const high=Math.min(1,g.height/300); // the shadow stays on the floor while he is in the air
+    shadow.style.transform=`translate(${(mid*H/(TOP-BOT)).toFixed(1)}px,${g.height.toFixed(1)}px) scale(${((1+.4*low)*(1-3.5*up)*(1-.5*high)).toFixed(3)})`;
+    shadow.style.opacity=((1-5*up)*(1-.7*high)).toFixed(3);
     gl.render(scene,cam);
   }
   requestAnimationFrame(frame);
+}
+
+/* ---------- pick him up with the mouse: he dangles, falls, lands back on his own spot, dusts off ---------- */
+function makeGrab(el,zone){
+  let phase='', x=0, y=0, start=null, moved=false, since=0, swing=0, lastX=0, fx=0, fy=0, vy=0, fall=0;
+  const set=p=>{phase=p;since=0};
+  zone.addEventListener('pointerdown',e=>{
+    moved=false;
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    e.preventDefault(); zone.setPointerCapture(e.pointerId);
+    start={sx:e.clientX,sy:e.clientY,px:e.clientX,py:e.clientY,ox:x,oy:y};
+  });
+  zone.addEventListener('pointermove',e=>{
+    if(!start)return;
+    start.px=e.clientX; start.py=e.clientY;
+    if(!moved&&Math.hypot(e.clientX-start.sx,e.clientY-start.sy)>6){moved=true;set('held');lastX=x;el.dispatchEvent(new Event('mm-wake'))}
+  });
+  const drop=()=>{
+    if(!start)return; start=null;
+    if(phase!=='held')return;
+    set('fall'); fx=x; fy=y; vy=0; fall=Math.max(.2,Math.sqrt(2*-y/2600));
+  };
+  zone.addEventListener('pointerup',drop); zone.addEventListener('lostpointercapture',drop);
+  zone.addEventListener('click',e=>{if(moved){e.stopPropagation();moved=false}}); // a drag is not a click
+
+  return (now,dt)=>{
+    since+=dt;
+    let squash=0, lean=0;
+    if(phase==='held'){
+      const r=el.getBoundingClientRect(), left=r.left-x, top=r.top-y;
+      x=Math.min(innerWidth-r.width-left,Math.max(-left,start.ox+start.px-start.sx));
+      y=Math.min(0,Math.max(-top,start.oy+start.py-start.sy));
+      lean=Math.max(-.6,Math.min(.6,(x-lastX)/Math.max(dt,.016)*.0009))+.07*Math.sin(now/160); lastX=x;
+    } else if(phase==='fall'){
+      vy+=2600*dt; y=Math.min(0,y+vy*dt);
+      x=fx*Math.max(0,1-since/fall);
+      if(y>=0&&since>=fall){x=y=0;set('land')}
+    } else if(phase==='land'){
+      squash=Math.sin(Math.min(1,since/.32)*Math.PI);
+      if(since>.36)set('dust');
+    } else if(phase==='dust'&&since>1.1){set('');el.dispatchEvent(new Event('mm-wake'))}
+    swing+=(lean-swing)*(1-Math.exp(-dt*8));
+    el.style.translate=x||y?`${x.toFixed(1)}px ${y.toFixed(1)}px`:'';
+    return {phase,time:since,swing,squash,height:-y};
+  };
 }
 
 /* ---------- thin purple rim: a fresnel on the edges of the dark parts only, so skin and shirt stay clean ---------- */
