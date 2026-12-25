@@ -13,7 +13,7 @@ async function start(){
   const scene=new T.Scene();
   scene.add(new T.HemisphereLight(0xffffff,0x777788,2.4));
   const key=new T.DirectionalLight(0xffffff,1.2); key.position.set(1,2,3); scene.add(key);
-  const rim=new T.DirectionalLight(0x9db4ff,2.2); rim.position.set(-2,1,-2); scene.add(rim);
+  addRim(src.material);
   const yawG=new T.Group(); yawG.add(rig.mesh); scene.add(yawG);
   const props=makeProps(rig), hand=makeThumb(rig);
 
@@ -25,7 +25,8 @@ async function start(){
   #minime.d3{width:var(--mm3w);bottom:0}
   #minime.d3 .mm-flip,#minime.d3 .mm-flip *{display:none}
   #minime.d3 .mm-hit{position:relative;display:block;width:var(--mm3w);height:var(--mm3h);pointer-events:none;background:none;border:0;padding:0}
-  #minime.d3 canvas{display:block;width:100%;height:100%;pointer-events:none}
+  #minime.d3 canvas{position:relative;display:block;width:100%;height:100%;pointer-events:none}
+  #minime.d3 .mm3-shadow{position:absolute;left:27%;width:46%;bottom:-.3%;height:5.6%;background:radial-gradient(closest-side,rgba(14,4,26,.42),rgba(14,4,26,.24) 55%,transparent);pointer-events:none}
   #minime.d3 .mm3-zone{position:absolute;left:24%;right:24%;top:10%;bottom:4%;pointer-events:auto;cursor:pointer}
   #minime.d3 .mm3-z{position:absolute;right:14%;top:8%;font:900 14px Kanit,sans-serif;color:#9db4ff;text-shadow:0 1px 3px #000;display:none;animation:mm3z 2s ease-in-out infinite}
   #minime.d3.sleep .mm3-z{display:block}
@@ -33,6 +34,8 @@ async function start(){
   document.head.appendChild(css);
   const zone=document.createElement('span'); zone.className='mm3-zone';
   const zz=document.createElement('span'); zz.className='mm3-z'; zz.textContent='z z';
+  const shadow=document.createElement('span'); shadow.className='mm3-shadow';
+  const v=new T.Vector3(), worldX=b=>b.getWorldPosition(v).x;
   let W,H;
   function size(){
     H=innerHeight<720?118:146; W=Math.round(H*.8);
@@ -41,8 +44,8 @@ async function start(){
     cam.left=-(TOP-BOT)*.4; cam.right=(TOP-BOT)*.4; cam.updateProjectionMatrix();
   }
   size(); addEventListener('resize',size);
-  hit.append(gl.domElement,zone,zz); el.classList.add('d3');
-  gl.domElement.addEventListener('webglcontextlost',()=>{el.classList.remove('d3');el.style.translate='';gl.domElement.remove();zone.remove();zz.remove();dead=true});
+  hit.append(shadow,gl.domElement,zone,zz); el.classList.add('d3');
+  gl.domElement.addEventListener('webglcontextlost',()=>{el.classList.remove('d3');el.style.translate='';gl.domElement.remove();zone.remove();zz.remove();shadow.remove();dead=true});
 
   let px=null,py=null,hover=false,dead=false,waveUntil=performance.now()+2600;
   addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY},{passive:true});
@@ -145,9 +148,29 @@ async function start(){
     B.foreR.getWorldQuaternion(props.q).invert(); yawG.getWorldQuaternion(props.q2);
     for(const h of props.held)h.quaternion.copy(props.q).multiply(props.q2);
     if(thumb)hand.aim(yawG);
+    // ground shadow: stays under him, shrinks and fades as he leaves the floor, spreads when he sits
+    const up=Math.max(0,rig.mesh.position.y), low=Math.min(1,Math.max(0,-rig.mesh.position.y/.13));
+    const mid=(worldX(B.root)*2+worldX(B.footR)+worldX(B.footL))/4;
+    shadow.style.transform=`translateX(${(mid*H/(TOP-BOT)).toFixed(1)}px) scale(${((1+.4*low)*(1-3.5*up)).toFixed(3)})`;
+    shadow.style.opacity=(1-5*up).toFixed(3);
     gl.render(scene,cam);
   }
   requestAnimationFrame(frame);
+}
+
+/* ---------- thin purple rim: a fresnel on the edges of the dark parts only, so skin and shirt stay clean ---------- */
+function addRim(mat){
+  mat.onBeforeCompile=sh=>{
+    sh.uniforms.rimA={value:new T.Color(0xb600a8)}; sh.uniforms.rimB={value:new T.Color(0x7621b0)};
+    sh.fragmentShader='uniform vec3 rimA,rimB;\n'+sh.fragmentShader.replace('#include <opaque_fragment>',`
+      float edge=smoothstep(.62,.95,1.-abs(dot(normal,geometryViewDir)));
+      float dark=1.-smoothstep(.05,.2,dot(diffuseColor.rgb,vec3(.2126,.7152,.0722)));
+      float side=mix(.45,1.,smoothstep(-.5,.7,normal.y*.5-normal.x));
+      float low=mix(.35,1.05,smoothstep(-.47,-.33,-vViewPosition.y));
+      float hair=mix(1.,.65,smoothstep(.1,.16,-vViewPosition.y));
+      outgoingLight+=mix(rimB,rimA,smoothstep(-.4,.5,normal.y))*edge*dark*side*hair*low;
+      #include <opaque_fragment>`);
+  };
 }
 
 /* ---------- rig the static mesh in the browser ---------- */
