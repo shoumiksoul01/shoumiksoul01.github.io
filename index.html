@@ -2139,10 +2139,15 @@ document.querySelectorAll('.research-card, .cert-card').forEach(el => {
 })();
 </script>
 
+<style>
+/* smaller 3D mini me on phones */
+@media (max-width:768px){#minime.d3{--mm3w:76px!important;--mm3h:95px!important}}
+#minime.d3 .mm3-zone{touch-action:none}
+</style>
 <!-- 3D mini me, loaded after the page; the 2D one stays if anything fails -->
 <script>
 addEventListener('load',function(){setTimeout(function(){
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(max-width:768px)').matches)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
   var c=document.createElement('canvas'); if(!c.getContext('webgl2'))return;
   import('./minime3d/minime3d.js?v=12').catch(function(e){console.warn('3D mini me not loaded',e)});
 },500)});
